@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>আন-নূর সাথী — নমুনা</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;background:linear-gradient(180deg,#fffdf2,#e2eee7);color:#123524;min-height:100vh}
+header{background:linear-gradient(135deg,#035233,#0b5d3b);color:#fff8ec;text-align:center;padding:28px 16px 22px;border-bottom:4px solid #c9a227}
+header .moon{font-size:44px;line-height:1}
+header h1{font-size:38px;color:#f3d97b;margin:6px 0 2px}
+header p{font-size:17px;opacity:.95}
+header .sample{display:inline-block;margin-top:10px;background:#c9a227;color:#123524;font-weight:700;padding:5px 16px;border-radius:999px}
+.wrap{max-width:980px;margin:0 auto;padding:18px 14px 40px}
+.search{width:100%;padding:15px 18px;font-size:18px;border:2px solid #c9a227;border-radius:16px;background:#fff;margin-bottom:16px;font-family:inherit}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(5,1fr)}}
+.card{background:#fff;border:2px solid #e7d9a8;border-radius:20px;padding:18px 10px 15px;text-align:center;cursor:pointer;box-shadow:0 3px 10px rgba(3,82,51,.10)}
+.card:active{transform:scale(.97)}
+.card .ico{font-size:40px;line-height:1.15}
+.card .num{display:inline-block;background:#035233;color:#f3d97b;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;margin:6px 0 4px}
+.card h3{font-size:18px;color:#035233}
+.card p{font-size:13.5px;color:#5a6b60;margin-top:3px}
+#detail{display:none}
+.back{background:#035233;color:#f3d97b;border:2px solid #c9a227;font-size:18px;font-weight:700;padding:12px 22px;border-radius:999px;cursor:pointer;font-family:inherit;margin-bottom:14px}
+.panel{background:#fff;border:2px solid #e7d9a8;border-radius:22px;padding:24px 20px;box-shadow:0 3px 12px rgba(3,82,51,.10);text-align:center}
+.panel .ico{font-size:58px}
+.panel h2{font-size:30px;color:#035233;margin:6px 0}
+.panel .desc{font-size:18px;color:#40534a;margin-bottom:16px}
+.panel ul{text-align:left;max-width:460px;margin:0 auto 16px;font-size:17px;line-height:1.9;list-style:none}
+.panel ul li:before{content:"✓ ";color:#c9a227;font-weight:800}
+.bigbtn{background:linear-gradient(135deg,#035233,#0b5d3b);color:#fff8ec;border:2px solid #c9a227;font-size:20px;font-weight:700;padding:15px 30px;border-radius:999px;cursor:pointer;font-family:inherit;margin:5px}
+.count{font-size:56px;font-weight:800;color:#035233;margin:8px 0}
+input.num{width:220px;max-width:85%;padding:13px;font-size:19px;border:2px solid #c9a227;border-radius:14px;text-align:center;font-family:inherit;margin:6px}
+.result{font-size:21px;font-weight:700;color:#035233;margin-top:12px}
+.glasses{font-size:36px;letter-spacing:4px;cursor:pointer}
+footer{text-align:center;color:#5a6b60;padding:18px;font-size:15px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header>
+<div class="moon">☪️</div>
+<h1>আন-নূর সাথী</h1>
+<p>বাংলাদেশের সবার সাথী</p>
+<span class="sample">নমুনা — ৩০টি অংশ</span>
+</header>
+<div class="wrap">
+<div id="home">
+<input class="search" id="search" type="text" placeholder="🔎 খুঁজুন… যেমন: নামাজ, কৃষি, ওষুধ" oninput="filterCards(this.value)">
+<div class="grid" id="grid"></div>
+</div>
+<div id="detail">
+<button class="back" onclick="goHome()">← ফিরে যান</button>
+<div class="panel" id="panel"></div>
+</div>
+</div>
+<footer>আন-নূর সাথী • সবার জন্য উন্মুক্ত • নমুনা সংস্করণ</footer>
+<script>
+var SECTIONS=[
+["🕌","নামাজের সময়","পাঁচ ওয়াক্তের সময়",["ফজর, যোহর, আসর, মাগরিব, এশা","জেলার নাম দিলেই সময়","নামাজের আগে মনে করানো"]],
+["📖","কোরআন শেখা","সহজে কোরআন পড়া",["আরবি হরফ থেকে শুরু","সূরা ধরে ধরে পড়া","শুনে শুনে শেখা"]],
+["🤲","দোয়ার বই","প্রতিদিনের দোয়া",["সকাল-সন্ধ্যার দোয়া","খাওয়া ও ঘুমের দোয়া","অর্থসহ দোয়া"]],
+["📿","জিকির গোনা","তাসবিহ গোনা",["টিপ দিলেই গোনা বাড়ে","সুবহানাল্লাহ, আলহামদুলিল্লাহ","শেষ হলে জানিয়ে দেয়"]],
+["🌙","রোজার হিসাব","রোজা ও সেহরি-ইফতার",["সেহরি ও ইফতারের সময়","কাজা রোজার হিসাব","রমজানের ক্যালেন্ডার"]],
+["💰","যাকাত হিসাব","সহজে যাকাত বের করা",["টাকা লিখলেই হিসাব","সোনা-রুপার হিসাব","কাকে দেওয়া যায়"]],
+["💊","ওষুধ মনে করানো","সময়মতো ওষুধ",["ওষুধের নাম ও সময়","কণ্ঠে মনে করানো","খাওয়া হলে টিক"]],
+["💧","পানি খাওয়া","প্রতিদিন পানি",["কয় গ্লাস খেলেন","মনে করিয়ে দেওয়া","সাপ্তাহিক হিসাব"]],
+["😴","ঘুম ঠিক করা","ভালো ঘুমের অভ্যাস",["ঘুমের সময় ঠিক করা","ফজরে ওঠার সাহায্য","ঘুমের হিসাব"]],
+["🏃","ব্যায়াম","শরীর ভালো রাখা",["ছেলেদের ব্যায়াম","মেয়েদের ব্যায়াম","প্রতিদিনের রুটিন"]],
+["📚","পড়ার রুটিন","ছাত্রদের পড়া",["বিষয় ধরে রুটিন","পড়ার সময় মনে করানো","পরীক্ষার প্রস্তুতি"]],
+["🧒","বাচ্চাদের নামাজ","শিশুদের নামাজ শেখা",["ছবি দিয়ে শেখা","নামাজে টিক দেওয়া","মাশাআল্লাহ পুরস্কার"]],
+["🍲","মায়েদের রান্না","সহজ রান্না",["প্রতিদিনের রান্না","কম খরচে ভালো খাবার","বাচ্চাদের খাবার"]],
+["🛒","বাজারের হিসাব","কেনাকাটার হিসাব",["কী কিনলেন, কত টাকা","মাসের খরচ","বাজারের তালিকা"]],
+["🧾","টাকার খাতা","আয়-ব্যয়ের খাতা",["আয় লেখা","খরচ লেখা","মাস শেষে হিসাব"]],
+["🌾","কৃষকের আবহাওয়া","বৃষ্টি ও রোদের খবর",["আজকের আবহাওয়া","বৃষ্টি আসবে কি না","ফসলের পরামর্শ"]],
+["🥬","বাজারের দাম","জিনিসের দাম",["চাল, ডাল, তেলের দাম","সবজির দাম","কোথায় সস্তা"]],
+["🚌","বাসের সময়","যাতায়াতের খবর",["বাস কখন ছাড়ে","ভাড়া কত","কোন রাস্তায় যাবেন"]],
+["🏥","হাসপাতালের নম্বর","জরুরি নম্বর",["হাসপাতালের ফোন","অ্যাম্বুলেন্স","জরুরি সেবা"]],
+["🩸","রক্তদাতা খোঁজা","রক্ত দরকার হলে",["রক্তের গ্রুপ ধরে খোঁজা","কাছের দাতা","ফোন নম্বর"]],
+["🔍","হারানো জিনিস","হারালে খুঁজে পাওয়া",["হারানো জিনিসের খবর","পাওয়া জিনিসের খবর","যোগাযোগ"]],
+["🏡","গ্রামের খবর","নিজের গ্রামের কথা",["গ্রামের ঘোষণা","মসজিদ-মাদ্রাসার খবর","সবার কথা"]],
+["🕋","মসজিদের সময়","জামাতের সময়",["জামাত কখন","জুমার সময়","খতিবের বয়ান"]],
+["🎙️","ওয়াজ শোনা","ওয়াজ ও বয়ান",["বড় আলেমদের ওয়াজ","বিষয় ধরে শোনা","পছন্দের তালিকা"]],
+["🎵","গজল","ইসলামি গজল",["নতুন গজল","পুরোনো গজল","শুনে মন ভালো"]],
+["🔤","ইংরেজি শেখা","সহজ ইংরেজি",["প্রতিদিন পাঁচটি কথা","শুনে বলা","বাচ্চাদের ইংরেজি"]],
+["🌙","আরবি শেখা","সহজ আরবি",["আরবি হরফ","কোরআনের শব্দ","অর্থসহ শেখা"]],
+["✍️","হাতের লেখা","সুন্দর লেখা",["বাংলা লেখা","আরবি লেখা","প্রতিদিন অনুশীলন"]],
+["⭐","ভালো কাজের খাতা","প্রতিদিনের ভালো কাজ",["ভালো কাজ লেখা","পয়েন্ট পাওয়া","সপ্তাহের হিসাব"]],
+["👨‍👩‍👧","পরিবারের যোগাযোগ","পরিবারের কথা",["পরিবারের নম্বর","কে কোথায় থাকে","প্রশ্ন করলেই উত্তর"]]
+];
+var bn=function(n){return String(n).replace(/[0-9]/g,function(d){return "০১২৩৪৫৬৭৮৯"[d];});};
+var grid=document.getElementById("grid");
+SECTIONS.forEach(function(s,i){
+var d=document.createElement("div");d.className="card";d.dataset.name=s[1]+" "+s[2];
+d.innerHTML='<div class="ico">'+s[0]+'</div><span class="num">'+bn(i+1)+'</span><h3>'+s[1]+'</h3><p>'+s[2]+'</p>';
+d.onclick=function(){openSection(i);};
+grid.appendChild(d);
+});
+function filterCards(q){q=(q||"").trim();Array.prototype.forEach.call(grid.children,function(c){c.classList.toggle("hidden",!!q&&c.dataset.name.indexOf(q)<0);});}
+var tasbih=0,water=0;
+function openSection(i){
+var s=SECTIONS[i];
+document.getElementById("home").style.display="none";
+document.getElementById("detail").style.display="block";
+window.scrollTo(0,0);
+var extra="";
+if(i===3){tasbih=0;extra='<div class="count" id="tasbih">০</div><button class="bigbtn" onclick="tasbih++;document.getElementById(\'tasbih\').textContent=bn(tasbih)">সুবহানাল্লাহ</button>';}
+else if(i===5){extra='<input class="num" id="zakatIn" type="number" placeholder="মোট টাকা লিখুন"><br><button class="bigbtn" onclick="calcZakat()">যাকাত বের করুন</button><div class="result" id="zakatOut"></div>';}
+else if(i===7){water=0;extra='<div class="glasses" id="glasses" onclick="drink()">🥛🥛🥛🥛🥛🥛🥛🥛</div><div class="result" id="waterOut">আজ ০ গ্লাস</div><p>গ্লাসে টিপ দিন</p>';}
+else{extra='<button class="bigbtn" onclick="alert(\'এটি নমুনা। পুরো অংশ পরে আসবে ইনশাআল্লাহ।\')">শুরু করুন</button>';}
+document.getElementById("panel").innerHTML='<div class="ico">'+s[0]+'</div><h2>'+s[1]+'</h2><p class="desc">'+s[2]+'</p><ul>'+s[3].map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul>'+extra;
+}
+function calcZakat(){var v=parseFloat(document.getElementById("zakatIn").value)||0;document.getElementById("zakatOut").textContent="যাকাত: "+bn(Math.round(v*0.025))+" টাকা";}
+function drink(){if(water<8)water++;document.getElementById("glasses").textContent="💧".repeat(water)+"🥛".repeat(8-water);document.getElementById("waterOut").textContent="আজ "+bn(water)+" গ্লাস"+(water>=8?" — মাশাআল্লাহ!":"");}
+function goHome(){document.getElementById("detail").style.display="none";document.getElementById("home").style.display="block";window.scrollTo(0,0);}
+</script>
+</body>
+</html>
