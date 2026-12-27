@@ -1,5 +1,5 @@
 <!doctype html><html lang="bn"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>পরিবারের পয়েন্ট ৩৭</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>পরিবারের পয়েন্ট ৩৮</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;background:linear-gradient(180deg,#fffdf2,#e2eee7);color:#123}
 header{background:linear-gradient(135deg,#035233,#0b5d3b);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:50;border-bottom:3px solid #c9a227}
@@ -7,7 +7,7 @@ header b{font-size:22px}header button{background:#f5b301;color:#3a2a00;border:2p
 .wrap{max-width:760px;margin:auto;padding:34px 16px 16px}.sec{padding-top:18px}#help,#settings{padding-top:34px}
 .box{width:100%;text-align:left;margin:12px 0;padding:22px;border-radius:20px;border:2px solid #d8e6dc;background:#ffffff;color:#035233;font:inherit;cursor:pointer;box-shadow:0 8px 24px rgba(3,82,51,.14)}
 .box h2{margin:0 0 4px;font-size:27px}.box p{margin:0;opacity:.92}
-html,body{width:100%;max-width:100%;overflow-x:hidden}iframe{width:100vw;max-width:100%;height:calc(100dvh - 96px);border:0;display:block}#life.on,#points.on{position:fixed;inset:96px 0 0 0;padding-top:10px;z-index:40;background:#fff}#life iframe,#points iframe{height:100%}
+html,body{width:100%;max-width:100%;overflow-x:hidden}iframe{width:100vw;max-width:100%;height:calc(100dvh - 96px);border:0;display:block}#life.on,#points.on{position:fixed;inset:82px 0 0 0;padding-top:0;z-index:40;background:#fff}#life iframe,#points iframe{height:100%}
 .sec{display:none}.sec.on{display:block}
 #drawer{position:fixed;top:0;bottom:0;left:0;width:min(320px,84vw);background:linear-gradient(170deg,#fff,#eaf7ee);z-index:100;transform:translateX(-105%);transition:.28s;padding:16px;box-shadow:4px 0 24px rgba(0,0,0,.25)}
 #drawer.on{transform:none}
@@ -99,7 +99,7 @@ function go(k){ if(k!=='life')stopInnerVoice();
  ['home','life','points','help','settings'].forEach(function(x){document.getElementById(x).classList.toggle('on',x===k)});
  document.getElementById('back').style.display=k==='home'?'none':'';var hz=document.getElementById('pp-hero');if(hz)hz.style.display=k==='home'?'':'none';
  document.getElementById('ttl').textContent={home:'পরিবারের পয়েন্ট',life:'লাইফ ক্লক',points:'পরিবারের পয়েন্ট',help:'সমস্যা / পরামর্শ',settings:'সেটিংস'}[k];
- if(k==='life'){var fl=document.getElementById('fr_life');if(!fl.getAttribute('src')){fl.onload=function(){hideInnerHelp(fl)};fl.src='https://muhammadhasan1234m1234-sudo.github.io/annur-enterprise/family-life-clock.html?v=94&leader=1';}else hideInnerHelp(fl);}
+ if(k==='life'){var fl=document.getElementById('fr_life');if(!fl.getAttribute('src')){fl.onload=function(){hideInnerHelp(fl)};fl.src='https://muhammadhasan1234m1234-sudo.github.io/annur-enterprise/family-life-clock.html?v=95&leader=1';}else hideInnerHelp(fl);}
  if(k==='points'&&!document.getElementById('fr_points').srcdoc)document.getElementById('fr_points').srcdoc=DOCS.points;
  if(k==='help')loadHelp();
  if(k==='settings'){var c=cfg();document.getElementById('cfg_link').value=c.link||c.url||'';document.getElementById('cfg_pin').value=c.pin||'';document.getElementById('cfg_budget').value=c.budget||1000;document.getElementById('cfg_appurl').value=c.appurl||''}
