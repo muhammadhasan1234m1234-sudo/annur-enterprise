@@ -1286,14 +1286,14 @@ function offline(q){
     return 'কার মোবাইল নম্বর জানতে চান? নামটা বলুন।';
   }
   var lines=DEFAULT_FAMILY_INFO.split('\n').filter(function(l){return l.indexOf('যে তথ্য এখনো বাকি')<0});
-  if(!who&&/বাসা|লোকেশন|ঠিকানা|কোথায় থাকে|বাড়ি কই/.test(q)){var ad=lines.filter(function(l){return l.indexOf('ঠিকানা:')>=0});if(ad.length)return ad.join(' ')}
+  if(!who&&/বাসা|লোকেশন|ঠিকানা|কোথায় থাকে|বাড়ি কই/.test(q)){return 'কার ঠিকানা জানতে চান? নামটা বলুন।'}
   if(who){
     var mine=lines.filter(function(l){return l.indexOf(who)>=0});
     if(mine.length){
       var kw=['সন্তান','কয়জন','কয়','ঠিকানা','থাকে','থাকেন','স্বামী','স্ত্রী','বিয়ে','অবিবাহিত','দেশ','বাসা','লোকেশন','কোথায়','কই','বাড়ি','এলাকা'];
       var want=kw.filter(function(k){return q.indexOf(k)>=0});
       if(want.some(function(k){return ['থাকে','থাকেন','বাসা','লোকেশন','কোথায়','কই','বাড়ি','এলাকা'].indexOf(k)>=0}))want.push('ঠিকানা','বিদেশে');
-      var line=mine.filter(function(l){return l.indexOf('পরিবারের ক্রম')<0})[0]||mine[0];
+      var subj=mine.filter(function(l){return new RegExp('^[০-৯0-9]*\\.?\\s*'+who+'(র পরিবার|\\s*\\(|:)').test(l)});var line=subj[0]||mine.filter(function(l){return l.indexOf('পরিবারের ক্রম')<0})[0]||mine[0];
       if(/সন্তান|কয়জন|কয়/.test(q)){var sm=line.match(/(?:মোট )?সন্তান ([^,।]+)/);if(sm)return who+'-এর সন্তান '+sm[1]+'।'}
       if(/ঠিকানা|থাকে|থাকেন|বাসা|লোকেশন|কোথায়|কই|বাড়ি|এলাকা|দেশ/.test(q)){var am=line.match(/ঠিকানা: ([^।]+)/);if(am)return who+'-এর ঠিকানা: '+am[1]+'।';if(/বিদেশে/.test(line))return who+' বিদেশে থাকেন।'}
       if(/স্বামী/.test(q)){var hm=line.match(/স্বামী ([^।,]+)/);if(hm)return who+'-এর স্বামী '+hm[1]+'।'}
@@ -1306,7 +1306,7 @@ function offline(q){
   var words=q.split(/[\s,?।!]+/).filter(function(x){return x.length>2}).map(stem);
   var scored=lines.map(function(l){return {l:l,n:words.filter(function(w){return w.length>2&&l.indexOf(w)>=0}).length}})
     .filter(function(x){return x.n>0}).sort(function(a,b){return b.n-a.n});
-  if(scored.length)return scored.slice(0,2).map(function(x){return x.l}).join(' ');
+  if(scored.length)return scored[0].l.split('।')[0]+'।';
   return 'আসসালামু আলাইকুম! এই তথ্যটি এখনো জানা নেই।';
 }
 function ask(q){
@@ -2453,6 +2453,30 @@ document.addEventListener('click',function(ev){var t=(ev.target&&ev.target.textC
 document.addEventListener('visibilitychange',function(){if(document.hidden)stopVoice98();});
 setInterval(hookFrames,1200);hookFrames();
 window.__v98={play:playVoice98,stop:stopVoice98,keys:Object.keys(V98)};
+})();
+</script>
+
+<script>
+/* v99 big-test fixes: recorded voice only, stop everywhere */
+(function(){
+function blockWin(w){try{
+ if(w.LB){w.LB.speak=function(){};if(w.LB.chime)w.LB.chime=function(){};}
+ if(w.famSpeak)w.famSpeak=function(){};
+ if(w.speechSynthesis){w.speechSynthesis.cancel();w.speechSynthesis.speak=function(){};}
+ var OA=w.Audio;if(OA&&!OA.__v99){var NA=function(src){if(src&&String(src).indexOf('translate_tts')>=0){var a=new OA();a.play=function(){return Promise.resolve()};return a;}return new OA(src);};NA.prototype=OA.prototype;NA.__v99=1;w.Audio=NA;}
+}catch(e){}}
+blockWin(window);
+function stop(){if(window.stopVoice98)stopVoice98();}
+window.addEventListener('popstate',stop);
+var _close=window.closeBox;if(_close&&!_close.__v99){window.closeBox=function(){stop();return _close.apply(this,arguments)};window.closeBox.__v99=1;}
+document.addEventListener('click',function(ev){
+ var el=ev.target&&ev.target.closest?ev.target.closest('button,a,[onclick]'):null;
+ var t=el?((el.textContent||'')+' '+(el.getAttribute&&el.getAttribute('aria-label')||'')):'';
+ if(/ভিডিও দেখুন|✕|ভিডিও দেখেছি/.test(t))stop();
+ else if(/নেয়ামত|নিয়ামত/.test(t)&&window.playVoice98)playVoice98('niamat');
+ else if(/পরিকল্পনা/.test(t)&&window.playVoice98)playVoice98('plan');
+},true);
+setInterval(function(){blockWin(window);document.querySelectorAll('iframe').forEach(function(fr){try{blockWin(fr.contentWindow)}catch(e){}});},700);
 })();
 </script>
 </html>
