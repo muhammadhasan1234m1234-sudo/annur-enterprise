@@ -731,7 +731,7 @@ function profAdd(){var n=document.getElementById("pf_name").value.trim(),a=+docu
  var e=document.getElementById("pf_err");
  if(!n){e.textContent="নাম লেখো";return} if(!(a>=3&&a<=110)){e.textContent="বয়স ঠিক করে লেখো";return}
   var r=profEnsure(),id="u"+Date.now().toString(36);
- r.push({id:id,name:n,age:a,photo:_pfPhoto,});
+ var _g=document.querySelector('input[name=pf_gender]:checked');r.push({id:id,name:n,age:a,photo:_pfPhoto,gender:_g?_g.value:'ছেলে',sex:_g?_g.value:'ছেলে'});
  localStorage.setItem("lb_profiles",JSON.stringify(r));
  localStorage.setItem("p_"+id+"_lb_profile",JSON.stringify({name:n,age:a,photo:_pfPhoto}));
  localStorage.setItem("lb_current_profile",id);location.reload()}
@@ -2278,4 +2278,108 @@ document.addEventListener('DOMContentLoaded',enforce);setInterval(enforce,600);e
 window.__v84={patchDoc:patchDoc,enforce:enforce,videoUrl:videoUrl,dayNum:dayNum};
 })();
 </script>
-</html>
+<style id="v85-style">
+.hb .tk{display:none!important}
+#drawer .v85-bottom{margin-top:auto;padding-top:18px;display:grid;gap:10px}
+#drawer .v85-bottom button.again{margin-top:0!important}
+button.box .head .v85-stray{display:none!important}
+</style>
+<script id="v85">
+(function(){
+var FAM='<svg width="64" height="64" viewBox="0 0 100 100" aria-label="পরিবারের যোগাযোগ"><circle cx="50" cy="50" r="47" fill="#fff8ec" stroke="#c9a227" stroke-width="4"/><path d="M18 52 L50 24 L82 52" fill="none" stroke="#0b5d3b" stroke-width="7" stroke-linecap="round"/><path d="M28 50 V78 H72 V50" fill="none" stroke="#0b5d3b" stroke-width="6" stroke-linejoin="round"/><path d="M50 72 C38 62 34 55 38 49 C42 44 49 46 50 51 C51 46 58 44 62 49 C66 55 62 62 50 72Z" fill="#c9a227"/></svg>';
+var FAM_S=FAM.replace('width="64" height="64"','width="24" height="24"');
+function patchAmal(doc){
+ if(!doc||doc.__v85amal)return; doc.__v85amal=1;
+ try{
+  var w=doc.defaultView; if(!w)return;
+  w.amSay=function(a,done){
+   var txt=(typeof a==='string')?a:((w.AM_CUR&&w.AM_CUR[a]&&w.AM_CUR[a].ar)||'');
+   if(!txt){if(done)done();return}
+   try{
+    var vs=w.speechSynthesis.getVoices();
+    var v=vs.filter(function(x){return /^ar/i.test(x.lang)})[0]||vs.filter(function(x){return /^bn/i.test(x.lang)&&!/female|woman/i.test(x.name)})[0];
+    var u=new w.SpeechSynthesisUtterance(txt);
+    if(v){u.voice=v;u.lang=v.lang}else u.lang='ar-SA';
+    u.rate=.8;u.pitch=.92;var fin=false;
+    var end=function(){if(!fin){fin=true;if(done)done()}};
+    u.onend=end;u.onerror=end;
+    w.speechSynthesis.resume();w.speechSynthesis.speak(u);
+    setTimeout(end,Math.max(4000,txt.length*180));
+   }catch(e){if(done)done()}
+  };
+ }catch(e){}
+}
+function enforce(){
+ /* 1 home family single logo, stray removed */
+ document.querySelectorAll('button.box').forEach(function(box){
+  var o=box.getAttribute('onclick')||'';
+  if(o.indexOf("'clock'")<0)return;
+  var head=box.querySelector('.head')||box;
+  var icons=head.querySelectorAll('.ico,.v84-famlogo,svg,img');
+  var keep=head.querySelector('.v84-famlogo')||head.querySelector('.ico');
+  if(!keep){keep=document.createElement('div');head.insertBefore(keep,head.firstChild)}
+  keep.className='v84-famlogo';
+  if(keep.innerHTML!==FAM)keep.innerHTML=FAM;
+  [].slice.call(head.children).forEach(function(ch){if(ch!==keep&&ch.querySelector&&ch.querySelector('svg,img'))ch.remove()});
+  head.querySelectorAll(':scope > svg,:scope > img').forEach(function(e){e.remove()});
+ });
+ /* 2 drawer icon house-heart + bottom gold buttons */
+ var drawer=document.getElementById('drawer');
+ if(drawer){
+  drawer.querySelectorAll('nav button').forEach(function(b){
+   if((b.getAttribute('onclick')||'').indexOf("'clock'")>=0){
+    var i=b.querySelector('i');if(!i){i=document.createElement('i');b.insertBefore(i,b.firstChild)}
+    if(i.innerHTML!==FAM_S)i.innerHTML=FAM_S;
+    b.childNodes.forEach(function(n){if(n.nodeType===3&&/সারাদিনের রুটিন/.test(n.textContent))n.textContent='পরিবারের যোগাযোগ'});
+   }
+  });
+  var again=[].slice.call(drawer.querySelectorAll('button.again'));
+  var add=again.filter(function(b){return /নতুন জন/.test(b.textContent)})[0];
+  var set=again.filter(function(b){return /সেটিং/.test(b.textContent)})[0];
+  var bot=drawer.querySelector('.v85-bottom');
+  if(!bot){bot=document.createElement('div');bot.className='v85-bottom';drawer.appendChild(bot)}
+  if(add&&add.parentNode!==bot)bot.appendChild(add);
+  if(set&&set.parentNode!==bot)bot.appendChild(set);
+  if(add)add.textContent='＋ নতুন জন যোগ করো';
+  if(set)set.textContent='⚙ সেটিংস';
+ }
+ /* 3 profile form: age exists, add gender, remove bottom back */
+ var age=document.getElementById('pf_age');
+ if(age&&!document.getElementById('pf_gender_box')){
+  var g=document.createElement('div');g.id='pf_gender_box';
+  g.style.cssText='display:flex;gap:10px;margin-bottom:10px';
+  g.innerHTML='<label style="flex:1;padding:13px;border:1.5px solid #ccc;border-radius:12px;text-align:center;font-size:17px"><input type="radio" name="pf_gender" value="ছেলে" checked> ছেলে</label><label style="flex:1;padding:13px;border:1.5px solid #ccc;border-radius:12px;text-align:center;font-size:17px"><input type="radio" name="pf_gender" value="মেয়ে"> মেয়ে</label>';
+  age.parentNode.insertBefore(g,age.nextSibling);
+ }
+ document.querySelectorAll('#prof_form ~ button, #profiles button').forEach(function(b){
+  if(/ফিরে যাও/.test(b.textContent)&&b.style.position!=='sticky')b.remove();
+ });
+ var pf=document.getElementById('prof_form');
+ if(pf&&pf.parentNode){
+  [].slice.call(pf.parentNode.querySelectorAll(':scope > button')).forEach(function(b){
+   if(/ফিরে যাও/.test(b.textContent))b.remove();
+  });
+ }
+ /* 5 blue ticks remove */
+ document.querySelectorAll('.hb .tk').forEach(function(e){e.remove()});
+ /* 6 amal inner docs offline TTS */
+ document.querySelectorAll('iframe').forEach(function(fr){
+  try{patchAmal(fr.contentDocument)}catch(e){}
+  if(!fr.__v85){fr.__v85=1;fr.addEventListener('load',function(){try{patchAmal(fr.contentDocument)}catch(e){}})}
+ });
+ patchAmal(document);
+}
+/* 7 leader receives only complaint, never AI reply */
+if(window.lbHelpEnqueue&&!window.lbHelpEnqueue._v85){
+ var oldEnq=window.lbHelpEnqueue;
+ window.lbHelpEnqueue=function(text,audio,dur){
+  if(text&&/^মোহাম্মদের কাছে পাঠানো হচ্ছে/.test(text))return;
+  return oldEnq.apply(this,arguments);
+ };
+ window.lbHelpEnqueue._v85=1;
+}
+document.addEventListener('DOMContentLoaded',enforce);
+setInterval(enforce,600);enforce();
+window.__v85={enforce:enforce};
+})();
+</script></html>
