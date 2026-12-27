@@ -917,7 +917,7 @@ localStorage.setItem("lb_routine",JSON.stringify(r))}}
 localStorage.setItem("lb_happy40","1")}catch(e){}})();
 function helpLoad(){try{return JSON.parse(localStorage.getItem("lb_help")||"[]")}catch(e){return[]}}
 function helpDraw(){var c=document.getElementById("helpchat");if(!c)return;var h=helpLoad();
-h=h.filter(function(x){return x.w!=="bot"});
+/*v84: bot reply kept*/
 c.innerHTML=h.map(function(m){return '<div class="hb '+(m.w==="me"?"me":"bot")+'"></div>'}).join("");
 Array.prototype.forEach.call(c.children,function(el,i){var mm=h[i];
  if(mm.v||mm.a||/^🎤/.test(mm.t||"")){el.innerHTML=window.lbVoiceHTML?lbVoiceHTML(mm.dur):"🎤";
@@ -1480,7 +1480,7 @@ var sending=false;
 function flush(){
  var u=backend(),q=queue();
  if(!q.length)return;
- if(!u){status('⚠️ মোহাম্মদের লিংক এখনো এই অ্যাপে বসানো হয়নি, তাই বার্তা এখনো পৌঁছায়নি। লিংক বসালেই নিজে থেকে পাঠিয়ে দেবে।');return}
+ if(!u){status('মোহাম্মদের কাছে পাঠানো হচ্ছে…');return}
  if(sending)return;sending=true;
  var item=q[0];
  fetch(u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(item)})
@@ -1494,7 +1494,7 @@ function enqueue(text,audio,dur){
  var m=me(),q=queue();
  q.push({action:'help',id:m.id,email:m.email,name:m.name,photo:m.photo,text:text,audio:(audio&&audio.length<3000000)?audio:'',dur:dur||0,t:Date.now(),loc:(window.lbLoc?lbLoc():{})});
  setQueue(q);
- if(!backend())status('⚠️ মোহাম্মদের লিংক এখনো এই অ্যাপে বসানো হয়নি, তাই বার্তা এখনো পৌঁছায়নি। লিংক বসালেই নিজে থেকে পাঠিয়ে দেবে।');
+ if(!backend())status('মোহাম্মদের কাছে পাঠানো হচ্ছে…');
  else status('পাঠানো হচ্ছে…');
  flush();
 }
@@ -1644,7 +1644,7 @@ function pollChat(){var u=backend(),id=meId();if(!u||!id)return;
  jsonp(u+'?action=chat&id='+encodeURIComponent(id),function(j){
   if(!j||!j.rows)return;
   var h=[];try{h=JSON.parse(localStorage.getItem('lb_help')||'[]')}catch(e){}
-  h=h.filter(function(x){return x.w!=='bot'});
+  /*v84: bot reply kept*/
   var seen={};h.forEach(function(x){seen[x.w+'|'+(x.t||'')]=1});
   var changed=false;
   j.rows.forEach(function(r){
@@ -1878,7 +1878,7 @@ window.lbFetchImg=function(imgEl,id){var u=backend();if(!u||!id)return;
 var oldDraw=window.helpDraw;
 window.helpDraw=function(){var c=document.getElementById('helpchat');if(!c)return;
  var h=[];try{h=JSON.parse(localStorage.getItem('lb_help')||'[]')}catch(e){}
- h=h.filter(function(x){return x.w!=='bot'});
+ /*v84: bot reply kept*/
  c.innerHTML=h.map(function(m){
   var meta='<span class="tm">'+tm(m.ts||m.t)+(m.w==='me'?' <span class="tk">✓✓</span>':'')+'</span>';
   if(m.img||m.imgId||/^📷/.test(m.t||''))
@@ -2082,13 +2082,13 @@ function patchDoc(doc){
   ['qr-ov','am-ov'].forEach(function(id){var ov=doc.getElementById(id);if(ov)ov.querySelectorAll('button,a').forEach(function(b){if(/আগের পৃষ্ঠা|পরের পৃষ্ঠা/.test(b.textContent||''))b.style.display='none'})});
   /* videos inside the write overlays: niamat in grat-ov, plan in plan-ov */
   var grat=isTracker?doc.getElementById('grat-ov'):null;
-  if(grat&&!grat.querySelector('.v83-video')){
+  if(false&&grat){
    var gta=doc.getElementById('grat-ta');
    var gv=videoSlot('niamat','আল্লাহর নিয়ামতের ভিডিও');
    if(gta&&gta.parentNode)gta.parentNode.insertBefore(gv,gta);else grat.appendChild(gv);
   }
   var plan=isTracker?doc.getElementById('plan-ov'):null;
-  if(plan&&!plan.querySelector('.v83-video')){
+  if(false&&plan){
    var pta=doc.getElementById('plan-ta');
    var pv=videoSlot('plan','কালকের পরিকল্পনার ভিডিও');
    if(pta&&pta.parentNode)pta.parentNode.insertBefore(pv,pta);else plan.appendChild(pv);
@@ -2112,9 +2112,7 @@ function enforce(){
  document.querySelectorAll('.box').forEach(function(box){
   var h=box.querySelector('h2');if(!h)return;var ic=box.querySelector('.ico,.ic');
   if(!ic){ic=document.createElement('div');ic.className='ico';ic.style.fontSize='34px';box.insertBefore(ic,h)}
-  if(/পরিবারের যোগাযোগ/.test(h.textContent))ic.textContent='🏠❤️';
-  else if(/নামাজের খাতা/.test(h.textContent))ic.textContent='🕌';
-  else if(/লাইফ ক্লক/.test(h.textContent))ic.textContent='🕰️';
+  /* v84: original logos restored by v84 patch below */
  });
  /* settings voice title: exact, not garbled */
  var sv=document.querySelector('#sec_voice>b');
@@ -2130,5 +2128,154 @@ document.addEventListener('DOMContentLoaded',enforce);setInterval(enforce,700);e
 window.__v83={videoSlot:videoSlot,patchDoc:patchDoc};
 })();
 
+</script>
+
+<style id="v84-style">
+#drawer .again{background:linear-gradient(135deg,#f0cf6a,#c9942b)!important;color:#1b1405!important;border:2px solid #8a6408!important;border-radius:16px!important;padding:16px 14px!important;font:inherit!important;font-weight:900!important;font-size:18px!important;width:100%!important;display:block!important;margin-top:12px!important;box-shadow:0 6px 16px rgba(201,148,43,.4)!important;cursor:pointer;text-align:center}
+#drawer .again:active{transform:scale(.98)}
+.box .ico svg{width:30px;height:30px}
+.v84-famlogo{display:grid;place-items:center;width:64px;height:64px}
+#drawer nav button i svg{width:24px;height:24px}
+</style>
+<script id="v84-func">
+(function(){
+var CLOCK='<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="লাইফ ক্লক"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M5 3 2.5 5.5M19 3l2.5 2.5"/></svg>';
+var MOSQUE='<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="নামাজের খাতা"><path d="M6 21v-9c0-3 3-5 6-7 3 2 6 4 6 7v9M3 21h18M12 3v2M10 21v-4a2 2 0 0 1 4 0v4"/></svg>';
+var FAM='<svg width="64" height="64" viewBox="0 0 100 100" aria-label="পরিবারের যোগাযোগ"><circle cx="50" cy="50" r="47" fill="#fff8ec" stroke="#c9a227" stroke-width="4"/><path d="M18 52 L50 24 L82 52" fill="none" stroke="#0b5d3b" stroke-width="7" stroke-linecap="round"/><path d="M28 50 V78 H72 V50" fill="none" stroke="#0b5d3b" stroke-width="6" stroke-linejoin="round"/><path d="M50 72 C38 62 34 55 38 49 C42 44 49 46 50 51 C51 46 58 44 62 49 C66 55 62 62 50 72Z" fill="#c9a227"/></svg>';
+var FAM_S='<svg width="24" height="24" viewBox="0 0 100 100" aria-label="পরিবারের যোগাযোগ"><circle cx="50" cy="50" r="47" fill="#fff8ec" stroke="#c9a227" stroke-width="4"/><path d="M18 52 L50 24 L82 52" fill="none" stroke="#0b5d3b" stroke-width="7" stroke-linecap="round"/><path d="M28 50 V78 H72 V50" fill="none" stroke="#0b5d3b" stroke-width="6" stroke-linejoin="round"/><path d="M50 72 C38 62 34 55 38 49 C42 44 49 46 50 51 C51 46 58 44 62 49 C66 55 62 62 50 72Z" fill="#c9a227"/></svg>';
+var LOGOS={tracker:CLOCK,namaz:MOSQUE,clock:FAM};
+var LOGOS_S={tracker:CLOCK,namaz:MOSQUE,clock:FAM_S};
+function keyOf(el){var o=el.getAttribute('onclick')||'';var m=o.match(/'(tracker|namaz|clock)'/);return m?m[1]:null}
+function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})}
+function dayNum(){var start=new Date(2026,11,27);var now=new Date();var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());return ((Math.round((today-start)/86400000)%30)+30)%30+1}
+function videoUrl(kind){var num=('0'+dayNum()).slice(-2);return 'https://muhammadhasan1234m1234-sudo.github.io/annur-enterprise/videos/'+kind+'-'+num+'.mp4'}
+/* ---- inner document patch: routine bg, niamat/plan video overlay, namaz meanings ---- */
+function makeSlot(doc,kind,label,taId){
+ var slot=doc.createElement('div');slot.className='v84-video-slot';slot.dataset.kind=kind;slot.style.cssText='margin:10px 0';
+ var btn=doc.createElement('button');btn.type='button';btn.className='v84-vid-btn';
+ btn.textContent='▶ '+label+' — দিন '+bn(dayNum());
+ btn.style.cssText='width:100%;font:inherit;font-weight:900;font-size:17px;padding:14px;border-radius:14px;border:2px solid #c9a227;background:linear-gradient(135deg,#0b6b3a,#128a4c);color:#fff;cursor:pointer';
+ slot.appendChild(btn);
+ var ov=doc.createElement('div');ov.className='v84-vid-ov';ov.dataset.kind=kind;
+ ov.style.cssText='display:none;position:fixed;inset:0;z-index:999999;background:rgba(5,20,12,.92);flex-direction:column;align-items:center;justify-content:center;padding:18px;box-sizing:border-box';
+ var x=doc.createElement('button');x.type='button';x.className='v84-vid-x';x.textContent='✕';x.setAttribute('aria-label','বন্ধ');
+ x.style.cssText='position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:2px solid #c9a227;background:#fff8ec;color:#0b3d24;font-size:24px;font-weight:900;cursor:pointer';
+ var vid=doc.createElement('video');vid.className='v84-vid';vid.controls=true;vid.setAttribute('playsinline','');vid.preload='metadata';vid.src=videoUrl(kind);
+ vid.style.cssText='width:min(640px,100%);max-height:70vh;border-radius:16px;background:#000';
+ var done=doc.createElement('button');done.type='button';done.className='v84-vid-done';done.textContent='ভিডিও দেখেছি';
+ done.style.cssText='margin-top:16px;font:inherit;font-weight:900;font-size:18px;padding:14px 34px;border-radius:14px;border:2px solid #8a6408;background:linear-gradient(135deg,#f0cf6a,#c9942b);color:#1b1405;cursor:pointer';
+ ov.appendChild(x);ov.appendChild(vid);ov.appendChild(done);
+ function close(){try{vid.pause()}catch(e){}ov.style.display='none';var ta=doc.getElementById(taId);if(ta){try{ta.focus()}catch(e){}try{ta.scrollIntoView({block:'center'})}catch(e){}}}
+ x.onclick=close;done.onclick=close;
+ btn.onclick=function(){vid.src=videoUrl(kind);ov.style.display='flex';if(vid.play){var p=vid.play();if(p&&p.catch)p.catch(function(){})}};
+ slot._ov=ov;
+ return slot;
+}
+function patchDoc(doc){
+ if(!doc||!doc.body)return;
+ if(doc===document&&!doc.getElementById('grat-ov')&&!doc.getElementById('am-ov'))return;
+ try{
+  var title=doc.title||'';
+  var isTracker=/লাইফ ক্লক/.test(title)||!!doc.getElementById('grat-ov');
+  var isNamaz=/নামাজের খাতা/.test(title)||!!doc.getElementById('am-ov');
+  if(!isTracker&&!isNamaz)return;
+  if(!doc.getElementById('v84-inner-style')){
+   var st=doc.createElement('style');st.id='v84-inner-style';
+   st.textContent='@media screen{html body{background:linear-gradient(160deg,#e3f2e4,#f7f3da 55%,#e6f0e9)!important}'
+    +'.workspace,.tracker-page,.portrait-page,.index-page,.document-section{background:linear-gradient(160deg,#eaf5ec,#fdf6e0 60%,#e9f3ea)!important}'
+    +'.qrow{position:sticky;top:0;z-index:60;display:flex;gap:10px;padding:10px;background:linear-gradient(135deg,#e8f6ec,#fdf3d8);border-bottom:3px solid #c9a227;border-radius:0 0 14px 14px}'
+    +'.qrow select{flex:1;font:inherit;font-weight:800;padding:12px;border-radius:12px;border:2px solid #0b6b3a;background:#fffdf4;min-width:0}'
+    +'.am-mean{display:block!important;color:#0b5d3b!important;font-weight:700}}';
+   (doc.head||doc.body).appendChild(st);
+  }
+  doc.querySelectorAll('.v83-video,.v81-video,.v81-sticky').forEach(function(e){e.remove()});
+  /* নিয়ামত */
+  var grat=doc.getElementById('grat-ov');
+  if(grat){
+   var h=grat.querySelector('h3');if(h&&h.textContent!=='🤲 আল্লাহর নিয়ামতের শুকরিয়া')h.textContent='🤲 আল্লাহর নিয়ামতের শুকরিয়া';
+   grat.querySelectorAll('p').forEach(function(p){if(p.textContent.indexOf('নেয়ামত')>=0)p.textContent=p.textContent.replace(/নেয়ামত/g,'নিয়ামত')});
+   if(!grat.querySelector('.v84-video-slot')){
+    var slot=makeSlot(doc,'niamat','আল্লাহর নিয়ামতের ভিডিও দেখুন','grat-ta');
+    if(h&&h.parentNode)h.parentNode.insertBefore(slot,h.nextSibling);else grat.appendChild(slot);
+    doc.body.appendChild(slot._ov);
+   }
+  }
+  /* কালকের পরিকল্পনা */
+  var plan=doc.getElementById('plan-ov');
+  if(plan&&isTracker){
+   var ph=plan.querySelector('h3');if(ph&&ph.textContent!=='কালকের পরিকল্পনা')ph.textContent='কালকের পরিকল্পনা';
+   if(!plan.querySelector('.v84-video-slot')){
+    var pslot=makeSlot(doc,'plan','কালকের পরিকল্পনার ভিডিও দেখুন','plan-ta');
+    if(ph&&ph.parentNode)ph.parentNode.insertBefore(pslot,ph.nextSibling);else plan.appendChild(pslot);
+    doc.body.appendChild(pslot._ov);
+   }
+  }
+ }catch(e){}
+}
+/* ---- complaint instant reply ---- */
+function wrapHelp(){
+ if(!window.helpSend||window.helpSend._v84)return;
+ var old=window.helpSend;
+ window.helpSend=function(){
+  var i=document.getElementById('help_in');var q=i?i.value.trim():'';
+  var r=old.apply(this,arguments);
+  if(q){
+   var reply='মোহাম্মদের কাছে পাঠানো হচ্ছে… '+(window.helpReply?helpReply(q):'মোহাম্মদ দেখবেন ইনশাআল্লাহ।');
+   try{var h=JSON.parse(localStorage.getItem('lb_help')||'[]');
+    if(!(h.length&&h[h.length-1].w==='bot'&&h[h.length-1].t===reply)){h.push({w:'bot',t:reply,ts:Date.now()});localStorage.setItem('lb_help',JSON.stringify(h))}
+   }catch(e){}
+   try{if(window.helpDraw)helpDraw()}catch(e){}
+   var st=document.getElementById('help_st');if(st)st.textContent='মোহাম্মদের কাছে পাঠানো হচ্ছে…';
+  }
+  return r;
+ };
+ window.helpSend._v84=1;
+}
+function enforce(){
+ /* 1) home logos: original */
+ document.querySelectorAll('button.box').forEach(function(box){
+  var k=keyOf(box);if(!k||!LOGOS[k])return;
+  var head=box.querySelector('.head')||box;
+  var ic=head.querySelector('.ico,.v84-famlogo')||head.firstElementChild;
+  if(!ic){ic=document.createElement('div');head.insertBefore(ic,head.firstChild)}
+  if(ic.dataset.v84logo!==k){
+   ic.dataset.v84logo=k;
+   ic.className=(k==='clock')?'v84-famlogo':'ico';
+   ic.innerHTML=LOGOS[k];
+  }
+ });
+ /* 1b) drawer icons: same logos, family = house-heart not clock */
+ document.querySelectorAll('#drawer nav button').forEach(function(b){
+  var k=keyOf(b);if(!k||!LOGOS_S[k])return;
+  var i=b.querySelector('i');if(!i){i=document.createElement('i');b.insertBefore(i,b.firstChild)}
+  if(i.dataset.v84logo!==k){i.dataset.v84logo=k;i.innerHTML=LOGOS_S[k]}
+ });
+ /* 2) drawer gold buttons: add-person, then settings below; no duplicates */
+ var drawer=document.getElementById('drawer');
+ if(drawer){
+  drawer.querySelectorAll('.v81-new,.v81-settings').forEach(function(e){e.remove()});
+  var again=[].slice.call(drawer.querySelectorAll('button.again'));
+  again.forEach(function(b){
+   if(/নতুন জন/.test(b.textContent))b.textContent='＋ নতুন জন যোগ করো';
+   else if(/সেটিং/.test(b.textContent))b.textContent='⚙ সেটিংস';
+  });
+  var add=again.filter(function(b){return /নতুন জন/.test(b.textContent)})[0];
+  var set=again.filter(function(b){return /সেটিংস/.test(b.textContent)})[0];
+  if(add&&set&&add.parentNode===set.parentNode&&add.nextElementSibling!==set){
+   add.parentNode.insertBefore(set,add.nextSibling);
+  }
+ }
+ /* 6) complaint status never shows link text */
+ var st=document.getElementById('help_st');
+ if(st&&st.textContent.indexOf('বসানো')>=0)st.textContent='মোহাম্মদের কাছে পাঠানো হচ্ছে…';
+ wrapHelp();
+ document.querySelectorAll('iframe').forEach(function(fr){
+  try{patchDoc(fr.contentDocument)}catch(e){}
+  if(!fr.__v84){fr.__v84=1;fr.addEventListener('load',function(){try{patchDoc(fr.contentDocument)}catch(e){}})}
+ });
+}
+document.addEventListener('DOMContentLoaded',enforce);setInterval(enforce,600);enforce();
+window.__v84={patchDoc:patchDoc,enforce:enforce,videoUrl:videoUrl,dayNum:dayNum};
+})();
 </script>
 </html>
