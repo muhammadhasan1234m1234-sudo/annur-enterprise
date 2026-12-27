@@ -1302,7 +1302,7 @@ function offline(q){
 }
 function ask(q){
   var wait=add('bot','ভাবছি…');
-  var sys='তুমি পরিবারের যোগাযোগ সহায়ক। শুধু নিচের পরিবারের তথ্য থেকে বাংলায় লিখে উত্তর দাও। যার কথা জিজ্ঞেস করা হয় তার পুরো বিবরণ দাও: কোথায় থাকেন (জায়গা ও লোকেশন), মোবাইল নম্বর থাকলে নম্বরসহ, আর জানা সব বিবরণ। তথ্যে না থাকলে বলো জানা নেই। পরিবারের তথ্য: '+DEFAULT_FAMILY_INFO+'\nমোবাইল নম্বর:\n'+famNumbersText();
+  var sys='তুমি পরিবারের যোগাযোগ সহায়ক। শুধু নিচের পরিবারের তথ্য থেকে বাংলায় লিখে উত্তর দাও। শুধু যা জিজ্ঞেস করা হয়েছে ঠিক সেটারই উত্তর দাও, অন্য বিবরণ দিও না। যেমন সন্তান কয়জন জিজ্ঞেস করলে শুধু সন্তানের সংখ্যা বলো, ঠিকানা বা নম্বর বলো না। ঠিকানা জিজ্ঞেস করলে শুধু ঠিকানা, নম্বর জিজ্ঞেস করলে শুধু নম্বর দাও। তথ্যে না থাকলে বলো জানা নেই। পরিবারের তথ্য: '+DEFAULT_FAMILY_INFO+'\nমোবাইল নম্বর:\n'+famNumbersText();
   var key='';try{key=localStorage.getItem('lb_gkey')||''}catch(e){}
   var link='';try{link=localStorage.getItem('lb_family_link')||''}catch(e){}
   var answered=false;function done(t){if(answered)return;answered=true;var ans=t||offline(q);setAnswer(wait,ans);void(ans)}
@@ -2026,4 +2026,129 @@ html:not([data-theme=dark]) .box p{color:#24382c!important;font-size:16px!import
 html:not([data-theme=dark]) .box .go{color:#0b6b3a!important;font-weight:900!important;opacity:1!important}
 html:not([data-theme=dark]) .bar{background:rgba(255,255,255,.92)!important;color:#10241a!important}
 </style>
+<style id="v81-style">
+#drawer nav{gap:10px!important}
+#drawer .v81-gap{height:14px}
+.box .ic{font-size:34px!important}
+.v81-sticky{position:sticky;top:0;z-index:50;display:flex;gap:10px;padding:10px;background:linear-gradient(135deg,#e8f6ec,#fdf3d8);border-bottom:3px solid #c9a227}
+.v81-sticky select{flex:1;font:inherit;font-weight:800;padding:12px;border-radius:12px;border:2px solid #0b6b3a;background:#fffdf4}
+.v81-vidbtn{display:block;width:100%;margin:12px 0;padding:14px;font:inherit;font-weight:900;border-radius:14px;border:2px solid #c9a227;background:linear-gradient(135deg,#0b6b3a,#128a4c);color:#fff;cursor:pointer}
+body{background:linear-gradient(160deg,#eef7ee,#fdf6e0 55%,#e8f2fb)}
+</style>
+<script id="v81-script">
+(function(){
+var FEM=/female|woman|zira|samantha|aria|jenny|google.*(hindi|bengali).*female|মহিলা/i;
+function maleVoice(){try{var vs=speechSynthesis.getVoices().filter(function(v){return /^bn/i.test(v.lang)&&!FEM.test(v.name)});return vs.find(function(v){return /male|পুরুষ|hemant|ravi/i.test(v.name)})||vs[0]||null}catch(e){return null}}
+try{var _sp=speechSynthesis.speak.bind(speechSynthesis);speechSynthesis.speak=function(u){try{if(/^bn/i.test(u.lang||'bn')){u.lang='bn-BD';u.rate=Math.min(u.rate||.88,.88);u.pitch=.95;var v=maleVoice();if(v)u.voice=v;else if(u.voice&&FEM.test(u.voice.name))u.voice=null}}catch(e){}return _sp(u)}}catch(e){}
+function speakBn(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='bn-BD';u.rate=.88;u.pitch=.95;var v=maleVoice();if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+var SURAHS=['আল-ফাতিহা','আল-বাকারা','আলে ইমরান','আন-নিসা','আল-মায়িদা','আল-আনআম','আল-আরাফ','আল-আনফাল','আত-তাওবা','ইউনুস','হুদ','ইউসুফ','আর-রাদ','ইবরাহিম','আল-হিজর','আন-নাহল','আল-ইসরা','আল-কাহফ','মারইয়াম','ত্বা-হা','আল-আম্বিয়া','আল-হাজ্জ','আল-মুমিনুন','আন-নূর','আল-ফুরকান','আশ-শুআরা','আন-নামল','আল-কাসাস','আল-আনকাবুত','আর-রূম','লুকমান','আস-সাজদা','আল-আহযাব','সাবা','ফাতির','ইয়াসিন','আস-সাফফাত','সাদ','আয-যুমার','গাফির','ফুসসিলাত','আশ-শূরা','আয-যুখরুফ','আদ-দুখান','আল-জাসিয়া','আল-আহকাফ','মুহাম্মদ','আল-ফাতহ','আল-হুজুরাত','কাফ','আয-যারিয়াত','আত-তূর','আন-নাজম','আল-কামার','আর-রাহমান','আল-ওয়াকিয়া','আল-হাদিদ','আল-মুজাদালা','আল-হাশর','আল-মুমতাহিনা','আস-সাফ','আল-জুমুআ','আল-মুনাফিকুন','আত-তাগাবুন','আত-তালাক','আত-তাহরিম','আল-মুলক','আল-কালাম','আল-হাক্কা','আল-মাআরিজ','নূহ','আল-জিন','আল-মুজ্জাম্মিল','আল-মুদ্দাসসির','আল-কিয়ামা','আল-ইনসান','আল-মুরসালাত','আন-নাবা','আন-নাযিয়াত','আবাসা','আত-তাকভির','আল-ইনফিতার','আল-মুতাফফিফিন','আল-ইনশিকাক','আল-বুরুজ','আত-তারিক','আল-আলা','আল-গাশিয়া','আল-ফাজর','আল-বালাদ','আশ-শামস','আল-লাইল','আদ-দুহা','আশ-শারহ','আত-তিন','আল-আলাক','আল-কদর','আল-বাইয়িনা','আয-যালযালা','আল-আদিয়াত','আল-কারিয়া','আত-তাকাসুর','আল-আসর','আল-হুমাযা','আল-ফিল','কুরাইশ','আল-মাউন','আল-কাউসার','আল-কাফিরুন','আন-নাসর','আল-মাসাদ','আল-ইখলাস','আল-ফালাক','আন-নাস'];
+function bn(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})}
+function videoSlot(kind,label){
+ var start=new Date(2026,11,27);var now=new Date();var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ var day=((Math.round((today-start)/86400000)%30)+30)%30;
+ var num=('0'+(day+1)).slice(-2);
+ var wrap=document.createElement('div');wrap.className='v81-video';wrap.dataset.kind=kind;
+ wrap.innerHTML='<button class="v81-vidbtn" type="button">▶ '+label+' — দিন '+bn(day+1)+'</button><video controls playsinline preload="metadata" style="display:none;width:100%;border-radius:14px" src="https://muhammadhasan1234m1234-sudo.github.io/annur-enterprise/videos/'+kind+'-'+num+'.mp4"></video>';
+ var btn=wrap.querySelector('button'),vid=wrap.querySelector('video');
+ btn.onclick=function(){vid.style.display='block';vid.play&&vid.play().catch(function(){})};
+ wrap.saveNext=function(){try{localStorage.setItem('v82_'+kind+'_saved',today.toISOString().slice(0,10))}catch(e){}};
+ return wrap;
+}
+function patchDoc(doc){
+ if(!doc||doc.__v81)return;doc.__v81=1;
+ try{
+  var st=doc.createElement('style');st.textContent='body{background:linear-gradient(160deg,#eef7ee,#fdf6e0 55%,#e8f2fb)!important}.page,.sheet,table{background:linear-gradient(180deg,#fffdf4,#f2f8f0)}';
+  doc.head&&doc.head.appendChild(st);
+  var txt=doc.body?doc.body.textContent:'';
+  // 6 Quran sticky para/surah, no prev/next inside
+  if(/তেলাওয়াত|কোরআন/.test(txt)&&doc.body){
+   if(!doc.querySelector('.v81-sticky')){
+    var bar=doc.createElement('div');bar.className='v81-sticky';
+    bar.style.cssText='position:sticky;top:0;z-index:50;display:flex;gap:10px;padding:10px;background:linear-gradient(135deg,#e8f6ec,#fdf3d8);border-bottom:3px solid #c9a227';
+    var ps=doc.createElement('select');ps.setAttribute('aria-label','পারা');ps.innerHTML='<option value="">পারা বেছে নিন</option>'+Array.from({length:30},function(_,i){return '<option value="'+(i+1)+'">পারা '+bn(i+1)+'</option>'}).join('');
+    var ss=doc.createElement('select');ss.setAttribute('aria-label','সূরা');ss.innerHTML='<option value="">সূরা বেছে নিন</option>'+SURAHS.map(function(s,i){return '<option value="'+(i+1)+'">'+bn(i+1)+'. সূরা '+s+'</option>'}).join('');
+    [ps,ss].forEach(function(s){s.style.cssText='flex:1;font:inherit;font-weight:800;padding:12px;border-radius:12px;border:2px solid #0b6b3a;background:#fffdf4'});
+    ps.onchange=function(){if(ps.value){var t=doc.querySelector('[data-para="'+ps.value+'"],#para-'+ps.value);if(t)t.scrollIntoView({behavior:'smooth'});else speakBn('পারা '+bn(ps.value))}};
+    ss.onchange=function(){if(ss.value){var t=doc.querySelector('[data-surah="'+ss.value+'"],#surah-'+ss.value);if(t)t.scrollIntoView({behavior:'smooth'});else speakBn('সূরা '+SURAHS[ss.value-1])}};
+    bar.appendChild(ps);bar.appendChild(ss);doc.body.insertBefore(bar,doc.body.firstChild);
+   }
+  }
+  if(/তেলাওয়াত|আমল/.test(txt)){
+   doc.querySelectorAll('button,a').forEach(function(b){if(/আগের পৃষ্ঠা|পরের পৃষ্ঠা/.test(b.textContent||''))b.style.display='none'});
+  }
+  // 7 namaz listen
+  doc.querySelectorAll('button').forEach(function(b){
+   var t=(b.textContent||'').trim();
+   if(/সব শুনুন/.test(t)&&!b.__v81){b.__v81=1;b.addEventListener('click',function(ev){
+     var boxes=[].slice.call(doc.querySelectorAll('.amal,.box,section,article,li')).filter(function(x){return /[\u0600-\u06FF]/.test(x.textContent||'')});
+     var all=boxes.length?boxes.map(function(x){return x.textContent.trim()}).join('। '):(doc.body.textContent||'').slice(0,3000);
+     speakBn(all);
+   })}
+   else if(/^🔊?\s*শুনুন/.test(t)&&!b.__v81){b.__v81=1;var on=false;b.addEventListener('click',function(){
+     if(on){try{speechSynthesis.cancel()}catch(e){}on=false;b.textContent='🔊 শুনুন';return}
+     on=true;b.textContent='⏹ বন্ধ করুন';var box=b.closest('section,article,li,div');speakBn(box?box.textContent.replace(/শুনুন|বন্ধ করুন/g,''):'');
+   })}
+  });
+  // 5 exercise gender
+  if(/ব্যায়াম/.test(txt)){
+   var g='';try{g=(localStorage.getItem('lb_gender')||localStorage.getItem('gender')||'')}catch(e){}
+   if(!g){try{var p=JSON.parse(localStorage.getItem('lb_profiles')||'[]');var cur=localStorage.getItem('lb_current_profile');var me=p.find(function(x){return x.id===cur})||p[0];g=me&&(me.gender||me.sex||'')}catch(e){}}
+   var girl=/মেয়ে|female|girl/i.test(g),boy=/ছেলে|male|boy/i.test(g);
+   if(girl||boy)doc.querySelectorAll('section,article,li,div').forEach(function(el){
+     var t=el.textContent||'';if(el.children.length>6)return;
+     if(girl&&/ছেলেদের ব্যায়াম|ছেলেদের জন্য/.test(t))el.style.display='none';
+     if(boy&&/মেয়েদের ব্যায়াম|মেয়েদের জন্য/.test(t))el.style.display='none';
+   });
+  }
+  // 9 video slots near niyamat/plan
+  if(doc.body&&/নিয়ামত|পরিকল্পনা/.test(txt)&&!doc.querySelector('.v81-video')){
+   var host=[].slice.call(doc.querySelectorAll('section,div')).find(function(x){return /নিয়ামত|পরিকল্পনা/.test(x.textContent||'')&&x.children.length<20})||doc.body;
+   host.appendChild(videoSlot('niyamat','আল্লাহর নিয়ামতের ভিডিও'));
+   host.appendChild(videoSlot('plan','কালকের পরিকল্পনার ভিডিও'));
+   doc.querySelectorAll('button').forEach(function(b){if(/সেভ|সংরক্ষণ/.test(b.textContent||''))b.addEventListener('click',function(){doc.querySelectorAll('.v81-video').forEach(function(v){v.saveNext&&v.saveNext()})})});
+  }
+ }catch(e){}
+}
+function enforce(){
+ // 1 drawer gap + items + icons
+ var drawer=document.getElementById('drawer');
+ if(drawer&&!drawer.querySelector('.v81-new')){
+  var nav=drawer.querySelector('nav')||drawer;
+  var gap=document.createElement('div');gap.className='v81-gap';
+  var nb=document.createElement('button');nb.className='v81-new';nb.type='button';nb.innerHTML='<i>➕</i> নতুন জন যোগ করুন';
+  nb.onclick=function(){var b=[].slice.call(document.querySelectorAll('button')).find(function(x){return /নতুন.*যোগ|প্রোফাইল.*যোগ/.test(x.textContent||'')&&x!==nb});if(b)b.click();else alert('নতুন জন যোগ করুন: সেটিংস থেকে প্রোফাইল যোগ করুন')};
+  var sb=document.createElement('button');sb.className='v81-settings';sb.type='button';sb.innerHTML='<i>⚙️</i> সেটিংস';
+  sb.onclick=function(){var s=drawer.querySelector('.sets summary,details summary');if(s)s.click()};
+  nav.appendChild(gap);nav.appendChild(nb);nav.appendChild(sb);
+ }
+ document.querySelectorAll('.box').forEach(function(box){
+  var h=box.querySelector('h2');if(!h)return;var ic=box.querySelector('.ico,.ic');if(!ic){ic=document.createElement('div');ic.className='ico';ic.style.fontSize='34px';box.insertBefore(ic,h)}
+  if((/পরিবারের যোগাযোগ/.test(h.textContent)||/family|clock/.test(box.getAttribute('onclick')||''))&&ic&&!/লাইফ ক্লক|নামাজ/.test(h.textContent))ic.textContent='🏠❤️';
+  if(/নামাজের খাতা/.test(h.textContent)&&ic)ic.textContent='🕌';
+  if(/লাইফ ক্লক/.test(h.textContent)&&ic)ic.textContent='🕰️';
+ });
+ // 2 settings voice label
+ document.querySelectorAll('section,div,label,b').forEach(function(el){
+  if(el.children.length===0&&/পরিবারের যোগাযোগ/.test(el.textContent||'')&&/কণ্ঠ|আওয়াজ|পুরুষ|বাংলা/.test((el.parentElement||{}).textContent||''))el.textContent=el.textContent.replace(/পরিবারের যোগাযোগ/g,'আওয়াজ ও কণ্ঠ');
+ });
+ // 3 complaint submit message, store member text only
+ document.querySelectorAll('form,div,section').forEach(function(f){
+  if(f.__v81c||!/সমস্যা\/অভিযোগ/.test(f.textContent||''))return;f.__v81c=1;
+  f.addEventListener('submit',function(){
+   var ta=f.querySelector('textarea,input[type=text]');var val=ta?ta.value.trim():'';
+   if(val){try{var q=JSON.parse(localStorage.getItem('v81_complaints')||'[]');q.push({text:val,at:Date.now()});localStorage.setItem('v81_complaints',JSON.stringify(q))}catch(e){}
+   speakBn('মোহাম্মদের কাছে পাঠাচ্ছি');}
+  },true);
+ });
+ // iframes
+ document.querySelectorAll('iframe').forEach(function(fr){
+  try{patchDoc(fr.contentDocument)}catch(e){}
+  if(!fr.__v81){fr.__v81=1;fr.addEventListener('load',function(){try{patchDoc(fr.contentDocument)}catch(e){}})}
+ });
+ patchDoc(document);
+}
+document.addEventListener('DOMContentLoaded',enforce);setInterval(enforce,700);enforce();
+window.__v81={speakBn:speakBn,videoSlot:videoSlot,SURAHS:SURAHS};
+})();
+</script>
 </html>
