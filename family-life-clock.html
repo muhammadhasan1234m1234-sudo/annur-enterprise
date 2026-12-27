@@ -2031,4 +2031,53 @@ function run(){rename();meanings();credit();capBtn()}
 document.addEventListener('DOMContentLoaded',run);setInterval(run,1500);run();
 })();
 </script>
+
+<style id="v77-style">
+#v74-credit,#v75-credit,#lb_credit{display:none!important}
+#v75-cap{display:none!important}
+body.v77-inner #v75-cap{display:block!important}
+</style>
+<script id="v77-fix">
+(function(){
+function innerOpen(){
+ return !!document.querySelector('#ov.show,#fampage.show,#setpage.show,#rtpage.show');
+}
+function pageName(){
+ var t=document.getElementById('ovt');
+ if(t&&t.textContent.trim())return t.textContent.trim();
+ var p=document.querySelector('#fampage.show h1,#fampage.show h2,#setpage.show h1,#setpage.show h2,#rtpage.show h1,#rtpage.show h2');
+ return p?p.textContent.trim():'লাইফ ক্লক';
+}
+function enforce(){
+ ['v74-credit','v75-credit','lb_credit'].forEach(function(id){var e=document.getElementById(id);if(e)e.remove()});
+ var open=innerOpen();
+ document.body.classList.toggle('v77-inner',open);
+ var b=document.getElementById('v75-cap');
+ if(b){
+  b.style.display=open?'block':'none';
+  b.setAttribute('aria-label','পৃষ্ঠার ছবি: '+pageName());
+  b.title=pageName();
+  if(!b._v77){
+   b._v77=1;
+   var old=b.onclick;
+   b.onclick=function(ev){
+    // Original English Life Clock behaviour: inside a document page the
+    // capture button opens the page-name picker, then saves that full
+    // page as a PNG named for the page (captureCurrentPage in the doc).
+    try{
+     var fr=document.querySelector('#fr iframe');
+     var w=fr&&fr.contentWindow;
+     if(document.querySelector('#ov.show')&&w&&typeof w.captureCurrentPage==='function'){
+      w.captureCurrentPage('download');return;
+     }
+    }catch(e){}
+    if(old)return old.call(b,ev);
+   };
+  }
+ }
+}
+document.addEventListener('DOMContentLoaded',enforce);
+setInterval(enforce,200);enforce();
+})();
+</script>
 </html>
