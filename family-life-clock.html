@@ -1240,7 +1240,6 @@ ov.innerHTML='<div style="background:linear-gradient(135deg,#0b5d3b,#12a150);col
 +'<span style="display:inline-flex"><svg width="54" height="54" viewBox="0 0 100 100" aria-label="পরিবার"><circle cx="50" cy="50" r="47" fill="#fff8ec" stroke="#c9a227" stroke-width="4"/><path d="M18 52 L50 24 L82 52" fill="none" stroke="#0b5d3b" stroke-width="7" stroke-linecap="round"/><path d="M28 50 V78 H72 V50" fill="none" stroke="#0b5d3b" stroke-width="6" stroke-linejoin="round"/><path d="M50 72 C38 62 34 55 38 49 C42 44 49 46 50 51 C51 46 58 44 62 49 C66 55 62 62 50 72Z" fill="#c9a227"/></svg></span><b style="font-size:21px">পরিবারের যোগাযোগ</b>'
 +'</div>'
 +'<div id="fam_msgs" style="flex:1;overflow:auto;padding:14px"></div>'
-+'<div style="display:flex;gap:8px;padding:10px 12px 0"><input id="fam_key" type="password" placeholder="ফ্রি এআই চাবি এখানে বসান" style="flex:1;padding:12px;border:2px solid #0b5d3b;border-radius:24px;font:inherit"><button id="fam_key_save" style="padding:12px 16px;border-radius:24px;border:0;background:#c9a227;color:#fff;font:inherit;font-weight:900;cursor:pointer">চাবি সেভ</button></div><div id="fam_key_st" style="padding:4px 16px;font-size:13px;color:#0b5d3b"></div>'
 +'<div style="display:flex;gap:8px;padding:12px"><input id="fam_in" placeholder="পরিবারের কথা জিজ্ঞেস করুন…" style="flex:1;padding:14px;border:2px solid #c9a227;border-radius:24px;font:inherit">'
 +'<button id="fam_send" style="padding:14px 20px;border-radius:24px;border:2px solid #8a6408;background:#0b5d3b;color:#fff;font:inherit;font-weight:900;cursor:pointer">পাঠান</button></div>';
 document.body.appendChild(ov);
@@ -1326,11 +1325,8 @@ function ask(q){
     setTimeout(function(){if(wait.textContent==='ভাবছি…')done(null)},12000);
   }else done(null);
 }
-function send(){var inp=document.getElementById('fam_in');var q=inp.value.trim();if(!q)return;inp.value='';if(/^AIza[\w-]{20,}$/.test(q)){localStorage.setItem('lb_gkey',q);famKeySt();add('bot','✓ চাবি সেভ হয়েছে। এখন প্রশ্ন করুন।');return}famStopSpeak();add('me',q);ask(q)}
+function send(){var inp=document.getElementById('fam_in');var q=inp.value.trim();if(!q)return;inp.value='';if(/^AIza[\w-]{20,}$/.test(q)){localStorage.setItem('lb_gkey',q);add('bot','✓ চাবি সেভ হয়েছে। এখন প্রশ্ন করুন।');return}famStopSpeak();add('me',q);ask(q)}
 document.getElementById('fam_send').onclick=send;
-function famKeySt(){var e=document.getElementById('fam_key_st');if(e)e.textContent=localStorage.getItem('lb_gkey')?'✓ চাবি সেভ আছে, এআই চালু।':'চাবি বসালে এআই উত্তর দেবে।'}
-document.getElementById('fam_key_save').onclick=function(){var k=document.getElementById('fam_key').value.trim();if(!k)return;localStorage.setItem('lb_gkey',k);document.getElementById('fam_key').value='';famKeySt();add('bot','✓ চাবি সেভ হয়েছে। এখন প্রশ্ন করুন।')};
-famKeySt();
 document.getElementById('fam_in').addEventListener('keydown',function(e){if(e.key==='Enter')send()});
 document.getElementById('fam_back').onclick=function(){famStopSpeak();ov.style.display='none'};
 var greeted=false;
