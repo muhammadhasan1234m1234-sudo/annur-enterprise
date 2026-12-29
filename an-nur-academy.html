@@ -2,21 +2,26 @@
 <section id=home class='page on'><div class=grid>
 <div class='card big' onclick="show('search')">🔎<br>ছাত্রী খুঁজুন</div>
 <div class='card big' onclick="show('report')">📊<br>ছাত্রীদের তালিকা</div>
+<div class='card big' onclick="show('fee')">💰<br>বেতন</div>
 </div>
 <div class=card><h2>ভর্তির লিংক ছাত্রীকে পাঠান</h2><p>এই লিংক কপি করে WhatsApp-এ ছাত্রীকে দিন। সে ভর্তি হলে তথ্য সরাসরি আপনার তালিকায় আসবে, ইনশাআল্লাহ।</p><button class=gold onclick=copyVorti()>ভর্তির লিংক কপি করুন</button></div>
 </section>
-<section id=search class=page><div class=card><h2>ছাত্রী খুঁজুন</h2><label>শিক্ষিকার গোপন নম্বর</label><input id=pinSearch type=password placeholder='গোপন নম্বর দিন' oninput="savePin(this.value)"><input id=q inputmode=numeric placeholder='মোবাইলের শেষ ৪ সংখ্যা'>
+<section id=search class=page><div class=card><h2>ছাত্রী খুঁজুন</h2><input id=q inputmode=numeric placeholder='মোবাইলের শেষ ৪ সংখ্যা'>
 <div class=modes><button class='ghost sel' onclick="setMode('last4',this)">শেষের ৪ সংখ্যা দিয়ে খুঁজুন</button><button class=ghost onclick="setMode('name',this)">নাম দিয়ে খুঁজুন</button><button class=ghost onclick="setMode('id',this)">আইডি নম্বর দিয়ে খুঁজুন</button></div>
 <button class=primary onclick=searchStudent()>খুঁজুন</button><div id=searchResult></div></div></section>
+<section id=fee class=page><div class=card><h2>বেতন</h2><p>ছাত্রী খুঁজুন, তারপর বেতন দেওয়া হলে “বেতন দিন” টিপুন।</p><input id=qFee inputmode=numeric placeholder='মোবাইলের শেষ ৪ সংখ্যা'>
+<div class=modes id=feeModes><button class='ghost sel' onclick="setFeeMode('last4',this)">শেষের ৪ সংখ্যা দিয়ে খুঁজুন</button><button class=ghost onclick="setFeeMode('name',this)">নাম দিয়ে খুঁজুন</button><button class=ghost onclick="setFeeMode('id',this)">আইডি নম্বর দিয়ে খুঁজুন</button></div>
+<button class=primary onclick=searchFee()>খুঁজুন</button><div id=feeResult></div></div></section>
 <section id=report class=page><div class=card><h2>ছাত্রীদের তালিকা</h2><p>সব ছাত্রীর তথ্য দেখতে গোপন নম্বর দিয়ে তালিকা খুলুন।</p><label>শিক্ষিকার গোপন নম্বর</label><input id=pinReport type=password placeholder='গোপন নম্বর দিন' oninput="savePin(this.value)"><button class=primary onclick=renderReport()>তালিকা দেখুন</button><p id=summary></p><div id=reportTable></div><button class=gold onclick=window.print()>ছাপা / PDF</button></div></section>
-</div><nav class=nav><button onclick="show('home')">হোম</button><button onclick="show('search')">ছাত্রী খুঁজুন</button><button onclick="show('report')">ছাত্রীদের তালিকা</button></nav>
+</div><nav class=nav><button onclick="show('home')">হোম</button><button onclick="show('search')">ছাত্রী খুঁজুন</button><button onclick="show('report')">ছাত্রীদের তালিকা</button><button onclick="show('fee')">বেতন</button></nav>
 <script>const WA='8801611159580';
 const BACKEND='https://script.google.com/macros/s/AKfycbx8l8Pne7Ie2P53M5LC-_bW0gbdYTjkw-WxDH3dqyHhqRdMJ9Hkedm_cdqpGxGjbDR-gw/exec';
 function backend(params){return new Promise(function(res,rej){var cb='cb'+Date.now()+Math.floor(Math.random()*1000000);var s=document.createElement('script');var t=setTimeout(function(){cleanup();rej(new Error('timeout'))},30000);function cleanup(){clearTimeout(t);try{delete window[cb]}catch(e){window[cb]=undefined}if(s.parentNode)s.parentNode.removeChild(s)}window[cb]=function(d){cleanup();res(d)};s.onerror=function(){cleanup();rej(new Error('load'))};var q=Object.keys(params).map(function(k){return encodeURIComponent(k)+'='+encodeURIComponent(params[k]==null?'':params[k])}).join('&');s.src=BACKEND+'?'+q+'&callback='+cb;document.head.appendChild(s)})}
 
 function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function getPin(){return localStorage.getItem('annur_pin')||''}
-function savePin(v){localStorage.setItem('annur_pin',v);var a=document.getElementById('pinSearch'),b=document.getElementById('pinReport');if(a&&a.value!==v)a.value=v;if(b&&b.value!==v)b.value=v}
+const DEFAULT_PIN='এখানে-নিজের-গোপন-নম্বর-লিখুন';
+function getPin(){return localStorage.getItem('annur_pin')||DEFAULT_PIN}
+function savePin(v){localStorage.setItem('annur_pin',v);var b=document.getElementById('pinReport');if(b&&b.value!==v)b.value=v}
 function norm(s){return{id:s.id,date:s.date||'',name:s.name||'',age:s.age||'',address:s.address||s.addr||'',guardian:s.guardian||'',mobile:s.mobile||'',before:s.before||'',course:s.course||'',hifz:s.hifz||'',hours:s.hours||'',ptime:s.ptime||'',source:s.source||'',fee:s.fee||s.feePaid||'না'}}
 document.addEventListener('DOMContentLoaded',function(){savePin(getPin())});
 
@@ -43,6 +48,16 @@ let a=(r.students||[]).map(norm);let paid=a.filter(x=>x.fee=='হ্যাঁ').
 sum.innerHTML='মোট ছাত্রী: <b>'+a.length+'</b> | বেতন দিয়েছেন: <b>'+paid+'</b> | বেতন বাকি: <b>'+(a.length-paid)+'</b>';
 tab.innerHTML=a.length?'<table><tr><th>আইডি</th><th>নাম</th><th>মোবাইল</th><th>তারিখ</th><th>বেতন</th><th></th></tr>'+a.map(x=>'<tr><td>'+esc(x.id)+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.mobile)+'</td><td>'+esc(x.date)+'</td><td>'+esc(x.fee)+'</td><td><button onclick="toggleFee('+Number(x.id)+',\''+esc(x.fee)+'\')">বেতন বদলান</button></td></tr>').join('')+'</table>':'<p>এখনো কোনো ছাত্রী ভর্তি হননি।</p>';
 }catch(e){sum.innerHTML='ইন্টারনেটে তালিকা আনা যায়নি। ইন্টারনেট ঠিক করে আবার টিপুন।'}}
+
+let feeMode='last4';
+function setFeeMode(m,btn){feeMode=m;document.querySelectorAll('#feeModes button').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');let q=document.getElementById('qFee');q.value='';if(m=='name'){q.inputMode='text';q.placeholder='ছাত্রীর নাম লিখুন'}else{q.inputMode='numeric';q.placeholder=m=='last4'?'মোবাইলের শেষ ৪ সংখ্যা':'আইডি নম্বর (যেমন ১০০১)'}}
+async function searchFee(){let q=document.getElementById('qFee').value.trim();let box=document.getElementById('feeResult');if(!q){box.innerHTML='<p>খোঁজার লেখা দিন।</p>';return}
+box.innerHTML='<p>খোঁজা হচ্ছে…</p>';let qq=feeMode=='name'?q:bn2en(q).replace(/\D/g,'');
+try{let r=await backend({action:'search',pin:getPin(),mode:feeMode,q:qq});if(!r||!r.ok){box.innerHTML='<p>তথ্য আনা যায়নি। আবার খুঁজুন।</p>';return}
+let a=(r.students||[]).map(norm);let month=new Date().toLocaleDateString('bn-BD',{month:'long',year:'numeric'});
+box.innerHTML=a.length?a.map(x=>'<div class=card><h3>'+esc(x.name)+' (আইডি '+esc(x.id)+')</h3><p>মোবাইল: '+esc(x.mobile)+'</p><p>'+esc(month)+' মাসের বেতন: <b>'+(x.fee=='হ্যাঁ'?'দেওয়া হয়েছে ✅':'বাকি আছে')+'</b></p>'+(x.fee=='হ্যাঁ'?'<button class=ghost onclick="markFee('+Number(x.id)+',\'না\')">বাকি করুন</button>':'<button class=primary onclick="markFee('+Number(x.id)+',\'হ্যাঁ\')">বেতন দিন</button>')+'</div>').join(''):'<p>কোনো ছাত্রী পাওয়া যায়নি।</p>';
+}catch(e){box.innerHTML='<p>ইন্টারনেটে খোঁজা যায়নি।</p>'}}
+async function markFee(id,fee){try{let r=await backend({action:'setFee',pin:getPin(),id:id,fee:fee});if(!r||!r.ok){alert('বদলানো যায়নি।');return}searchFee()}catch(e){alert('ইন্টারনেটে বদলানো যায়নি।')}}
 async function toggleFee(id,cur){try{let r=await backend({action:'setFee',pin:getPin(),id:id,fee:cur=='হ্যাঁ'?'না':'হ্যাঁ'});if(!r||!r.ok){alert('বদলানো যায়নি। গোপন নম্বর ঠিক আছে কি না দেখুন।');return}renderReport()}catch(e){alert('ইন্টারনেটে বদলানো যায়নি।')}}
-document.addEventListener('input',e=>{if(e.target.id=='q'&&mode!='name')e.target.value=e.target.value.replace(/[^0-9০-৯]/g,'')});
+document.addEventListener('input',e=>{if((e.target.id=='q'&&mode!='name')||(e.target.id=='qFee'&&feeMode!='name'))e.target.value=e.target.value.replace(/[^0-9০-৯]/g,'')});
 </script></body></html>
