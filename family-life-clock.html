@@ -544,7 +544,7 @@ function needFill(){var N=lbNeeds(),b=document.getElementById("need_box");if(!b)
 /* ===== family competition, daily encouragement, prayer book ===== */
 LB.D.enc=true;LB.D.encEvery=60;
 var LIFE_KEY="ck_life_clock_tracker_v2",NS_KEY="ns_namaz_v1";
-function ymdM(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
+function ymdM(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")} function normMonth(v){var t=String(v||"").trim().replace(/^M/,"");var m=t.match(/(\d{4})-(\d{1,2})/);if(m)return m[1]+"-"+String(+m[2]).padStart(2,"0");var mn={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};var m2=t.toLowerCase().match(/(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*.*?(\d{4})/);if(m2)return m2[2]+"-"+String(mn[m2[1]]).padStart(2,"0");var d=new Date(t);if(!isNaN(d))return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");return t}
 function jget(k){try{return JSON.parse(ls(k)||"{}")||{}}catch(e){return {}}}
 function uid(){var u=ls("lb_uid");if(!u){u="u"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);ls("lb_uid",u)}return u}
 function countChecks(o){var n=0;for(var k in o){if(o[k]==="check")n++;else if(k==="20"&&parseFloat(String(o[k]).replace(/[০-৯]/g,function(d){return "০১২৩৪৫৬৭৮৯".indexOf(d)}))>=10)n++}return n}
@@ -563,9 +563,8 @@ window.lbLoc=lbLoc;
 function famSend(manual,month,life,ns){
  if(window.__lcLeaderMode){if(manual&&window.LB)LB.toast("পরিবারের পয়েন্টে আপনার নিজের পয়েন্ট যোগ হয় না।");return}
  var u=famUrl();if(!u){if(manual)LB.toast("আগে প্রতিযোগিতার লিংক বসাও।");return}
- if(isAdmin()&&!famAdm().me){if(manual)LB.toast("তুমি পরিচালক। নিজের পয়েন্ট পাঠাতে 'আমিও খেলব' চালু করো।");return}
  var p=LB.P(),st=myStats(life,ns);
- var body=JSON.stringify({id:uid()+"_"+(ls("lb_current_profile")||"main"),name:p.name||"নাম নেই",age:p.age||"",photo:p.photo||"",month:(month||ymdM(new Date())),points:st.points,namazFull:st.namazFull,namazPts:st.namazPts,days:st.days,email:"",loc:lbLoc()});
+ var body=JSON.stringify({id:uid()+"_"+(ls("lb_current_profile")||"main"),name:p.name||"নাম নেই",age:p.age||"",photo:p.photo||"",month:'M'+String(month||ymdM(new Date())).replace(/^M/,''),points:st.points,namazFull:st.namazFull,namazPts:st.namazPts,days:st.days,email:"",loc:lbLoc()});
  try{fetch(u,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:body})
   .then(function(){ls("lb_fam_sent",String(Date.now()));famStatus();if(manual)LB.toast("✓ পয়েন্ট পাঠানো হয়েছে: এই মাসে "+lbBn(st.points)+" পয়েন্ট")})
   .catch(function(){if(manual)LB.toast("পাঠানো যায়নি। ইন্টারনেট চালু আছে কিনা দেখো।")})}catch(e){}
@@ -601,7 +600,7 @@ function famSetMonth(v){famMonth=v;famRender()}
 function tk(n){return "৳"+lbBn((Math.round(n*100)/100).toFixed(2))}
 function famRender(){var box=document.getElementById("fam_box"),j=famData||{};
  if(j.error==="pin"){box.innerHTML='<p class="fm-note">গোপন নম্বর মেলেনি। সেটিংয়ে যে নম্বর লিখেছ আর Apps Script কোডের প্রথম লাইনের নম্বর একই কিনা দেখো।</p>';return}
- var all=(j.rows||[]).map(function(r){r.m=String(r.month).replace(/^M/,"");return r});
+ var all=(j.rows||[]).map(function(r){r.m=normMonth(r.month);return r});
  var months=[];all.forEach(function(r){if(months.indexOf(r.m)<0)months.push(r.m)});var cur=ymdM(new Date());if(months.indexOf(cur)<0)months.push(cur);months.sort().reverse();
  var mm=famMonth||cur;
  var rows=all.filter(function(r){return r.m===mm});
