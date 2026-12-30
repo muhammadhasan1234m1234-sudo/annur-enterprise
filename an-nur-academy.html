@@ -77,14 +77,14 @@ td button{padding:8px;margin:0;font-size:13px;white-space:nowrap}
 <div class='card big' onclick="show('report')">📊<br>ছাত্রীদের তালিকা</div>
 <div class='card big' onclick="show('fee')">💰<br>বেতন</div>
 </div>
-<div class=card><h2>ভর্তির লিংক ছাত্রীকে পাঠান</h2><p>এই লিংক কপি করে WhatsApp-এ ছাত্রীকে দিন। সে ভর্তি হলে তথ্য সরাসরি আপনার তালিকায় আসবে, ইনশাআল্লাহ।</p><button class=gold onclick=copyVorti()>ভর্তির লিংক কপি করুন</button><button class=primary style='background:#128c4a' onclick=openWhatsAppVorti()>💬 WhatsApp-এ ভর্তির লিংক পাঠান</button></div>
+<div class=card><button class=primary style='background:#128c4a' onclick=openWhatsAppVorti()>💬 WhatsApp-এ ভর্তির লিংক পাঠান</button><button class=gold onclick=copyVorti()>ভর্তির লিংক কপি করুন</button></div>
 </section>
 <section id=search class=page><div class=card><h2>ছাত্রী খুঁজুন</h2><input id=q inputmode=numeric placeholder='মোবাইলের শেষ ৪ সংখ্যা'>
 <div class=modes><button class='ghost sel' onclick="setMode('last4',this)">শেষের ৪ সংখ্যা দিয়ে খুঁজুন</button><button class=ghost onclick="setMode('name',this)">নাম দিয়ে খুঁজুন</button><button class=ghost onclick="setMode('id',this)">আইডি নম্বর দিয়ে খুঁজুন</button></div>
 <button class=primary onclick=searchStudent()>খুঁজুন</button><div id=searchResult></div></div></section>
 <section id=fee class=page><div class=card><h2>বেতন</h2><p>ছাত্রী খুঁজুন, তারপর বেতন দেওয়া হলে “বেতন দিন” টিপুন।</p><input id=qFee inputmode=numeric placeholder='মোবাইলের শেষ ৪ সংখ্যা'>
 <div class=modes id=feeModes><button class='ghost sel' onclick="setFeeMode('last4',this)">শেষের ৪ সংখ্যা দিয়ে খুঁজুন</button><button class=ghost onclick="setFeeMode('name',this)">নাম দিয়ে খুঁজুন</button><button class=ghost onclick="setFeeMode('id',this)">আইডি নম্বর দিয়ে খুঁজুন</button></div>
-<button class=primary onclick=searchFee()>খুঁজুন</button><div id=feeResult></div></div><div class=card><h2>🧾 বেতনের রসিদ</h2><p>বেতন দেওয়ার প্রমাণ হিসেবে রসিদ বানান। ছাত্রীর নাম, মাস ও টাকার পরিমাণ লিখে “রসিদ বানান” টিপুন।</p>
+<button class=primary onclick=searchFee()>খুঁজুন</button><div id=feeResult></div></div><div class=card id=receiptCard style='display:none'><h2>🧾 বেতনের রসিদ</h2><p>বেতন দেওয়ার প্রমাণ হিসেবে রসিদ বানান। ছাত্রীর নাম, মাস ও টাকার পরিমাণ লিখে “রসিদ বানান” টিপুন।</p>
 <label>ছাত্রীর নাম</label><input id=rName placeholder='ছাত্রীর নাম'>
 <label>আইডি নম্বর (দিলেই নাম ও বেতন নিজে নিজে আসবে)</label><input id=rId inputmode=numeric placeholder='যেমন 1001' oninput=lookupReceiptId()>
 <label>মোবাইল / WhatsApp নম্বর</label><input id=rMobile inputmode=numeric placeholder='01xxxxxxxxx'>
@@ -93,9 +93,9 @@ td button{padding:8px;margin:0;font-size:13px;white-space:nowrap}
 <label>বেতন পেয়েছি (টাকা)</label><input id=rAmount inputmode=numeric placeholder='কত টাকা পেয়েছেন লিখুন' oninput=calcDue()>
 <label>বাকি আছে</label><div id=rDue class='duebox ok'>বাকি নেই ✅</div>
 <label>তারিখ</label><input id=rDate type=date>
-<button class=primary onclick=makeReceipt()>রসিদ বানান</button>
+<button class=primary onclick=saveReceipt()>সেভ করুন</button>
 <div id=receiptOut></div>
-<div id=receiptActions class=noprint style='display:none'><button class=gold onclick=window.print()>রসিদ ছাপুন</button><button class=primary onclick=shareReceiptImage()>💬 WhatsApp-এ রসিদের ছবি পাঠান</button><button class=primary style='background:#128c4a' onclick=shareReceipt()>WhatsApp-এ রসিদের লেখা পাঠান</button><button class=ghost onclick=copyReceipt()>রসিদের লেখা কপি করুন</button></div>
+<div id=receiptActions class=noprint style='display:none'><button class=primary style='background:#128c4a' onclick=shareReceipt()>💬 WhatsApp-এ পাঠান</button></div>
 </div></section>
 <section id=report class=page><div class=card><h2>ছাত্রীদের তালিকা</h2><p>তালিকা নিজে নিজে আসবে, ইনশাআল্লাহ।</p><p id=summary></p><div id=reportTable></div></div></section>
 <section id=settings class=page><div class=card><h2>⚙️ সেটিংস</h2><h3>রং পরিবর্তন করুন</h3><p>পছন্দের রঙে টিপ দিন। রং মনে থাকবে।</p><div class=swatches>
@@ -119,7 +119,7 @@ function savePin(v){localStorage.setItem('annur_pin',v)}
 function norm(s){return{id:s.id,date:s.date||'',name:s.name||'',age:s.age||'',address:s.address||s.addr||'',guardian:s.guardian||'',mobile:s.mobile||'',before:s.before||'',course:s.course||'',hifz:s.hifz||'',hours:s.hours||'',ptime:s.ptime||'',source:s.source||'',fee:s.fee||s.feePaid||'না'}}
 document.addEventListener('DOMContentLoaded',function(){savePin(getPin())});
 
-function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo(0,0);if(id=='report')renderReport();if(id=='fee')initReceipt();}
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo(0,0);if(id=='report')renderReport();if(id=='fee'){initReceipt();document.getElementById('receiptCard').style.display='none'}}
 function students(){try{return JSON.parse(localStorage.getItem('annur_students')||'[]')}catch(e){return[]}}
 function saveStudents(a){localStorage.setItem('annur_students',JSON.stringify(a))}
 let mode='last4';
@@ -145,11 +145,11 @@ tab.innerHTML=a.length?a.map(x=>'<div class=stu><div class=idb><small>আইড�
 
 let feeMode='last4';
 function setFeeMode(m,btn){feeMode=m;document.querySelectorAll('#feeModes button').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');let q=document.getElementById('qFee');q.value='';if(m=='name'){q.inputMode='text';q.placeholder='ছাত্রীর নাম লিখুন'}else{q.inputMode='numeric';q.placeholder=m=='last4'?'মোবাইলের শেষ ৪ সংখ্যা':'আইডি নম্বর (যেমন ১০০১)'}}
-async function searchFee(){let q=document.getElementById('qFee').value.trim();let box=document.getElementById('feeResult');if(!q){box.innerHTML='<p>খোঁজার লেখা দিন।</p>';return}
+async function searchFee(){document.getElementById('receiptCard').style.display='none';document.getElementById('receiptActions').style.display='none';lastReceipt=null;let q=document.getElementById('qFee').value.trim();let box=document.getElementById('feeResult');if(!q){box.innerHTML='<p>খোঁজার লেখা দিন।</p>';return}
 box.innerHTML='<p>খোঁজা হচ্ছে…</p>';let qq=feeMode=='name'?q:bn2en(q).replace(/\D/g,'');
 try{let r=await backend({action:'search',pin:getPin(),mode:feeMode,q:qq});if(!r||!r.ok){box.innerHTML='<p>তথ্য আনা যায়নি। আবার খুঁজুন।</p>';return}
 let a=(r.students||[]).map(norm);let month=new Date().toLocaleDateString('bn-BD',{month:'long',year:'numeric'});
-box.innerHTML=a.length?a.map(x=>'<div class=card><h3>'+esc(x.name)+' (আইডি <span class=num>'+esc(x.id)+'</span>)</h3><p>মোবাইল: <span class=num>'+esc(x.mobile)+'</span></p><p>'+esc(month)+' মাসের বেতন: <b>'+(x.fee=='হ্যাঁ'?'দেওয়া হয়েছে ✅':'বাকি আছে')+'</b></p>'+(x.fee=='হ্যাঁ'?'<button class=gold onclick="receiptFor(\''+esc(x.name).replace(/'/g,'')+'\','+Number(x.id)+',\''+esc(x.mobile)+'\','+(String(x.hours).includes('২')||String(x.hours)=='2'?2000:1000)+')">🧾 রসিদ দিন</button><button class=ghost onclick="markFee('+Number(x.id)+',\'না\')">বাকি করুন</button>':'<button class=primary onclick="markFee('+Number(x.id)+',\'হ্যাঁ\')">বেতন দিন</button>')+'</div>').join(''):'<p>কোনো ছাত্রী পাওয়া যায়নি।</p>';
+box.innerHTML=a.length?a.map(x=>'<div class=card><h3>'+esc(x.name)+' (আইডি <span class=num>'+esc(x.id)+'</span>)</h3><p>মোবাইল: <span class=num>'+esc(x.mobile)+'</span></p><p>'+esc(month)+' মাসের বেতন: <b>'+(x.fee=='হ্যাঁ'?'দেওয়া হয়েছে ✅':'বাকি আছে')+'</b></p>'+(x.fee=='হ্যাঁ'?'<button class=gold onclick="receiptFor(\''+esc(x.name).replace(/'/g,'')+'\','+Number(x.id)+',\''+esc(x.mobile)+'\','+(String(x.hours).includes('২')||String(x.hours)=='2'?2000:1000)+')">🧾 রসিদ দিন</button><button class=ghost onclick="markFee('+Number(x.id)+',\'না\')">বাকি করুন</button>':'<button class=primary onclick="receiptFor(\''+esc(x.name).replace(/'/g,'')+'\','+Number(x.id)+',\''+esc(x.mobile)+'\','+(String(x.hours).includes('২')||String(x.hours)=='2'?2000:1000)+')">বেতন দিন</button>')+'</div>').join(''):'<p>কোনো ছাত্রী পাওয়া যায়নি।</p>';
 }catch(e){box.innerHTML='<p>ইন্টারনেটে খোঁজা যায়নি।</p>'}}
 async function markFee(id,fee){try{let r=await backend({action:'setFee',pin:getPin(),id:id,fee:fee});if(!r||!r.ok){alert('বদলানো যায়নি।');return}searchFee()}catch(e){alert('ইন্টারনেটে বদলানো যায়নি।')}}
 document.addEventListener('input',e=>{if((e.target.id=='q'&&mode!='name')||(e.target.id=='qFee'&&feeMode!='name'))e.target.value=e.target.value.replace(/[^0-9০-৯]/g,'')});
@@ -158,7 +158,8 @@ document.addEventListener('input',e=>{if((e.target.id=='q'&&mode!='name')||(e.ta
 let lastReceipt=null;
 function initReceipt(){let m=document.getElementById('rMonth');if(!m.value)m.value=new Date().toLocaleDateString('bn-BD',{month:'long',year:'numeric'});let d=document.getElementById('rDate');if(!d.value)d.value=new Date().toISOString().slice(0,10);renderReceiptList()}
 function receipts(){try{return JSON.parse(localStorage.getItem('annur_receipts')||'[]')}catch(e){return[]}}
-function receiptFor(name,id,mobile,amount){show('fee');document.getElementById('rName').value=name;document.getElementById('rId').value=id;document.getElementById('rMobile').value=mobile;document.getElementById('rTotal').value=amount;document.getElementById('rAmount').value='';calcDue();document.getElementById('rAmount').focus()}
+function receiptFor(name,id,mobile,amount){show('fee');document.getElementById('receiptCard').style.display='block';document.getElementById('receiptActions').style.display='none';document.getElementById('receiptOut').innerHTML='';lastReceipt=null;document.getElementById('rName').value=name;document.getElementById('rId').value=id;document.getElementById('rMobile').value=mobile;document.getElementById('rTotal').value=amount;document.getElementById('rAmount').value='';calcDue();calcDue();document.getElementById('receiptCard').scrollIntoView({behavior:'smooth'});document.getElementById('rAmount').focus()}
+async function saveReceipt(){let amount=bn2en(document.getElementById('rAmount').value).replace(/\D/g,'');if(!amount){alert('⚠️ টাকার ঘর খালি আছে। কত টাকা পেয়েছেন লিখুন।');return}let id=bn2en(document.getElementById('rId').value).replace(/\D/g,'');if(id){try{let r=await backend({action:'setFee',pin:getPin(),id:Number(id),fee:'হ্যাঁ'});if(!r||!r.ok){alert('সেভ করা যায়নি। আবার চেষ্টা করুন।');return}}catch(e){alert('ইন্টারনেটে সেভ করা যায়নি।');return}}makeReceipt()}
 function makeReceipt(){initReceipt();let name=document.getElementById('rName').value.trim();let amount=bn2en(document.getElementById('rAmount').value).replace(/\D/g,'');if(!name||!amount){alert('⚠️ টাকার ঘর খালি আছে। কত টাকা পেয়েছেন লিখুন, তারপর রসিদ বানান।');return}
 let list=receipts();let no=list.length?Math.max.apply(null,list.map(r=>r.no||0))+1:1;
 let total=Number(bn2en(document.getElementById('rTotal').value).replace(/\D/g,''))||Number(amount);let due=Math.max(0,total-Number(amount));lastReceipt={total:total,due:due,no:no,name:name,id:document.getElementById('rId').value.trim(),mobile:document.getElementById('rMobile').value.trim(),month:document.getElementById('rMonth').value.trim(),amount:amount,date:document.getElementById('rDate').value};
@@ -167,7 +168,6 @@ document.getElementById('receiptOut').innerHTML='<div class=receipt><div>بسم 
 document.getElementById('receiptActions').style.display='block';renderReceiptList()}
 function receiptText(){if(!lastReceipt)return'';let r=lastReceipt;return 'আসসালামু আলাইকুম।\nআন-নূর একাডেমি — বেতনের রসিদ\nছাত্রীর নাম: '+r.name+(r.id?'\nআইডি: '+r.id:'')+'\nমাস: '+r.month+'\nমোট বেতন: ৳ '+(r.total||r.amount)+'\nবেতনের টাকা পেয়েছি: ৳ '+r.amount+(r.due>0?'\nবাকি আছে: ৳ '+r.due:'\nবাকি নেই')+'\nতারিখ: '+r.date+'\nআলহামদুলিল্লাহ, বেতন গ্রহণ করা হয়েছে। জাযাকুমুল্লাহু খাইরান।'}
 function shareReceipt(){if(!document.getElementById('rAmount').value.trim()){alert('⚠️ টাকার ঘর খালি আছে। কত টাকা পেয়েছেন লিখুন।');return}if(!lastReceipt)makeReceipt();if(!lastReceipt)return;if(!lastReceipt)return;let num=bn2en(lastReceipt.mobile||'').replace(/\D/g,'');if(num.startsWith('01'))num='88'+num;let url=(num?'https://wa.me/'+num:'https://wa.me/')+'?text='+encodeURIComponent(receiptText());window.open(url,'_blank')}
-function copyReceipt(){if(navigator.clipboard)navigator.clipboard.writeText(receiptText());alert('রসিদের লেখা কপি হয়েছে।')}
 function renderReceiptList(){}
 
 function vortiLink(){return location.origin+location.pathname.replace('an-nur-academy.html','an-nur-vorti.html')}
