@@ -234,19 +234,19 @@ function openChat(i){
  document.getElementById('wa').classList.add('open');
  var r=ROWS[i],ch=document.getElementById('wa_chat');
  var h='<div id="wa_head"><button onclick="closeChat()" style="background:none;border:0;color:#fff;font-size:22px;cursor:pointer">←</button>'
-  +ava(r)+'<b style="font-size:19px;flex:1">'+esc(r.name||'নাম নাই')+'</b>'+'<button onclick="lbCall(false,ROWS[CUR].id)" aria-label="ভয়েস কল" style="background:#128c7e;color:#fff;border:0;border-radius:50%;width:46px;height:46px;font-size:21px;cursor:pointer">📞</button>'+'<button onclick="lbCall(true,ROWS[CUR].id)" aria-label="ভিডিও কল" title="ভিডিও কল" style="background:#075e54;color:#fff;border:0;border-radius:50%;width:46px;height:46px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="3" fill="#fff"/><path d="M15 10.5 22 6v12l-7-4.5z" fill="#fff"/></svg></button>'+locBtn(r)+'</div><div id="wa_msgs">';
+  +ava(r)+'<b style="font-size:19px;flex:1">'+esc(r.name||'নাম নাই')+'</b>'+locBtn(r)+'</div><div id="wa_msgs">';
  if(!r.msgs.length)h+='<div class="bub them">এখনো কোনো বার্তা পাঠায়নি। তুমি আগে লিখতে পারো।</div>';
  r.msgs.forEach(function(m,mi){var tx=m.text||m.t||'';if(/^🎤/.test(tx))h+='<div class="bub '+(m.from==='leader'?'me':'them')+'">'+waVoiceHTML(m.dur)+'</div>';else h+='<div class="bub '+(m.from==='leader'?'me':'them')+'">'+esc(tx)+'</div>'});
  h+='</div><div id="wa_wave" style="padding:0 14px"></div>'
   +'<div id="wa_bar"><textarea id="reply" rows="1" placeholder="উত্তর লেখো…" oninput="waBtn()"></textarea>'
-  +'<button id="wa_mic" onclick="waMicTap()">🎤</button></div><p id="rmsg" style="font-weight:800;padding:0 14px;margin:4px 0"></p>';
+  +'<button id="wa_mic" onclick="waMicTap()" aria-label="পাঠান">➤</button></div><p id="rmsg" style="font-weight:800;padding:0 14px;margin:4px 0"></p>';
  ch.innerHTML=h;
 Array.prototype.forEach.call(ch.querySelectorAll('.lb-vplay'),function(pb,vi){var vms=r.msgs.filter(function(x){return /^🎤/.test(x.text||x.t||'')});pb.onclick=function(){waVoicePlay(vms[vi])}});
 var ms=document.getElementById('wa_msgs');ms.scrollTop=ms.scrollHeight;
 }
 function closeChat(){document.getElementById('wa').classList.remove('open');CUR=-1;drawHelp()}
 function waBtn(){var t=document.getElementById('reply'),b=document.getElementById('wa_mic');
- if(t&&b)b.textContent=t.value.trim()?'➤':'🎤'}
+ if(t&&b)b.textContent='➤'}
 function sendReplyText(t,audio,dur){
  if(CUR<0||!t)return;
  var c=cfg(),r=ROWS[CUR];
@@ -259,7 +259,7 @@ function sendReplyText(t,audio,dur){
 var _waSR=null,_waOn=false,_waText='',_waRec=null,_waChunks=[],_waStart=0;
 function waMicTap(){
  var t=document.getElementById('reply');
- if(t&&t.value.trim()){var v=t.value.trim();t.value='';sendReplyText(v);return}
+ if(t&&t.value.trim()){var v=t.value.trim();t.value='';sendReplyText(v)}return;
  var wave=document.getElementById('wa_wave'),b=document.getElementById('wa_mic');
  if(_waOn){_waOn=false;try{if(_waSR)_waSR.stop()}catch(e){}try{clearInterval(window._waWaveIv)}catch(e){}
   if(wave)wave.innerHTML='';if(b)b.textContent='🎤';
@@ -473,7 +473,7 @@ window.openChat=function(i){oldOpen(i);var r=ROWS[i];if(!r)return;
   el.appendChild(meta)});
  /* attach button */
  var bar=document.getElementById('wa_bar');
- if(bar&&!document.getElementById('wa_attach')){
+ if(false&&bar&&!document.getElementById('wa_attach')){
   var b=document.createElement('button');b.id='wa_attach';b.type='button';b.textContent='📎';
   b.setAttribute('aria-label','ছবি পাঠাও');
   b.style.cssText='width:46px;height:46px;flex:0 0 46px;border-radius:50%;border:0;background:#fff;color:#54656f;font-size:22px;cursor:pointer';
@@ -549,7 +549,7 @@ window.AM_MEAN={"আস্তাগফিরুল্লাহ": "অর্থ: 
 function clean(){
  document.querySelectorAll('button').forEach(function(b){
   var t=(b.textContent||'').trim(),oc=b.getAttribute('onclick')||'';
-  if(t==='প্রিন্ট'||t.indexOf('নম্বর দিয়ে ছবি')>=0||(oc.indexOf('lbCall')>=0&&!(b.closest&&b.closest('#wa')))||b.id==='fam_mic')b.remove();
+  if(t==='প্রিন্ট'||t.indexOf('নম্বর দিয়ে ছবি')>=0||oc.indexOf('lbCall')>=0||b.id==='fam_mic')b.remove();
  });
  ['help_attach','help_photo','fam_wave'].forEach(function(id){var e=document.getElementById(id);if(e)e.remove()});
  var hi=document.getElementById('help_in');if(hi)hi.placeholder='সমস্যা বা পরামর্শ লিখুন…';
@@ -617,3 +617,10 @@ window.__v40={stopAll:stopAll40};
 })();
 </script>
 </html>
+<script>/* leader50: no photo/mic/call options in problem section */
+(function(){function clean50(){var a=document.getElementById('wa_attach');if(a)a.remove();
+document.querySelectorAll('#wa_head button').forEach(function(b){var oc=b.getAttribute('onclick')||'';if(oc.indexOf('lbCall')>=0)b.remove()});
+var m=document.getElementById('wa_mic');if(m){m.textContent='➤';m.setAttribute('aria-label','পাঠান')}}
+window.lbCall=function(){};
+setInterval(clean50,500);clean50()})();
+</script>
