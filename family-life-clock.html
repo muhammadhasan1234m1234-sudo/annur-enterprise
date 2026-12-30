@@ -336,8 +336,6 @@ button:hover::after{left:130%;transition:left .65s ease}
 <div id="toast"></div>
 <div id="reg"><div class="rb"><h2>স্বাগতম 👋</h2><p>তোমার সম্পর্কে একটু বলো, আমি তোমার মতো করে সাজিয়ে দেব।</p>
 <label for="r_name">তোমার নাম</label><input id="r_name" type="text" placeholder="নাম লেখো" autocomplete="off">
-<label for="r_age">তোমার বয়স</label><input id="r_age" type="number" min="5" max="99" inputmode="numeric" placeholder="যেমন: ১৫" oninput="regChip()">
-<div class="chip" id="r_chip"></div>
 <label>আমি</label><div style="display:flex;gap:10px"><label style="flex:1;display:flex;align-items:center;gap:8px;border:1.5px solid #ccc;border-radius:12px;padding:13px;font-size:18px"><input type="radio" name="r_gender" value="m" checked style="width:22px;height:22px"> ছেলে</label><label style="flex:1;display:flex;align-items:center;gap:8px;border:1.5px solid #ccc;border-radius:12px;padding:13px;font-size:18px"><input type="radio" name="r_gender" value="f" style="width:22px;height:22px"> মেয়ে</label></div>
 <div class="err" id="r_err"></div><button class="go2" onclick="regSave()">পরের পৃষ্ঠা →</button></div>
 <div class="rb" id="reg2" style="display:none"><h2>তুমি কোথায় পড়ো?</h2><p>একটায় টিপ দাও</p>
@@ -424,10 +422,10 @@ LB.P=function(){try{return JSON.parse(ls("lb_profile")||"{}")}catch(e){return {}
 LB.setP=function(k,v){var p=LB.P();p[k]=v;ls("lb_profile",JSON.stringify(p))};
 function reloadTracker(){if(frames.tracker){frames.tracker.remove();delete frames.tracker}}
 function ageGrp(a){return a<=18?"১০–১৮ বছরের জন্য":a<=25?"১৯–২৫ বছরের জন্য":a<=30?"২৬–৩০ বছরের জন্য":"৩১–৩৫ বছরের জন্য"}
-function regChip(){var a=+document.getElementById("r_age").value;document.getElementById("r_chip").textContent=a>=5?"✓ "+ageGrp(a)+" রুটিন সাজানো হবে":""}
+function regChip(){}
 function pinHash(t){var h=5381;for(var i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))>>>0;return "h"+h.toString(36)}
-function regSave(){var n=document.getElementById("r_name").value.trim(),a=+document.getElementById("r_age").value,g=(document.querySelector('input[name="r_gender"]:checked')||{}).value||"m",e=document.getElementById("r_err");
- if(!n){e.textContent="নাম লেখো।";return}if(!(a>=5&&a<=99)){e.textContent="সঠিক বয়স লেখো।";return}
+function regSave(){var n=document.getElementById("r_name").value.trim(),a=+(LB.P().age)||15,g=(document.querySelector('input[name="r_gender"]:checked')||{}).value||"m",e=document.getElementById("r_err");
+ if(!n){e.textContent="নাম লেখো।";return}
  var p=LB.P();p.name=n;p.age=a;p.gender=g;ls("lb_profile",JSON.stringify(p));
  try{var cur=localStorage.getItem("lb_current_profile")||"main";
   var r=JSON.parse(localStorage.getItem("lb_profiles")||"null")||[{id:"main",name:n,age:a,photo:p.photo||""}];
@@ -525,7 +523,7 @@ function famSend(manual,month,life,ns){
  var u=famUrl();if(!u){if(manual)LB.toast("আগে প্রতিযোগিতার লিংক বসাও।");return}
  if(isAdmin()&&!famAdm().me){if(manual)LB.toast("তুমি পরিচালক। নিজের পয়েন্ট পাঠাতে 'আমিও খেলব' চালু করো।");return}
  var p=LB.P(),st=myStats(life,ns);
- var body=JSON.stringify({id:uid()+"_"+(ls("lb_current_profile")||"main"),name:p.name||"নাম নেই",age:p.age||"",photo:p.photo||"",month:(month||ymdM(new Date())),points:st.points,namazFull:st.namazFull,namazPts:st.namazPts,days:st.days,email:String(ls("lb_email")||"").trim().toLowerCase(),loc:lbLoc()});
+ var body=JSON.stringify({id:uid()+"_"+(ls("lb_current_profile")||"main"),name:p.name||"নাম নেই",age:p.age||"",photo:p.photo||"",month:(month||ymdM(new Date())),points:st.points,namazFull:st.namazFull,namazPts:st.namazPts,days:st.days,email:"",loc:lbLoc()});
  try{fetch(u,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:body})
   .then(function(){ls("lb_fam_sent",String(Date.now()));famStatus();if(manual)LB.toast("✓ পয়েন্ট পাঠানো হয়েছে: এই মাসে "+lbBn(st.points)+" পয়েন্ট")})
   .catch(function(){if(manual)LB.toast("পাঠানো যায়নি। ইন্টারনেট চালু আছে কিনা দেখো।")})}catch(e){}
@@ -690,9 +688,8 @@ function applyNames(){var n="পরিবারের যোগাযোগ";TIT
   <button onclick="profAddForm()" style="width:100%;padding:16px;border:2px dashed #1f8f5a;background:#fff;color:#146c43;border-radius:18px;font-size:18px;font-weight:700;margin-top:10px">＋ নতুন জন যোগ করো</button>
   <div id="prof_form" style="display:none;background:#fff;border-radius:18px;padding:18px;margin-top:14px;box-shadow:0 8px 24px rgba(20,50,35,.12)">
    <b>নতুন জন</b>
-   <p style="color:#555;font-size:14px">শুধু নাম আর বয়স। জিমেইল লাগবে না।</p>
+   <p style="color:#555;font-size:14px">শুধু নাম আর ছেলে/মেয়ে।</p>
    <input id="pf_name" placeholder="নাম" style="width:100%;padding:13px;border:1.5px solid #ccc;border-radius:12px;font-size:17px;margin-bottom:10px;box-sizing:border-box">
-   <input id="pf_age" type="number" inputmode="numeric" placeholder="বয়স" style="width:100%;padding:13px;border:1.5px solid #ccc;border-radius:12px;font-size:17px;margin-bottom:10px;box-sizing:border-box">
    <label style="display:block;padding:12px;border:1.5px solid #ccc;border-radius:12px;text-align:center;margin-bottom:10px">📷 ছবি দাও (না দিলেও চলবে)<input id="pf_photo" type="file" accept="image/*" style="display:none" onchange="profPhoto(this)"></label>
    <div id="pf_err" style="color:#b91c1c;min-height:20px"></div>
    <button onclick="profAdd()" style="width:100%;padding:15px;border:0;background:#1f8f5a;color:#fff;border-radius:14px;font-size:18px;font-weight:700">যোগ করো</button>
@@ -719,7 +716,7 @@ function renderProfiles(){var r=profEnsure(),cur=localStorage.getItem("lb_curren
  document.getElementById("prof_list").innerHTML=r.map(function(p){
   var img=(p.photo&&/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(p.photo))?'<img src="'+p.photo+'" style="width:56px;height:56px;border-radius:50%;object-fit:cover">'
    :'<span style="width:56px;height:56px;border-radius:50%;background:#1f8f5a;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:26px;font-weight:700">'+esc(String(p.name||"?").charAt(0))+'</span>';
-  return '<div style="display:flex;align-items:stretch;gap:8px;margin-bottom:10px"><button onclick="profSwitch(\''+p.id+'\')" style="flex:1;display:flex;align-items:center;gap:14px;padding:14px;background:#fff;border:'+(p.id===cur?'2.5px solid #1f8f5a':'1.5px solid #dde5dc')+';border-radius:18px;font-size:19px;font-weight:700;text-align:left">'+img+'<span>'+esc(p.name)+(p.age?' <small style="color:#777;font-weight:400">বয়স '+lbBn(p.age)+'</small>':'')+(p.id===cur?' <small style="color:#1f8f5a">● এখন আছে</small>':'')+'</span></button><button aria-label="মুছে ফেলুন" title="মুছে ফেলুন" onclick="profDelete(\''+p.id+'\')" style="width:52px;border:1.5px solid #f0c9c9;background:#fff5f5;border-radius:18px;font-size:22px;cursor:pointer">🗑️</button></div>'}).join("")}
+  return '<div style="display:flex;align-items:stretch;gap:8px;margin-bottom:10px"><button onclick="profSwitch(\''+p.id+'\')" style="flex:1;display:flex;align-items:center;gap:14px;padding:14px;background:#fff;border:'+(p.id===cur?'2.5px solid #1f8f5a':'1.5px solid #dde5dc')+';border-radius:18px;font-size:19px;font-weight:700;text-align:left">'+img+'<span>'+esc(p.name)+(p.id===cur?' <small style="color:#1f8f5a">● এখন আছে</small>':'')+'</span></button><button aria-label="মুছে ফেলুন" title="মুছে ফেলুন" onclick="profDelete(\''+p.id+'\')" style="width:52px;border:1.5px solid #f0c9c9;background:#fff5f5;border-radius:18px;font-size:22px;cursor:pointer">🗑️</button></div>'}).join("")}
 function profDelete(id){var p=profById(id);if(!p)return;var old=document.getElementById("prof_del_modal");if(old)old.remove();
  var d=document.createElement("div");d.id="prof_del_modal";d.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100001;display:flex;align-items:center;justify-content:center;padding:18px";
  d.innerHTML='<div style="background:#fff;border-radius:20px;padding:22px;max-width:380px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.3)"><div style="font-size:40px">🗑️</div><p style="font-size:18px;font-weight:700;margin:10px 0 6px">'+esc(p.name)+' — মুছে ফেলবেন?</p><p style="color:#555;margin:0 0 18px">মুছে ফেললে এই জনের হিসাব আর থাকবে না।</p><div style="display:flex;gap:10px"><button id="prof_del_cancel" style="flex:1;padding:14px;border:1.5px solid #ccc;background:#fff;border-radius:14px;font:inherit;font-size:17px;font-weight:700;cursor:pointer">বাতিল</button><button id="prof_del_ok" style="flex:1;padding:14px;border:0;background:#d64545;color:#fff;border-radius:14px;font:inherit;font-size:17px;font-weight:800;cursor:pointer">ঠিক আছে</button></div></div>';
@@ -749,9 +746,9 @@ function profPhoto(inp){var f=inp.files&&inp.files[0];if(!f)return;var img=new I
   var m=Math.min(img.width,img.height);x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,128,128);
   _pfPhoto=c.toDataURL("image/jpeg",0.75);LB.toast("✓ ছবি নেওয়া হয়েছে")};
  img.src=URL.createObjectURL(f)}
-function profAdd(){var n=document.getElementById("pf_name").value.trim(),a=+document.getElementById("pf_age").value;
+function profAdd(){var n=document.getElementById("pf_name").value.trim(),a=15;
  var e=document.getElementById("pf_err");
- if(!n){e.textContent="নাম লেখো";return} if(!(a>=3&&a<=110)){e.textContent="বয়স ঠিক করে লেখো";return}
+ if(!n){e.textContent="নাম লেখো";return}
   var r=profEnsure(),id="u"+Date.now().toString(36);
  var _g=document.querySelector('input[name=pf_gender]:checked');r.push({id:id,name:n,age:a,photo:_pfPhoto,gender:_g?_g.value:'ছেলে',sex:_g?_g.value:'ছেলে'});
  localStorage.setItem("lb_profiles",JSON.stringify(r));
@@ -1024,7 +1021,7 @@ rename([46,30,6],"দুপুরে আমুখতা পড়া","দুপ
 rename([13],"মাগরিবের পর সবক শেখা","মাগরিবের পর নতুন সবক শেখা")}
 ls("lb_routine",JSON.stringify(r))}catch(e){}}
 function regFinish(){document.getElementById("reg").classList.remove("show");reloadTracker();try{LB.fill()}catch(e){}
-var n=window._regName||LB.P().name||"";try{LB.unlock();LB.speak("আসসালামু আলাইকুম "+n+"! আমি লাইফ ক্লক, তোমার প্রতিদিনের সঙ্গী। চলো, আজ থেকে সুন্দর করে দিন সাজাই।")}catch(e){}}
+}
 function regStudy(t){if(t==="madrasa"){document.getElementById("reg2").style.display="none";document.getElementById("reg3").style.display="block";return}
 applyStudy(t);regFinish()}
 function regMad(k){applyStudy(k);regFinish()}
@@ -1116,15 +1113,7 @@ document.querySelectorAll('.box h2').forEach(function(e){if(e.textContent.trim()
 <script>
 (function(){
 document.querySelectorAll('[data-k="loc"]').forEach(function(e){e.style.display='none'});
-var rn=document.getElementById('r_name');
-if(rn&&!document.getElementById('r_email')){
- var lab=document.createElement('label');lab.setAttribute('for','r_email');lab.textContent='তোমার ইমেইল';
- var inp=document.createElement('input');inp.id='r_email';inp.type='email';inp.placeholder='example@gmail.com';inp.autocomplete='email';
- var nameLab=document.querySelector('label[for="r_name"]');
- nameLab.parentNode.insertBefore(lab,nameLab);nameLab.parentNode.insertBefore(inp,nameLab);
- var oldSave=window.regSave;
- if(oldSave)window.regSave=function(){try{var em=inp.value.trim();if(em)localStorage.setItem('lb_email',em)}catch(e){}return oldSave.apply(this,arguments)};
-}
+ try{localStorage.removeItem('lb_email');localStorage.removeItem('lb_known_emails')}catch(e){}
 if(!localStorage.getItem('lb_loc_ok')){
  var d=document.createElement('div');d.id='locask';
  d.style.cssText='position:fixed;inset:0;background:rgba(6,40,26,.92);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px';
@@ -1172,9 +1161,9 @@ window.showAllow=function(){
  var d=document.createElement('div');
  d.style.cssText='position:fixed;inset:0;background:rgba(6,40,26,.92);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px';
  d.innerHTML='<div style="background:#fff;border-radius:22px;padding:26px;max-width:380px;text-align:center;border:3px solid #c9a227">'
- +'<div style="font-size:52px">🕌🎤</div><h2>শেষ ধাপ — সব Allow</h2>'
- +'<p>নামাজের সময় আর পরিবারের যোগাযোগের কথা শোনার জন্য একবার Allow দাও। পরে আর চাইবে না।</p>'
- +'<button id="all_allow" style="width:100%;padding:16px;border-radius:14px;border:2px solid #8a6408;background:linear-gradient(135deg,#b8860b,#f5b301);font:inherit;font-weight:900;font-size:19px">✓ সব Allow করো</button>'
+ +'<div style="font-size:52px">🕌</div><h2>শেষ ধাপ — লোকেশন Allow</h2>'
+ +'<p>নামাজের সময়ের জন্য শুধু লোকেশন Allow দাও। পরে আর চাইবে না।</p>'
+ +'<button id="all_allow" style="width:100%;padding:16px;border-radius:14px;border:2px solid #8a6408;background:linear-gradient(135deg,#b8860b,#f5b301);font:inherit;font-weight:900;font-size:19px">📍 লোকেশন Allow করো</button>'
  +'<button id="all_skip" style="width:100%;margin-top:10px;padding:12px;border-radius:14px;border:2px solid #0b5d3b;background:#fff;font:inherit;font-weight:800">পরে করবো</button>'
  +'<p id="all_msg" style="font-weight:800"></p></div>';
  document.body.appendChild(d);
@@ -1182,8 +1171,6 @@ window.showAllow=function(){
  document.getElementById('all_skip').onclick=function(){d.remove()};
  document.getElementById('all_allow').onclick=function(){
   var msg=document.getElementById('all_msg');msg.textContent='Allow টিপ দাও…';
-  if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)
-   navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){st.getTracks().forEach(function(t){t.stop()})}).catch(function(){});
   if(!navigator.geolocation){ipFallback(msg,done);return}
   navigator.geolocation.getCurrentPosition(function(pos){
    localStorage.setItem('lb_lat',pos.coords.latitude);localStorage.setItem('lb_lng',pos.coords.longitude);
@@ -1200,38 +1187,8 @@ document.querySelectorAll('button[onclick*="permAll"]').forEach(function(e){e.re
 </script>
 
 <script>
-/* v58: default family info + mobile numbers box; v57: email once only, no password; পরিবারের যোগাযোগ replaces সময়বন্ধু */
+/* v110: no email option */
 (function(){
-function validEmail(e){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)}
-function known(){try{return JSON.parse(localStorage.getItem('lb_known_emails')||'[]')}catch(e){return[]}}
-function remember(e){var k=known();if(k.indexOf(e)<0)k.push(e);try{localStorage.setItem('lb_known_emails',JSON.stringify(k));localStorage.setItem('lb_email',e)}catch(x){}}
-/* email field: Google-style button + typed option; hidden once stored */
-var em=document.getElementById('r_email');
-var stored='';try{stored=localStorage.getItem('lb_email')||''}catch(e){}
-if(em){
- if(stored){em.value=stored;var lab=em.previousElementSibling;if(lab)lab.style.display='none';em.style.display='none';}
- else{
-  var g=document.createElement('button');g.type='button';g.id='g_btn';
-  g.style.cssText='width:100%;padding:14px;margin:8px 0;border-radius:12px;border:2px solid #dadce0;background:#fff;font:inherit;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px';
-  g.innerHTML='<span style="font-size:22px;font-weight:900"><span style="color:#4285F4">G</span></span> Google দিয়ে ঢুকুন';
-  em.parentNode.insertBefore(g,em);
-  var list=document.createElement('div');list.id='g_list';em.parentNode.insertBefore(list,em.nextSibling);
-  g.onclick=function(){
-    var k=known();
-    if(!k.length){em.focus();list.innerHTML='<p style="font-weight:700">এই মোবাইলে আগের ইমেইল পাওয়া যায়নি। নিচে ইমেইল লিখুন, একবারই লাগবে।</p>';return}
-    list.innerHTML=k.map(function(e){return '<button type="button" class="g_pick" data-e="'+e.replace(/"/g,'&quot;')+'" style="width:100%;padding:12px;margin:4px 0;border-radius:10px;border:2px solid #c9a227;background:#fff8ec;font:inherit;font-weight:800;cursor:pointer">'+e.replace(/</g,'&lt;')+'</button>'}).join('');
-    list.querySelectorAll('.g_pick').forEach(function(b){b.onclick=function(){em.value=b.getAttribute('data-e');list.innerHTML=''}});
-  };
- }
-}
-var oldRegSave=window.regSave;
-if(oldRegSave)window.regSave=function(){
-  var e=document.getElementById('r_email'),err=document.getElementById('r_err');
-  var email=(e?e.value.trim():'')||stored;
-  if(!validEmail(email)){if(err)err.textContent='ঠিক ইমেইল লেখো। একবারই লাগবে।';if(e)e.focus();return}
-  remember(email);
-  return oldRegSave.apply(this,arguments);
-};
 window.permAll=function(){};
 var finalAllow=window.showAllow;window.showAllow=function(){};
 var oldFinish=window.regFinish;
@@ -1411,125 +1368,6 @@ var pp=document.getElementById('pinpage');if(pp)pp.remove();window.pinGo=functio
 })();
 </script>
 
-<script>
-/* v63: Google sign-in (Claude-style), email restore/sync, help to leader */
-(function(){
-function $(id){return document.getElementById(id)}
-function validEmail(e){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e||'')}
-function backend(){try{return (localStorage.getItem('lb_fam_url')||'https://script.google.com/macros/s/AKfycbzrYNKjdB1DbUHiT9bZe5kL35NG_Xj7Z72Hr_Yl8qQbR7LgbAp2IItTFFCpk9CqvYKv9Q/exec').trim()}catch(e){return ''}}
-function myEmail(){try{return (localStorage.getItem('lb_email')||'').trim().toLowerCase()}catch(e){return ''}}
-function known(){try{return JSON.parse(localStorage.getItem('lb_known_emails')||'[]')}catch(e){return[]}}
-function remember(e){e=e.trim().toLowerCase();var k=known();if(k.indexOf(e)<0)k.push(e);
- try{localStorage.setItem('lb_known_emails',JSON.stringify(k));localStorage.setItem('lb_email',e)}catch(x){}}
-var G_SVG='<svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.4 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
-function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
-/* --- Google button + chooser sheet --- */
-function chooser(){
- var old=$('g_sheet');if(old)old.remove();
- var k=known(),d=document.createElement('div');d.id='g_sheet';
- d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100000;display:flex;align-items:center;justify-content:center;padding:18px';
- var rows=k.map(function(e){return '<button type="button" class="g_acct" data-e="'+esc(e)+'" style="width:100%;display:flex;align-items:center;gap:12px;padding:13px 14px;border:0;border-bottom:1px solid #e8eaed;background:#fff;font:inherit;cursor:pointer;text-align:left"><span style="width:38px;height:38px;border-radius:50%;background:#0b5d3b;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;flex:none">'+esc(e.charAt(0).toUpperCase())+'</span><span style="min-width:0"><b style="display:block;overflow:hidden;text-overflow:ellipsis">'+esc(e)+'</b><small style="color:#5f6368">এই ইমেইল দিয়ে চালিয়ে যান</small></span></button>'}).join('');
- d.innerHTML='<div style="background:#fff;border-radius:20px;max-width:400px;width:100%;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35)">'
-  +'<div style="padding:20px 20px 10px;text-align:center">'+G_SVG+'<h3 style="margin:8px 0 2px">একটি অ্যাকাউন্ট বেছে নিন</h3><p style="margin:0;color:#5f6368">লাইফ ক্লকে চালিয়ে যেতে</p></div>'
-  +(rows||'<p style="padding:6px 20px;font-weight:700">এই মোবাইলে আগের ইমেইল পাওয়া যায়নি। নিচে অন্য ইমেইল ব্যবহার করুন।</p>')
-  +'<button type="button" id="g_other" style="width:100%;padding:15px;border:0;background:#fff;font:inherit;font-weight:800;color:#1a73e8;cursor:pointer">অন্য ইমেইল ব্যবহার করুন</button>'
-  +'<button type="button" id="g_close" style="width:100%;padding:13px;border:0;border-top:1px solid #e8eaed;background:#f8f9fa;font:inherit;font-weight:700;cursor:pointer">বন্ধ করুন</button></div>';
- document.body.appendChild(d);
- d.querySelectorAll('.g_acct').forEach(function(b){b.onclick=function(){
-   var em=$('r_email');if(em)em.value=b.getAttribute('data-e');d.remove();
-   var err=$('r_err');if(err)err.textContent='✓ ইমেইল বেছে নেওয়া হয়েছে। এখন নাম লিখে পরের পৃষ্ঠায় যান।';}});
- $('g_other').onclick=function(){d.remove();var em=$('r_email');if(em){em.style.display='';em.value='';em.focus()}};
- $('g_close').onclick=function(){d.remove()};
- d.onclick=function(ev){if(ev.target===d)d.remove()};
-}
-var em=$('r_email'),g=$('g_btn');
-if(em&&g){
- g.innerHTML=G_SVG+'<span>Google দিয়ে চালিয়ে যান</span>';
- g.style.cssText='width:100%;padding:15px;margin:8px 0;border-radius:999px;border:1.5px solid #dadce0;background:#fff;font:inherit;font-weight:800;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 2px 8px rgba(0,0,0,.12)';
- var cid='';try{cid=localStorage.getItem('lb_google_client')||''}catch(e){}
- if(cid&&location.protocol==='https:'){
-  var sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;
-  sc.onload=function(){try{google.accounts.id.initialize({client_id:cid,callback:function(r){
-    try{var p=JSON.parse(atob(r.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
-     if(p.email){em.value=p.email;remember(p.email);
-      if(p.name&&$('r_name')&&!$('r_name').value)$('r_name').value=p.name;
-      var err=$('r_err');if(err)err.textContent='✓ Google দিয়ে ঢোকা হয়েছে।';}}catch(e){}}});
-   g.onclick=function(){google.accounts.id.prompt()};}catch(e){g.onclick=chooser}};
-  sc.onerror=function(){g.onclick=chooser};document.head.appendChild(sc);
- }else g.onclick=chooser;
- var div=document.createElement('div');
- div.style.cssText='display:flex;align-items:center;gap:10px;color:#5f6368;font-weight:700;margin:6px 0';
- div.innerHTML='<span style="flex:1;border-top:1px solid #dadce0"></span>অথবা ইমেইল লিখুন<span style="flex:1;border-top:1px solid #dadce0"></span>';
- em.parentNode.insertBefore(div,em);
- var other=document.createElement('button');other.type='button';other.id='g_other_btn';
- other.textContent='অন্য ইমেইল ব্যবহার করুন';
- other.style.cssText='width:100%;padding:11px;margin-top:6px;border-radius:999px;border:1.5px solid #0b5d3b;background:#fff;font:inherit;font-weight:800;color:#0b5d3b;cursor:pointer';
- other.onclick=function(){em.style.display='';em.value='';em.focus()};
- em.parentNode.insertBefore(other,em.nextSibling);
- var note=document.createElement('p');
- note.style.cssText='font-weight:700;color:#0b5d3b;margin:8px 0 0';
- note.textContent='ইমেইল একবারই লাগবে, পরে আর চাইবে না। মোবাইল বদলালে একই ইমেইল দিলে সব কাজ ফিরে আসবে ইনশাআল্লাহ।';
- other.parentNode.insertBefore(note,other.nextSibling);
-}
-/* --- email sync / restore --- */
-var SKIP={'lb_gkey':1,'lb_fam_admin':1,'lb_fam_sent':1,'lb_sync_hash':1,'lb_readfab':1};
-function snapshot(){
- var o={};
- try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
-  if(!k||SKIP[k])continue;
-  if(/^(lb_|ck_|p_)/.test(k))o[k]=localStorage.getItem(k);}}catch(e){}
- return o;
-}
-function hash(t){var h=0;for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return String(h)}
-var lastHash='';try{lastHash=localStorage.getItem('lb_sync_hash')||''}catch(e){}
-function saveProfile(force){
- var u=backend(),e=myEmail();if(!u||!e)return;
- var data=JSON.stringify(snapshot()),h=hash(data);
- if(!force&&h===lastHash)return;
- lastHash=h;try{localStorage.setItem('lb_sync_hash',h)}catch(x){}
- try{fetch(u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
-  body:JSON.stringify({action:'saveProfile',email:e,data:data,updated:Date.now()})}).catch(function(){})}catch(x){}
-}
-function loadProfile(email,done){
- var u=backend();if(!u){done(false);return}
- var cb='pfcb'+Date.now(),fin=false;
- var to=setTimeout(function(){if(!fin){fin=true;done(false)}},20000);
- window[cb]=function(j){if(fin)return;fin=true;clearTimeout(to);try{delete window[cb]}catch(e){}
-  if(!j||!j.data){done(false);return}
-  try{var o=JSON.parse(j.data),n=0;if(o.lb_restart_epoch!=='2026-12-30-restart1'){done(false);return}
-   Object.keys(o).forEach(function(k){if(/^(lb_|ck_|p_)/.test(k)&&!SKIP[k]){localStorage.setItem(k,o[k]);n++}});
-   localStorage.setItem('lb_email',email);
-   done(n>0);}catch(e){done(false)}};
- var sc=document.createElement('script');
- sc.src=u+(u.indexOf('?')>=0?'&':'?')+'action=profile&email='+encodeURIComponent(email)+'&callback='+cb+'&t='+Date.now();
- sc.onerror=function(){if(!fin){fin=true;clearTimeout(to);done(false)}};
- document.head.appendChild(sc);
-}
-window.lbSaveProfile=function(){saveProfile(true)};
-window.lbLoadProfile=loadProfile;
-/* restore on registration when this phone has no profile yet */
-var oldReg=window.regSave;
-if(oldReg)window.regSave=function(){
- var e=$('r_email'),email=((e?e.value.trim():'')||myEmail()).toLowerCase();
- var hasName=false;try{hasName=!!(JSON.parse(localStorage.getItem('lb_profile')||'{}').name)}catch(x){}
- if(validEmail(email)&&backend()&&!hasName&&!sessionStorage.getItem('lb_restored')){
-  var err=$('r_err');if(err)err.textContent='আগের হিসাব খুঁজছি… একটু অপেক্ষা করুন।';
-  var self=this,args=arguments;
-  loadProfile(email,function(ok){
-   if(ok){sessionStorage.setItem('lb_restored','1');remember(email);
-    if(err)err.textContent='✓ আগের সব হিসাব ফিরে এসেছে!';setTimeout(function(){location.reload()},900);return}
-   remember(email);oldReg.apply(self,args);saveProfile(true);});
-  return;
- }
- var r=oldReg.apply(this,arguments);setTimeout(function(){saveProfile(true)},600);return r;
-};
-/* debounced auto-save: poll for changes + save on hide/close */
-setInterval(function(){saveProfile(false)},15000);
-document.addEventListener('visibilitychange',function(){if(document.hidden)saveProfile(false)});
-window.addEventListener('beforeunload',function(){saveProfile(false)});
-setTimeout(function(){saveProfile(false)},4000);
-})();
-</script>
 
 <script>
 /* v64: complaint really reaches leader — queue+retry, voice too, honest status, waveform */
@@ -1999,7 +1837,7 @@ function sendPhoto(file){var rd=new FileReader();
    try{var p=JSON.parse(localStorage.getItem('lb_profile')||'{}');
     var uid=localStorage.getItem('lb_uid')||'';var cur=localStorage.getItem('lb_current_profile')||'main';
     var q=JSON.parse(localStorage.getItem('lb_help_queue')||'[]');
-    q.push({action:'help',id:uid+'_'+cur,email:localStorage.getItem('lb_email')||'',
+    q.push({action:'help',id:uid+'_'+cur,email:"",
      name:p.name||'',photo:p.photo||'',text:'📷ছবি',img:data,t:Date.now()});
     localStorage.setItem('lb_help_queue',JSON.stringify(q));
     if(window.lbHelpFlush)lbHelpFlush()}catch(e){}
@@ -2421,7 +2259,7 @@ function enforce(){
   if(set)set.textContent='⚙ সেটিংস';
  }
  /* 3 profile form: age exists, add gender, remove bottom back */
- var age=document.getElementById('pf_age');
+ var age=document.getElementById('pf_name');
  if(age&&!document.getElementById('pf_gender_box')){
   var g=document.createElement('div');g.id='pf_gender_box';
   g.style.cssText='display:flex;gap:10px;margin-bottom:10px';
@@ -2520,7 +2358,7 @@ function hookFrames(){document.querySelectorAll('iframe').forEach(function(fr){t
 var _openBox=window.openBox;
 if(_openBox&&!_openBox.__v98){window.openBox=function(k){_openBox(k);if(k==='tracker')playVoice98('routine');else if(k==='namaz')playVoice98('namaz');setTimeout(hookFrames,300);};window.openBox.__v98=1;}
 var _enter=window.enter;
-if(_enter&&!_enter.__v98){window.enter=function(){_enter();playVoice98('welcome');setTimeout(hookFrames,300);};window.enter.__v98=1;}
+if(_enter&&!_enter.__v98){window.enter=function(){_enter();if(LB.P().name)playVoice98('welcome');setTimeout(hookFrames,300);};window.enter.__v98=1;}
 document.addEventListener('click',function(ev){var t=(ev.target&&ev.target.textContent)||'';if(/হোম|ফিরে যান/.test(t))stopVoice98();},true);
 document.addEventListener('visibilitychange',function(){if(document.hidden)stopVoice98();});
 setInterval(hookFrames,1200);hookFrames();
