@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>আন-নূর একাডেমি — বেতনের রসিদ</title>
+<style>
+*{-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#eef6ee;padding:18px}
+.receipt{max-width:520px;margin:0 auto;background:#fffdf4;border:3px double #c9a227;border-radius:20px;padding:26px 22px;text-align:center;box-shadow:0 6px 20px rgba(8,58,43,.12);color:#123528}
+.receipt h1{margin:4px 0;font-size:30px;color:#053b2a}
+.rline{display:flex;justify-content:space-between;gap:14px;border-bottom:1px dashed #cbbd8a;padding:11px 2px;text-align:left;font-size:17px}
+.rline b{text-align:right;overflow-wrap:break-word}
+.amt{font-size:26px;font-weight:900;color:#0d6b4a}
+button{display:block;width:100%;max-width:520px;margin:16px auto 0;padding:16px;border:0;border-radius:16px;background:#0d6b4a;color:#fff;font-size:18px;font-weight:700;cursor:pointer}
+</style></head><body>
+<div class="receipt" id="box">রসিদ খোলা হচ্ছে…</div>
+<button onclick="savePng()">⬇️ রসিদের ছবি সেভ করুন</button>
+<script>
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var r=null;
+try{var enc=location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/');while(enc.length%4)enc+='=';r=JSON.parse(decodeURIComponent(escape(atob(enc))));}catch(e){r=null}
+var box=document.getElementById('box');
+if(!r||!r.n){box.innerHTML='<h1>আন-নূর একাডেমি</h1><p>রসিদ পাওয়া যায়নি। লিংকটি আবার টিপ দিন।</p>';}
+else{box.innerHTML='<div>بسم الله الرحمن الرحيم</div><h1>আন-নূর একাডেমি</h1><div>An-Nur Academy</div><h2>🧾 বেতনের রসিদ</h2>'
++'<div class=rline><span>ছাত্রীর নাম</span><b>'+esc(r.n)+'</b></div>'
++(r.i?'<div class=rline><span>আইডি নম্বর</span><b>'+esc(r.i)+'</b></div>':'')
++'<div class=rline><span>কোন মাসের বেতন</span><b>'+esc(r.m)+'</b></div>'
++'<div class=rline><span>মোট বেতন</span><b>৳ '+esc(r.t)+'</b></div>'
++'<div class=rline><span>বেতনের টাকা পেয়েছি</span><b class=amt>৳ '+esc(r.a)+'</b></div>'
++(Number(r.d)>0?'<div class=rline><span>বাকি আছে</span><b style="color:#a11">৳ '+esc(r.d)+'</b></div>':'<div class=rline><span>বাকি</span><b>বাকি নেই ✅</b></div>')
++'<p>আলহামদুলিল্লাহ, বেতন গ্রহণ করা হয়েছে।<br>জাযাকুমুল্লাহু খাইরান।</p>'
++'<div class=rline><span>তারিখ<br><b>'+esc(r.dt)+'</b></span><span style="text-align:right">গ্রহণকারীর স্বাক্ষর<br><b>______________</b></span></div>';}
+function savePng(){if(!r)return;var c=document.createElement('canvas');c.width=900;c.height=1150;var g=c.getContext('2d');
+g.fillStyle='#fffdf4';g.fillRect(0,0,900,1150);g.strokeStyle='#c9a227';g.lineWidth=10;g.strokeRect(25,25,850,1100);
+g.fillStyle='#053b2a';g.textAlign='center';g.font='bold 54px sans-serif';g.fillText('আন-নূর একাডেমি',450,120);
+g.font='bold 40px sans-serif';g.fillText('বেতনের রসিদ',450,185);
+var lines=[['ছাত্রীর নাম',r.n],['আইডি নম্বর',r.i||''],['কোন মাসের বেতন',r.m],['মোট বেতন','৳ '+r.t],['বেতনের টাকা পেয়েছি','৳ '+r.a],['বাকি',Number(r.d)>0?('৳ '+r.d):'বাকি নেই']];
+var y=290;g.font='36px sans-serif';
+lines.forEach(function(L){g.fillStyle='#123528';g.textAlign='left';g.fillText(L[0],80,y);g.font='bold 38px sans-serif';g.textAlign='right';g.fillText(String(L[1]),820,y);g.font='36px sans-serif';g.strokeStyle='#cbbd8a';g.lineWidth=2;g.beginPath();g.moveTo(80,y+22);g.lineTo(820,y+22);g.stroke();y+=95});
+g.textAlign='center';g.fillStyle='#123528';g.fillText('আলহামদুলিল্লাহ, বেতন গ্রহণ করা হয়েছে।',450,y+30);
+g.textAlign='left';g.fillText('তারিখ: '+r.dt,80,1050);g.textAlign='right';g.fillText('গ্রহণকারীর স্বাক্ষর',820,1020);g.fillText('______________',820,1075);
+c.toBlob(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='an-nur-receipt.png';a.click()},'image/png');}
+</script></body></html>
