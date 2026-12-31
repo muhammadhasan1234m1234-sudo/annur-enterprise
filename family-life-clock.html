@@ -3155,7 +3155,7 @@ window.__LC_VERSION='v123';
  function clean(){document.querySelectorAll('#lb_call,[id*="call_btn"],#help_mic,#wa_mic,.call-btn').forEach(function(e){e.remove()})}
  function colour(){
   var h=document.querySelector('#title122 h1')||document.querySelector('.top h1');if(!h||h.dataset.c123)return !!h;
-  var ny=document.getElementById('ny119');if(!ny)return false; /* wait for animation mount, then colour */
+  var ny=document.getElementById('ny119');if(!ny&&!window.__c123force)return false; /* wait for animation mount, then colour */
   h.dataset.c123='1';
   var cols=['#4285F4','#EA4335','#FBBC05','#34A853','#4285F4','#EA4335'];
   function seg(txt){try{return Array.from(new Intl.Segmenter('bn',{granularity:'grapheme'}).segment(txt),function(x){return x.segment})}catch(e){return txt.match(/[^া-ৌ্][া-ৌ্]*[^া-ৌ্]?/g)||[txt]}}function wrap(txt,start){return seg(txt).map(function(ch,i){return '<span style="color:'+cols[(start+i)%cols.length]+'">'+ch+'</span>'}).join('')}
@@ -3165,7 +3165,7 @@ window.__LC_VERSION='v123';
   return true;
  }
  clean();colour();
- var iv=setInterval(function(){clean();if(colour())clearInterval(iv)},400);setTimeout(function(){clearInterval(iv)},15000);
+ var iv=setInterval(function(){clean();if(colour())clearInterval(iv)},400);setTimeout(function(){clearInterval(iv);window.__c123force=1;colour()},15000);
 })();
 </script>
 </html>
