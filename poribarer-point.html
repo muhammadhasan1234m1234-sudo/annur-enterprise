@@ -1,4 +1,4 @@
-<!doctype html><!-- leader 57 --><html lang="bn"><head><meta charset="utf-8"><script>/* backend link wired in by Muse at Boss's order 2026-12-30 */try{var __bu='https://script.google.com/macros/s/AKfycbzrYNKjdB1DbUHiT9bZe5kL35NG_Xj7Z72Hr_Yl8qQbR7LgbAp2IItTFFCpk9CqvYKv9Q/exec';localStorage.setItem('lb_fam_url',__bu);localStorage.setItem('lb_family_link',__bu);var __c={};try{__c=JSON.parse(localStorage.getItem('pp_cfg')||'{}')}catch(e){}__c.link=__bu;__c.url=__bu;localStorage.setItem('pp_cfg',JSON.stringify(__c))}catch(e){}</script>
+<!doctype html><!-- leader 62 --><html lang="bn"><head><meta charset="utf-8"><script>/* backend link wired in by Muse at Boss's order 2026-12-30 */try{var __bu='https://script.google.com/macros/s/AKfycbzrYNKjdB1DbUHiT9bZe5kL35NG_Xj7Z72Hr_Yl8qQbR7LgbAp2IItTFFCpk9CqvYKv9Q/exec';localStorage.setItem('lb_fam_url',__bu);localStorage.setItem('lb_family_link',__bu);var __c={};try{__c=JSON.parse(localStorage.getItem('pp_cfg')||'{}')}catch(e){}__c.link=__bu;__c.url=__bu;localStorage.setItem('pp_cfg',JSON.stringify(__c))}catch(e){}</script>
 <script>/* v116/leader54 restart 2026-12-31 New Year: first opening clears old profiles/points/ticks/namaz/problem history/routine/settings on this phone; everyone starts new name+age+gender. Kept: backend link, free-AI key, Boss saved secret (pp_cfg), theme/location, deleted-member tombstones. Queue: pre-restart points/problems dropped, delete-sync items kept. Runs in head BEFORE profiles are read or points auto-sent. */
 (function(){try{
 var EPOCH_MS=1798730011264,MARK='lb_restart_20261231',ls=window.localStorage;
@@ -103,7 +103,7 @@ function go(k){ if(k!=='life')stopInnerVoice();
  ['home','life','points','help'].forEach(function(x){document.getElementById(x).classList.toggle('on',x===k)});
  document.getElementById('back').style.display=k==='home'?'none':'';var hz=document.getElementById('pp-hero');if(hz)hz.style.display=k==='home'?'':'none';
  document.getElementById('ttl').textContent={home:'পরিবারের পয়েন্ট',life:'লাইফ ক্লক',points:'পরিবারের পয়েন্ট',help:'সমস্যা / পরামর্শ'}[k];
- if(k==='life'){var fl=document.getElementById('fr_life');if(!fl.getAttribute('src')){fl.onload=function(){hideInnerHelp(fl)};fl.src='https://muhammadhasan1234m1234-sudo.github.io/annur-enterprise/family-life-clock.html?v=122&leader=1';}else hideInnerHelp(fl);}
+ if(k==='life'){var fl=document.getElementById('fr_life');if(!fl.getAttribute('src')){fl.onload=function(){hideInnerHelp(fl)};fl.src='https://muhammadhasan1234m1234-sudo.github.io/annur-enterprise/family-life-clock.html?v=123&leader=1';}else hideInnerHelp(fl);}
  if(k==='points'&&!document.getElementById('fr_points').srcdoc)document.getElementById('fr_points').srcdoc=DOCS.points;
  if(k==='help')loadHelp();
 }
@@ -548,7 +548,7 @@ window.lbCall=function(){};
 setInterval(clean50,500);clean50()})();
 </script>
 <script>/* leader 52: back closes section/chat first, reply draft, queue retry */
-window.__LEADER_VERSION=55;
+window.__LEADER_VERSION=62;
 (function(){
  var fromPop=false;
  var _go=window.go;
@@ -588,7 +588,7 @@ window.__LEADER_VERSION=55;
 })();
 </script>
 <script>/* leader 61 Boss: same header as Life Clock v122 — logo left beside তিন দাগ, পরিবারের পয়েন্ট title CENTER slightly bigger, New Year animation in gap between পরিবারের and পয়েন্ট: golden ২০২৬ out/in, golden ২০২৭ ঝিকিমিকি, loop 6s, 31 Dec-7 Jan. Script at body end. */
-window.__LEADER_VERSION=61;
+window.__LEADER_VERSION=62;
 (function(){
 function dayStr(d){var m=d.getMonth()+1,dd=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd}
 function inPeriod(d){var s=dayStr(d);return s>='2026-12-31'&&s<='2027-01-07'}
@@ -616,7 +616,7 @@ function mount(){
   +'@keyframes ny61sp{0%,50%{transform:translate(-50%,-50%) scale(.3);opacity:0}58%{opacity:1}74%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.25) rotate(40deg);opacity:1}88%,100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(.4);opacity:0}}'
   +'@keyframes ny61cf{0%,50%{transform:translate(-50%,-50%) rotate(0);opacity:0}58%{opacity:1}80%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r));opacity:1}92%,100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y) + .35em)) rotate(var(--r));opacity:0}}'
   +'@media(max-width:640px){body>header{min-height:84px;gap:8px;padding:10px 12px}#pp-logo{width:62px!important;height:50px!important}#ttl{font-size:23px!important;max-width:calc(100% - 150px)}#ny61 .yr{font-size:.82em}}'
-  +'@media(max-width:380px){#pp-logo{width:52px!important;height:44px!important}#ttl{font-size:20px!important;max-width:calc(100% - 128px)}}'
+  +'@media(max-width:380px){#pp-logo{width:52px!important;height:44px!important}#ttl{font-size:19px!important;max-width:calc(100% - 118px)}}'
   +'@media(prefers-reduced-motion:reduce){#ny61{animation:none;width:2.35em}#ny61 .y26,#ny61 .sp,#ny61 .cf{display:none}#ny61 .y27{animation:none;transform:translate(-50%,-50%) scale(1);opacity:1}}';
   document.head.appendChild(st);
  }
@@ -629,6 +629,27 @@ if(!mount()){var iv=setInterval(function(){if(mount())clearInterval(iv)},300);se
 /* ttl text is reset by go() on section change — re-apply animation after */
 var _go=window.go;
 if(_go&&!_go.__61){window.go=function(){var r=_go.apply(this,arguments);try{mount()}catch(e){}return r};window.go.__61=1}
+})();
+</script>
+<script>/* leader62 Boss: Google-like colourful title; old call/mic neutralised */
+window.__LEADER_VERSION=62;
+(function(){
+ window.lbCall=function(){};window.waMicTap=function(){};
+ function colour(){
+  var ttl=document.getElementById('ttl');if(!ttl)return false;
+  if(ttl.textContent.replace(/\s+/g,'').indexOf('পরিবারের')<0)return true;
+  if(ttl.dataset.c62&&document.getElementById('ny61'))return true;
+  var ny=document.getElementById('ny61');if(!ny&&ttl.dataset.c62)return true;
+  var cols=['#4285F4','#EA4335','#FBBC05','#4285F4','#34A853','#EA4335','#FBBC05','#34A853'];
+  function seg(txt){try{return Array.from(new Intl.Segmenter('bn',{granularity:'grapheme'}).segment(txt),function(x){return x.segment})}catch(e){return txt.match(/[^া-ৌ্][া-ৌ্]*[^া-ৌ্]?/g)||[txt]}}function wrap(txt,st){return seg(txt).map(function(ch,i){return '<span style="color:'+cols[(st+i)%cols.length]+'">'+ch+'</span>'}).join('')}
+  ttl.dataset.c62='1';
+  if(ny){var a=document.createElement('span');a.innerHTML=wrap('পরিবারের',0);var b=document.createElement('span');b.innerHTML=wrap('পয়েন্ট',4);
+   ttl.innerHTML='';ttl.appendChild(a);ttl.appendChild(ny);ttl.appendChild(b);}
+  else ttl.innerHTML=wrap('পরিবারের',0)+' '+wrap('পয়েন্ট',4);
+  return true;
+ }
+ colour();var iv=setInterval(colour,500);setTimeout(function(){clearInterval(iv)},20000);
+ var g=window.go;if(g&&!g.__62){window.go=function(){var r=g.apply(this,arguments);setTimeout(colour,50);setTimeout(colour,600);return r};window.go.__62=1}
 })();
 </script>
 </body></html>
