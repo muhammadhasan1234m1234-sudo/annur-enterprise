@@ -500,7 +500,53 @@ function openDrawer(){LB.fill();document.getElementById("drawer").classList.add(
 function closeDrawer(){document.getElementById("drawer").classList.remove("show");document.getElementById("dback").classList.remove("show")}
 function goBox(k){closeDrawer();openBox(k)}
 function ensure(k){if(frames[k])return frames[k];var f=document.createElement("iframe");f.setAttribute("allow","microphone *; autoplay *; clipboard-write *");f.style.cssText="flex:1;width:100%;height:100%;border:0;display:none";f.onload=function(){applyTo(f)};f.srcdoc=(window.__lcLeaderMode&&window.__lcNsScript?window.__lcNsScript:"")+DOCS[k];document.getElementById("fr").appendChild(f);frames[k]=f;return f}
-function openFull(k){var h=(window.__lcLeaderMode&&window.__lcNsScript?window.__lcNsScript:"")+DOCS[k];var bar='<div style="position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;align-items:center;gap:10px;padding:10px 14px;background:#16261d;color:#fff;font:700 16px sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.3)"><button aria-label="মেনু" onclick="try{sessionStorage.setItem(\'lc_home\',\'1\');sessionStorage.setItem(\'lc_menu\',\'1\')}catch(e){};location.reload()" style="background:transparent;border:0;color:#fff;font-size:24px;cursor:pointer;padding:2px 8px">☰</button><button onclick="try{sessionStorage.setItem(\'lc_home\',\'1\')}catch(e){};location.reload()" style="background:linear-gradient(135deg,#f0cf6a,#c9942b);color:#1b1405;border:0;border-radius:12px;padding:9px 16px;font:700 16px sans-serif;cursor:pointer">← হোম</button><span>'+(TITLES[k]||'')+'</span></div><div style="height:58px"></div>';var stub='<script>window.LB=window.LB||{S:function(){var o={vol:1,rate:.95,voice:\'auto\',say:true};try{var j=JSON.parse(localStorage.getItem(\'lb_set\')||\'{}\');for(var k in j)o[k]=j[k]}catch(e){}return o},set:function(k,v){try{var o=LB.S();o[k]=v;localStorage.setItem(\'lb_set\',JSON.stringify(o))}catch(e){}},unlock:function(){},toast:function(m){var e=document.getElementById(\'lc-toast\');if(!e){e=document.createElement(\'div\');e.id=\'lc-toast\';e.style.cssText=\'position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#16261d;color:#fff;padding:12px 18px;border-radius:14px;z-index:99999;font-weight:700;display:none;max-width:90vw;text-align:center\';document.body.appendChild(e)}e.textContent=m;e.style.display=\'block\';clearTimeout(window._lct);window._lct=setTimeout(function(){e.style.display=\'none\'},5000)},speak:function(t,cb){cb=cb||{};try{var u=new SpeechSynthesisUtterance(t);u.lang=\'bn-BD\';u.rate=LB.S().rate;u.onend=function(){if(cb.end)cb.end()};u.onerror=u.onend;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){if(cb.end)cb.end()}}};<\/script>';if(h.indexOf("</body>")>-1)h=h.replace("</body>",bar+stub+"</body>");else h+=bar+stub;document.open();document.write(h);document.close()} function openBox(k){if(window.self===window.top){for(var x in frames)frames[x].style.display="none";var f=ensure(k);f.style.display="block";document.getElementById("ovt").textContent=TITLES[k]||"";document.getElementById("ov").classList.add("show");try{history.pushState({box:k},"")}catch(e){}}else openFull(k)}
+function openFull(k){var h=(window.__lcLeaderMode&&window.__lcNsScript?window.__lcNsScript:"")+DOCS[k];var bar='<div style="position:fixed;top:0;left:0;right:0;z-index:99999;display:flex;align-items:center;gap:10px;padding:10px 14px;background:#16261d;color:#fff;font:700 16px sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.3)"><button aria-label="মেনু" onclick="try{sessionStorage.setItem(\'lc_home\',\'1\');sessionStorage.setItem(\'lc_menu\',\'1\')}catch(e){};location.reload()" style="background:transparent;border:0;color:#fff;font-size:24px;cursor:pointer;padding:2px 8px">☰</button><button onclick="try{sessionStorage.setItem(\'lc_home\',\'1\')}catch(e){};location.reload()" style="background:linear-gradient(135deg,#f0cf6a,#c9942b);color:#1b1405;border:0;border-radius:12px;padding:9px 16px;font:700 16px sans-serif;cursor:pointer">← হোম</button><span>'+(TITLES[k]||'')+'</span></div><div style="height:58px"></div>';var stub='<script>window.LB=window.LB||{S:function(){var o={vol:1,rate:.95,voice:\'auto\',say:true};try{var j=JSON.parse(localStorage.getItem(\'lb_set\')||\'{}\');for(var k in j)o[k]=j[k]}catch(e){}return o},set:function(k,v){try{var o=LB.S();o[k]=v;localStorage.setItem(\'lb_set\',JSON.stringify(o))}catch(e){}},unlock:function(){},toast:function(m){var e=document.getElementById(\'lc-toast\');if(!e){e=document.createElement(\'div\');e.id=\'lc-toast\';e.style.cssText=\'position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#16261d;color:#fff;padding:12px 18px;border-radius:14px;z-index:99999;font-weight:700;display:none;max-width:90vw;text-align:center\';document.body.appendChild(e)}e.textContent=m;e.style.display=\'block\';clearTimeout(window._lct);window._lct=setTimeout(function(){e.style.display=\'none\'},5000)},speak:function(t,cb){cb=cb||{};try{var u=new SpeechSynthesisUtterance(t);u.lang=\'bn-BD\';u.rate=LB.S().rate;u.onend=function(){if(cb.end)cb.end()};u.onerror=u.onend;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){if(cb.end)cb.end()}}};<\/script>';if(h.indexOf("</body>")>-1)h=h.replace("</body>",bar+stub+"
+<script>/* v120 Boss Google-doodle correction: whole logo+লাইফ ক্লক title moved to CENTER of header, slightly bigger; New Year animation stays INSIDE gap between লাইফ and ক্লক, golden balloon numbers + confetti sparkles, loops. 31 Dec 2026-7 Jan 2027 animation; centered title always. */
+(function(){
+function mount(){
+ var top=document.querySelector('.top');if(!top)return false;
+ var h=top.querySelector('h1');if(!h)return false;
+ if(document.getElementById('brand120'))return true;
+ var logo=top.querySelector(':scope > img');
+ var titleBox=h.parentElement;
+ if(!logo||!titleBox||titleBox===top)return false;
+ var st=document.createElement('style');st.id='v120-style';
+ st.textContent=
+ '.top{position:relative!important;min-height:88px;justify-content:space-between!important}'
+ +'#brand120{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;max-width:calc(100% - 150px);z-index:2}'
+ +'#brand120>img{width:74px!important;height:74px!important;border-radius:18px;object-fit:cover;flex:0 0 auto;box-shadow:0 8px 22px rgba(120,90,10,.22)}'
+ +'#brand120 h1{font-size:38px!important;line-height:1.05;white-space:nowrap;text-align:center}'
+ +'#brand120 p{text-align:center;font-size:14px!important;white-space:nowrap}'
+ +'.top .menu{position:relative;z-index:3;flex:0 0 auto}'
+ +'.top .who{position:relative;z-index:3;flex:0 0 auto;margin-left:auto}'
+ /* golden balloon numbers */
+ +'#ny119 .yr{background:linear-gradient(180deg,#fff3b0 0%,#ffd94d 28%,#e8a812 55%,#b97a06 78%,#ffcf3f 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 3px rgba(150,100,0,.45)) drop-shadow(0 0 10px rgba(255,190,30,.35));font-size:.92em;letter-spacing:.01em}'
+ +'#ny119 .y26{opacity:.95}'
+ +'#ny119 .sp{color:#f5b301;text-shadow:0 0 8px rgba(255,190,30,.8)}'
+ +'#ny119 .cf{position:absolute;left:50%;top:50%;width:.16em;height:.3em;border-radius:2px;opacity:0;animation:ny120cf 6s ease-out infinite;pointer-events:none}'
+ +'#ny119 .c1{background:#e53935;--x:-2em;--y:-1em;--r:160deg}'
+ +'#ny119 .c2{background:#1e88e5;--x:1.9em;--y:-1.1em;--r:-140deg;animation-delay:.07s}'
+ +'#ny119 .c3{background:#43a047;--x:-2.1em;--y:.75em;--r:220deg;animation-delay:.14s}'
+ +'#ny119 .c4{background:#fb8c00;--x:2em;--y:.8em;--r:-200deg;animation-delay:.21s}'
+ +'#ny119 .c5{background:#8e24aa;--x:-.6em;--y:-1.45em;--r:120deg;animation-delay:.1s}'
+ +'#ny119 .c6{background:#00acc1;--x:.7em;--y:1.3em;--r:-120deg;animation-delay:.18s}'
+ +'@keyframes ny120cf{0%,50%{transform:translate(-50%,-50%) rotate(0);opacity:0}58%{opacity:1}80%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r));opacity:1}92%,100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y) + .35em)) rotate(var(--r));opacity:0}}'
+ +'@media(max-width:640px){.top{min-height:76px}#brand120{gap:8px;max-width:calc(100% - 118px)}#brand120>img{width:52px!important;height:52px!important;border-radius:14px}#brand120 h1{font-size:27px!important}#brand120 p{font-size:11.5px!important}#ny119 .yr{font-size:.8em}.top .who span{max-width:52px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}'
+ +'@media(max-width:380px){#brand120>img{width:46px!important;height:46px!important}#brand120 h1{font-size:24px!important}#brand120 p{display:none}}';
+ document.head.appendChild(st);
+ var brand=document.createElement('div');brand.id='brand120';
+ top.insertBefore(brand,logo);
+ brand.appendChild(logo);brand.appendChild(titleBox);
+ var ny=document.getElementById('ny119');
+ if(ny&&!ny.querySelector('.cf')){
+   for(var i=1;i<=6;i++){var c=document.createElement('span');c.className='cf c'+i;ny.appendChild(c);}
+ }
+ return true;
+}
+if(!mount()){var iv=setInterval(function(){if(mount())clearInterval(iv)},300);setTimeout(function(){clearInterval(iv)},15000);}
+})();
+</script>
+</body>");else h+=bar+stub;document.open();document.write(h);document.close()} function openBox(k){if(window.self===window.top){for(var x in frames)frames[x].style.display="none";var f=ensure(k);f.style.display="block";document.getElementById("ovt").textContent=TITLES[k]||"";document.getElementById("ov").classList.add("show");try{history.pushState({box:k},"")}catch(e){}}else openFull(k)}
 function closeBox(){document.getElementById("ov").classList.remove("show")}
 window.addEventListener("popstate",closeBox);
 function sizeCover(){var W=Math.min(window.innerWidth*.94,(window.innerHeight-40)*.96/1.3),cv=document.getElementById("cv");cv.style.width=W+"px";cv.style.height=(W*1.3)+"px";cv.style.fontSize=(W/100)+"px"}
