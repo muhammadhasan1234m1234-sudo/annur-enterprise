@@ -587,4 +587,48 @@ window.__LEADER_VERSION=55;
  window.addEventListener('online',function(){try{retryReplyQueue()}catch(e){}});
 })();
 </script>
+<script>/* leader 61 Boss: same header as Life Clock v122 — logo left beside তিন দাগ, পরিবারের পয়েন্ট title CENTER slightly bigger, New Year animation in gap between পরিবারের and পয়েন্ট: golden ২০২৬ out/in, golden ২০২৭ ঝিকিমিকি, loop 6s, 31 Dec-7 Jan. Script at body end. */
+window.__LEADER_VERSION=61;
+(function(){
+function dayStr(d){var m=d.getMonth()+1,dd=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd}
+function inPeriod(d){var s=dayStr(d);return s>='2026-12-31'&&s<='2027-01-07'}
+function mount(){
+ var header=document.querySelector('body > header');if(!header)return false;
+ var ttl=document.getElementById('ttl');if(!ttl)return false;
+ if(!document.getElementById('pp61-style')){
+  var st=document.createElement('style');st.id='pp61-style';
+  st.textContent=
+  'body>header{position:relative!important;min-height:96px;justify-content:flex-start!important}'
+  +'body>header>button{position:relative;z-index:3;flex:0 0 auto}'
+  +'#pp-logo{position:relative;z-index:3;flex:0 0 auto}'
+  +'#ttl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;text-align:center;white-space:nowrap;font-size:34px!important;line-height:1.05;max-width:calc(100% - 210px);pointer-events:none}'
+  +'#ny61{display:inline-block;position:relative;width:.16em;height:1em;margin:0 .03em;vertical-align:-.1em;overflow:visible;pointer-events:none;-webkit-tap-highlight-color:transparent;animation:ny61gap 6s ease-in-out infinite}'
+  +'#ny61 .yr{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%) scale(0);font-weight:900;font-size:.92em;line-height:1;white-space:nowrap;background:linear-gradient(180deg,#fff3b0 0%,#ffd94d 28%,#e8a812 55%,#b97a06 78%,#ffcf3f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 3px rgba(120,80,0,.5)) drop-shadow(0 0 10px rgba(255,190,30,.4))}'
+  +'#ny61 .y26{animation:ny61a 6s ease-in-out infinite}'
+  +'#ny61 .y27{animation:ny61b 6s ease-in-out infinite}'
+  +'#ny61 .sp{position:absolute;left:50%;top:50%;font-size:.5em;color:#ffd94d;text-shadow:0 0 8px rgba(255,190,30,.9);opacity:0;animation:ny61sp 6s ease-out infinite;pointer-events:none}'
+  +'#ny61 .s1{--x:-1.5em;--y:-.85em}#ny61 .s2{--x:1.45em;--y:-.95em;animation-delay:.08s}#ny61 .s3{--x:-1.6em;--y:.7em;animation-delay:.16s}#ny61 .s4{--x:1.55em;--y:.75em;animation-delay:.24s}#ny61 .s5{--x:0em;--y:-1.25em;animation-delay:.12s}#ny61 .s6{--x:.1em;--y:1.1em;animation-delay:.2s}'
+  +'#ny61 .cf{position:absolute;left:50%;top:50%;width:.16em;height:.3em;border-radius:2px;opacity:0;animation:ny61cf 6s ease-out infinite;pointer-events:none}'
+  +'#ny61 .c1{background:#e53935;--x:-2em;--y:-1em;--r:160deg}#ny61 .c2{background:#1e88e5;--x:1.9em;--y:-1.1em;--r:-140deg;animation-delay:.07s}#ny61 .c3{background:#43a047;--x:-2.1em;--y:.75em;--r:220deg;animation-delay:.14s}#ny61 .c4{background:#fb8c00;--x:2em;--y:.8em;--r:-200deg;animation-delay:.21s}#ny61 .c5{background:#8e24aa;--x:-.6em;--y:-1.45em;--r:120deg;animation-delay:.1s}#ny61 .c6{background:#00acc1;--x:.7em;--y:1.3em;--r:-120deg;animation-delay:.18s}'
+  +'@keyframes ny61gap{0%{width:.16em}10%,34%{width:2.35em}44%,46%{width:.16em}56%,86%{width:2.35em}96%,100%{width:.16em}}'
+  +'@keyframes ny61a{0%{transform:translate(-50%,-50%) scale(0) rotate(-8deg);opacity:0}10%{transform:translate(-50%,-50%) scale(1.15) rotate(3deg);opacity:1}18%,34%{transform:translate(-50%,-50%) scale(1);opacity:1}44%,100%{transform:translate(-50%,-50%) scale(0) rotate(10deg);opacity:0}}'
+  +'@keyframes ny61b{0%,46%{transform:translate(-50%,-50%) scale(0) rotate(8deg);opacity:0}56%{transform:translate(-50%,-50%) scale(1.25) rotate(-3deg);opacity:1}64%,86%{transform:translate(-50%,-50%) scale(1.05);opacity:1}96%,100%{transform:translate(-50%,-50%) scale(0);opacity:0}}'
+  +'@keyframes ny61sp{0%,50%{transform:translate(-50%,-50%) scale(.3);opacity:0}58%{opacity:1}74%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.25) rotate(40deg);opacity:1}88%,100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(.4);opacity:0}}'
+  +'@keyframes ny61cf{0%,50%{transform:translate(-50%,-50%) rotate(0);opacity:0}58%{opacity:1}80%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r));opacity:1}92%,100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y) + .35em)) rotate(var(--r));opacity:0}}'
+  +'@media(max-width:640px){body>header{min-height:84px;gap:8px;padding:10px 12px}#pp-logo{width:62px!important;height:50px!important}#ttl{font-size:23px!important;max-width:calc(100% - 150px)}#ny61 .yr{font-size:.82em}}'
+  +'@media(max-width:380px){#pp-logo{width:52px!important;height:44px!important}#ttl{font-size:20px!important;max-width:calc(100% - 128px)}}'
+  +'@media(prefers-reduced-motion:reduce){#ny61{animation:none;width:2.35em}#ny61 .y26,#ny61 .sp,#ny61 .cf{display:none}#ny61 .y27{animation:none;transform:translate(-50%,-50%) scale(1);opacity:1}}';
+  document.head.appendChild(st);
+ }
+ if(inPeriod(new Date())&&ttl.textContent.replace(/\s+/g,' ').trim()==='পরিবারের পয়েন্ট'&&!document.getElementById('ny61')){
+  ttl.innerHTML='পরিবারের<span id="ny61" aria-hidden="true"><span class="yr y26">২০২৬</span><span class="yr y27">২০২৭</span><span class="sp s1">✦</span><span class="sp s2">✦</span><span class="sp s3">✦</span><span class="sp s4">✦</span><span class="sp s5">✦</span><span class="sp s6">✦</span><span class="cf c1"></span><span class="cf c2"></span><span class="cf c3"></span><span class="cf c4"></span><span class="cf c5"></span><span class="cf c6"></span></span>পয়েন্ট';
+ }
+ return true;
+}
+if(!mount()){var iv=setInterval(function(){if(mount())clearInterval(iv)},300);setTimeout(function(){clearInterval(iv)},15000)}
+/* ttl text is reset by go() on section change — re-apply animation after */
+var _go=window.go;
+if(_go&&!_go.__61){window.go=function(){var r=_go.apply(this,arguments);try{mount()}catch(e){}return r};window.go.__61=1}
+})();
+</script>
 </body></html>
