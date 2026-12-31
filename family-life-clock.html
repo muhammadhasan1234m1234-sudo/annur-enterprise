@@ -3056,32 +3056,32 @@ window.__v115={deleted:function(){try{return JSON.parse(RAW.getItem('lb_deleted1
 </script>
 
 
-<script>/* v118 New Year title animation like Google: 2026 pops out of the LIFE CLOCK title gap, goes back in, 2027 pops out with sparkles, loops every 6s. 31 Dec 2026-7 Jan 2027 only, pointer-events none, never blocks taps/entry. Replaces v117 popup. */
+<script>/* v119 New Year animation INSIDE the gap between লাইফ and ক্লক in header title (Boss screenshot correction): gap breaks open, ২০২৬ comes out, goes back in, ২০২৭ comes out with sparkles, loops 6s. 31 Dec 2026-7 Jan 2027 only, pointer-events none. */
 (function(){
 function dayStr(d){var m=d.getMonth()+1,dd=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd}
 function inPeriod(d){var s=dayStr(d);return s>='2026-12-31'&&s<='2027-01-07'}
 window.__lcNewYear={inPeriod:inPeriod,dayStr:dayStr};
 if(!inPeriod(new Date()))return;
 function mount(){
- var top=document.querySelector('.top');if(!top)return false;
- if(document.getElementById('ny118'))return true;
- var st=document.createElement('style');st.id='ny118-style';
- st.textContent='#ny118{position:relative;flex:0 0 auto;width:92px;height:64px;margin-left:2px;pointer-events:none;-webkit-tap-highlight-color:transparent}'
- +'#ny118 .yr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(0);font-weight:900;font-size:30px;line-height:1;white-space:nowrap;text-shadow:0 2px 10px rgba(201,162,39,.45)}'
- +'#ny118 .y26{color:#0b7a4b;animation:ny118a 6s ease-in-out infinite}'
- +'#ny118 .y27{color:#b8860b;animation:ny118b 6s ease-in-out infinite}'
- +'#ny118 .sp{position:absolute;left:50%;top:50%;font-size:16px;color:#f5b301;opacity:0;animation:ny118sp 6s ease-out infinite}'
- +'#ny118 .s1{--x:-42px;--y:-26px}#ny118 .s2{--x:40px;--y:-30px;animation-delay:.08s}#ny118 .s3{--x:-46px;--y:20px;animation-delay:.16s}#ny118 .s4{--x:44px;--y:22px;animation-delay:.24s}#ny118 .s5{--x:0px;--y:-38px;animation-delay:.12s}#ny118 .s6{--x:2px;--y:34px;animation-delay:.2s}'
- +'@keyframes ny118a{0%{transform:translate(-50%,-50%) scale(0) rotate(-8deg);opacity:0}10%{transform:translate(-50%,-50%) scale(1.18) rotate(3deg);opacity:1}18%{transform:translate(-50%,-50%) scale(1)}34%{transform:translate(-50%,-50%) scale(1);opacity:1}44%{transform:translate(-50%,-50%) scale(0) rotate(10deg);opacity:0}100%{transform:translate(-50%,-50%) scale(0);opacity:0}}'
- +'@keyframes ny118b{0%,46%{transform:translate(-50%,-50%) scale(0) rotate(8deg);opacity:0}56%{transform:translate(-50%,-50%) scale(1.28) rotate(-3deg);opacity:1}64%{transform:translate(-50%,-50%) scale(1.08)}86%{transform:translate(-50%,-50%) scale(1.08);opacity:1}96%,100%{transform:translate(-50%,-50%) scale(0);opacity:0}}'
- +'@keyframes ny118sp{0%,50%{transform:translate(-50%,-50%) scale(.3);opacity:0}58%{opacity:1}74%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.25) rotate(40deg);opacity:1}88%,100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(.4);opacity:0}}'
- +'@media(max-width:560px){#ny118{width:74px;height:56px}#ny118 .yr{font-size:24px}}'
- +'@media(prefers-reduced-motion:reduce){#ny118 .y26,#ny118 .sp{display:none}#ny118 .y27{animation:none;transform:translate(-50%,-50%) scale(1);opacity:1}}';
+ var h=document.querySelector('.top h1');if(!h)return false;
+ if(document.getElementById('ny119'))return true;
+ if(h.textContent.replace(/\s+/g,' ').trim()!=='লাইফ ক্লক')return false;
+ var st=document.createElement('style');st.id='ny119-style';
+ st.textContent='.top h1{white-space:nowrap}'
+ +'#ny119{display:inline-block;position:relative;width:.16em;height:1em;margin:0 .03em;vertical-align:-.1em;overflow:visible;pointer-events:none;-webkit-tap-highlight-color:transparent;animation:ny119gap 6s ease-in-out infinite}'
+ +'#ny119 .yr{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%) scale(0);font-weight:900;font-size:.78em;line-height:1;white-space:nowrap;text-shadow:0 2px 10px rgba(201,162,39,.5)}'
+ +'#ny119 .y26{color:#0b7a4b;animation:ny119a 6s ease-in-out infinite}'
+ +'#ny119 .y27{color:#b8860b;animation:ny119b 6s ease-in-out infinite}'
+ +'#ny119 .sp{position:absolute;left:50%;top:50%;font-size:.5em;color:#f5b301;opacity:0;animation:ny119sp 6s ease-out infinite;pointer-events:none}'
+ +'#ny119 .s1{--x:-1.5em;--y:-.85em}#ny119 .s2{--x:1.45em;--y:-.95em;animation-delay:.08s}#ny119 .s3{--x:-1.6em;--y:.7em;animation-delay:.16s}#ny119 .s4{--x:1.55em;--y:.75em;animation-delay:.24s}#ny119 .s5{--x:0em;--y:-1.25em;animation-delay:.12s}#ny119 .s6{--x:.1em;--y:1.1em;animation-delay:.2s}'
+ +'@keyframes ny119gap{0%{width:.16em}10%,34%{width:2.35em}44%,46%{width:.16em}56%,86%{width:2.35em}96%,100%{width:.16em}}'
+ +'@keyframes ny119a{0%{transform:translate(-50%,-50%) scale(0) rotate(-8deg);opacity:0}10%{transform:translate(-50%,-50%) scale(1.15) rotate(3deg);opacity:1}18%,34%{transform:translate(-50%,-50%) scale(1);opacity:1}44%,100%{transform:translate(-50%,-50%) scale(0) rotate(10deg);opacity:0}}'
+ +'@keyframes ny119b{0%,46%{transform:translate(-50%,-50%) scale(0) rotate(8deg);opacity:0}56%{transform:translate(-50%,-50%) scale(1.25) rotate(-3deg);opacity:1}64%,86%{transform:translate(-50%,-50%) scale(1.05);opacity:1}96%,100%{transform:translate(-50%,-50%) scale(0);opacity:0}}'
+ +'@keyframes ny119sp{0%,50%{transform:translate(-50%,-50%) scale(.3);opacity:0}58%{opacity:1}74%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.25) rotate(40deg);opacity:1}88%,100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(.4);opacity:0}}'
+ +'@media(max-width:560px){#ny119 .yr{font-size:.72em}}'
+ +'@media(prefers-reduced-motion:reduce){#ny119{animation:none;width:2.35em}#ny119 .y26,#ny119 .sp{display:none}#ny119 .y27{animation:none;transform:translate(-50%,-50%) scale(1);opacity:1}}';
  document.head.appendChild(st);
- var el=document.createElement('div');el.id='ny118';el.setAttribute('aria-hidden','true');
- el.innerHTML='<span class="yr y26">২০২৬</span><span class="yr y27">২০২৭</span><span class="sp s1">✦</span><span class="sp s2">✦</span><span class="sp s3">✦</span><span class="sp s4">✦</span><span class="sp s5">✦</span><span class="sp s6">✦</span>';
- var who=top.querySelector('.who');
- if(who)top.insertBefore(el,who);else top.appendChild(el);
+ h.innerHTML='লাইফ<span id="ny119" aria-hidden="true"><span class="yr y26">২০২৬</span><span class="yr y27">২০২৭</span><span class="sp s1">✦</span><span class="sp s2">✦</span><span class="sp s3">✦</span><span class="sp s4">✦</span><span class="sp s5">✦</span><span class="sp s6">✦</span></span>ক্লক';
  return true;
 }
 if(!mount()){var iv=setInterval(function(){if(mount())clearInterval(iv)},500);setTimeout(function(){clearInterval(iv)},15000)}
