@@ -103,7 +103,7 @@ function go(k){ if(k!=='life')stopInnerVoice();
  ['home','life','points','help'].forEach(function(x){document.getElementById(x).classList.toggle('on',x===k)});
  document.getElementById('back').style.display=k==='home'?'none':'';var hz=document.getElementById('pp-hero');if(hz)hz.style.display=k==='home'?'':'none';
  document.getElementById('ttl').textContent={home:'পরিবারের পয়েন্ট',life:'লাইফ ক্লক',points:'পরিবারের পয়েন্ট',help:'সমস্যা / পরামর্শ'}[k];
- if(k==='life'){var fl=document.getElementById('fr_life');if(!fl.getAttribute('src')){fl.onload=function(){hideInnerHelp(fl)};fl.src='https://muhammadhasan1234m1234-sudo.github.io/annur-enterprise/family-life-clock.html?v=119&leader=1';}else hideInnerHelp(fl);}
+ if(k==='life'){var fl=document.getElementById('fr_life');if(!fl.getAttribute('src')){fl.onload=function(){hideInnerHelp(fl)};fl.src='https://muhammadhasan1234m1234-sudo.github.io/annur-enterprise/family-life-clock.html?v=120&leader=1';}else hideInnerHelp(fl);}
  if(k==='points'&&!document.getElementById('fr_points').srcdoc)document.getElementById('fr_points').srcdoc=DOCS.points;
  if(k==='help')loadHelp();
 }
