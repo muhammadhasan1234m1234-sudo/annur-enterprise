@@ -648,7 +648,7 @@ window.__LEADER_VERSION=62;
   else ttl.innerHTML=wrap('পরিবারের',0)+' '+wrap('পয়েন্ট',4);
   return true;
  }
- colour();var iv=setInterval(colour,500);setTimeout(function(){clearInterval(iv)},20000);
+ colour();var iv=setInterval(colour,500);setTimeout(function(){clearInterval(iv);colour()},20000);
  var g=window.go;if(g&&!g.__62){window.go=function(){var r=g.apply(this,arguments);setTimeout(colour,50);setTimeout(colour,600);return r};window.go.__62=1}
 })();
 </script>
