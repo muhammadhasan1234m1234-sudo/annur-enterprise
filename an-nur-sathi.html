@@ -1,121 +1,150 @@
 <!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>আন-নূর সাথী — নমুনা</title>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>আন-নূর সাথী — বাংলাদেশের সবার সাথী</title>
+<meta name="theme-color" content="#035233">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;background:linear-gradient(180deg,#fffdf2,#e2eee7);color:#123524;min-height:100vh}
-header{background:linear-gradient(135deg,#035233,#0b5d3b);color:#fff8ec;text-align:center;padding:28px 16px 22px;border-bottom:4px solid #c9a227}
-header .moon{font-size:44px;line-height:1}
-header h1{font-size:38px;color:#f3d97b;margin:6px 0 2px}
-header p{font-size:17px;opacity:.95}
-header .sample{display:inline-block;margin-top:10px;background:#c9a227;color:#123524;font-weight:700;padding:5px 16px;border-radius:999px}
-.wrap{max-width:980px;margin:0 auto;padding:18px 14px 40px}
-.search{width:100%;padding:15px 18px;font-size:18px;border:2px solid #c9a227;border-radius:16px;background:#fff;margin-bottom:16px;font-family:inherit}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:900px){.grid{grid-template-columns:repeat(5,1fr)}}
-.card{background:#fff;border:2px solid #e7d9a8;border-radius:20px;padding:18px 10px 15px;text-align:center;cursor:pointer;box-shadow:0 3px 10px rgba(3,82,51,.10)}
-.card:active{transform:scale(.97)}
-.card .ico{font-size:40px;line-height:1.15}
-.card .num{display:inline-block;background:#035233;color:#f3d97b;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;margin:6px 0 4px}
-.card h3{font-size:18px;color:#035233}
-.card p{font-size:13.5px;color:#5a6b60;margin-top:3px}
-#detail{display:none}
-.back{background:#035233;color:#f3d97b;border:2px solid #c9a227;font-size:18px;font-weight:700;padding:12px 22px;border-radius:999px;cursor:pointer;font-family:inherit;margin-bottom:14px}
-.panel{background:#fff;border:2px solid #e7d9a8;border-radius:22px;padding:24px 20px;box-shadow:0 3px 12px rgba(3,82,51,.10);text-align:center}
-.panel .ico{font-size:58px}
-.panel h2{font-size:30px;color:#035233;margin:6px 0}
-.panel .desc{font-size:18px;color:#40534a;margin-bottom:16px}
-.panel ul{text-align:left;max-width:460px;margin:0 auto 16px;font-size:17px;line-height:1.9;list-style:none}
-.panel ul li:before{content:"✓ ";color:#c9a227;font-weight:800}
-.bigbtn{background:linear-gradient(135deg,#035233,#0b5d3b);color:#fff8ec;border:2px solid #c9a227;font-size:20px;font-weight:700;padding:15px 30px;border-radius:999px;cursor:pointer;font-family:inherit;margin:5px}
-.count{font-size:56px;font-weight:800;color:#035233;margin:8px 0}
-input.num{width:220px;max-width:85%;padding:13px;font-size:19px;border:2px solid #c9a227;border-radius:14px;text-align:center;font-family:inherit;margin:6px}
-.result{font-size:21px;font-weight:700;color:#035233;margin-top:12px}
-.glasses{font-size:36px;letter-spacing:4px;cursor:pointer}
-footer{text-align:center;color:#5a6b60;padding:18px;font-size:15px}
-.hidden{display:none!important}
-</style>
-</head>
-<body>
-<header>
-<div class="moon">☪️</div>
-<h1>আন-নূর সাথী</h1>
-<p>বাংলাদেশের সবার সাথী</p>
-<span class="sample">নমুনা — ৩০টি অংশ</span>
-</header>
-<div class="wrap">
-<div id="home">
-<input class="search" id="search" type="text" placeholder="🔎 খুঁজুন… যেমন: নামাজ, কৃষি, ওষুধ" oninput="filterCards(this.value)">
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,"Noto Sans Bengali",sans-serif;background:linear-gradient(180deg,#eafff2,#fffdf2);color:#063d27}
+header{text-align:center;padding:24px 14px 8px}
+.logo{font-size:56px}h1{margin:4px 0;font-size:clamp(30px,7vw,44px)}h1 span{color:#c9a227}
+.tag{font-weight:800;margin:0}.note{opacity:.8;max-width:560px;margin:8px auto}
+.grid{max-width:900px;margin:16px auto;padding:0 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.card{border:0;cursor:pointer;border-radius:22px;padding:22px 10px;color:#fff;font-family:inherit;box-shadow:0 10px 22px rgba(3,82,51,.25)}
+.card .i{font-size:44px}.card .n{font-size:21px;font-weight:900;margin-top:6px}.card .d{font-size:14px;opacity:.92}
+.c1{background:linear-gradient(135deg,#0a7a4a,#035233)}.c2{background:linear-gradient(135deg,#2563eb,#1e3a8a)}
+.c3{background:linear-gradient(135deg,#9333ea,#581c87)}.c4{background:linear-gradient(135deg,#ea580c,#9a3412)}
+.c5{background:linear-gradient(135deg,#0891b2,#155e75)}.c6{background:linear-gradient(135deg,#c9a227,#92680a)}
+.panel{max-width:760px;margin:10px auto 34px;padding:0 14px;display:none}
+.box{background:#fff;border:2px solid #e7d488;border-radius:22px;padding:20px;box-shadow:0 10px 24px rgba(3,82,51,.14)}
+.box h2{margin:0 0 12px;font-size:27px}
+.row{display:flex;justify-content:space-between;padding:11px 6px;border-bottom:1px solid #e5efe8;font-size:19px;font-weight:700}
+.row.next{background:#eafff2;border-radius:12px;color:#035233}
+select,input{font-family:inherit;font-size:18px;padding:12px;border-radius:14px;border:2px solid #bcd8c6;width:100%;margin:6px 0 12px}
+.btn{border:0;cursor:pointer;border-radius:999px;padding:14px 26px;font-size:18px;font-weight:900;color:#fff;background:linear-gradient(135deg,#12a05e,#035233)}
+.btn.gold{background:linear-gradient(135deg,#e3bc3f,#b98a12)}
+.dua{border-bottom:1px solid #e5efe8;padding:13px 2px}.dua b{font-size:19px}
+.ar{font-size:26px;direction:rtl;text-align:right;line-height:1.9;color:#035233}
+.count{font-size:74px;font-weight:900;text-align:center;margin:8px}
+.big{width:170px;height:170px;border-radius:50%;font-size:24px;display:block;margin:12px auto}
+.result{font-size:22px;font-weight:900;text-align:center;padding:12px;background:#eafff2;border-radius:16px}
+.letters{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:10px;text-align:center}
+.letters div{background:#eafff2;border-radius:16px;padding:12px 4px;font-size:32px;font-weight:900}
+.letters small{display:block;font-size:14px}
+footer{text-align:center;padding:16px;opacity:.8;font-weight:700}
+</style></head><body>
+<header><div class="logo">🌿</div><h1>আন-নূর <span>সাথী</span></h1>
+<p class="tag">বাংলাদেশের সবার সাথী</p>
+<p class="note">এটি হালকা নমুনা। আস্তে আস্তে আরও সুন্দর করে আপডেট হবে, ইনশাআল্লাহ।</p></header>
 <div class="grid" id="grid"></div>
-</div>
-<div id="detail">
-<button class="back" onclick="goHome()">← ফিরে যান</button>
-<div class="panel" id="panel"></div>
-</div>
-</div>
-<footer>আন-নূর সাথী • সবার জন্য উন্মুক্ত • নমুনা সংস্করণ</footer>
+<div class="panel" id="panel"><div class="box" id="box"></div></div>
+<footer>আন-নূর সাথী · আলোর পথে প্রতিদিন</footer>
 <script>
-var SECTIONS=[
-["🕌","নামাজের সময়","পাঁচ ওয়াক্তের সময়",["ফজর, যোহর, আসর, মাগরিব, এশা","জেলার নাম দিলেই সময়","নামাজের আগে মনে করানো"]],
-["📖","কোরআন শেখা","সহজে কোরআন পড়া",["আরবি হরফ থেকে শুরু","সূরা ধরে ধরে পড়া","শুনে শুনে শেখা"]],
-["🤲","দোয়ার বই","প্রতিদিনের দোয়া",["সকাল-সন্ধ্যার দোয়া","খাওয়া ও ঘুমের দোয়া","অর্থসহ দোয়া"]],
-["📿","জিকির গোনা","তাসবিহ গোনা",["টিপ দিলেই গোনা বাড়ে","সুবহানাল্লাহ, আলহামদুলিল্লাহ","শেষ হলে জানিয়ে দেয়"]],
-["🌙","রোজার হিসাব","রোজা ও সেহরি-ইফতার",["সেহরি ও ইফতারের সময়","কাজা রোজার হিসাব","রমজানের ক্যালেন্ডার"]],
-["💰","যাকাত হিসাব","সহজে যাকাত বের করা",["টাকা লিখলেই হিসাব","সোনা-রুপার হিসাব","কাকে দেওয়া যায়"]],
-["💊","ওষুধ মনে করানো","সময়মতো ওষুধ",["ওষুধের নাম ও সময়","কণ্ঠে মনে করানো","খাওয়া হলে টিক"]],
-["💧","পানি খাওয়া","প্রতিদিন পানি",["কয় গ্লাস খেলেন","মনে করিয়ে দেওয়া","সাপ্তাহিক হিসাব"]],
-["😴","ঘুম ঠিক করা","ভালো ঘুমের অভ্যাস",["ঘুমের সময় ঠিক করা","ফজরে ওঠার সাহায্য","ঘুমের হিসাব"]],
-["🏃","ব্যায়াম","শরীর ভালো রাখা",["ছেলেদের ব্যায়াম","মেয়েদের ব্যায়াম","প্রতিদিনের রুটিন"]],
-["📚","পড়ার রুটিন","ছাত্রদের পড়া",["বিষয় ধরে রুটিন","পড়ার সময় মনে করানো","পরীক্ষার প্রস্তুতি"]],
-["🧒","বাচ্চাদের নামাজ","শিশুদের নামাজ শেখা",["ছবি দিয়ে শেখা","নামাজে টিক দেওয়া","মাশাআল্লাহ পুরস্কার"]],
-["🍲","মায়েদের রান্না","সহজ রান্না",["প্রতিদিনের রান্না","কম খরচে ভালো খাবার","বাচ্চাদের খাবার"]],
-["🛒","বাজারের হিসাব","কেনাকাটার হিসাব",["কী কিনলেন, কত টাকা","মাসের খরচ","বাজারের তালিকা"]],
-["🧾","টাকার খাতা","আয়-ব্যয়ের খাতা",["আয় লেখা","খরচ লেখা","মাস শেষে হিসাব"]],
-["🌾","কৃষকের আবহাওয়া","বৃষ্টি ও রোদের খবর",["আজকের আবহাওয়া","বৃষ্টি আসবে কি না","ফসলের পরামর্শ"]],
-["🥬","বাজারের দাম","জিনিসের দাম",["চাল, ডাল, তেলের দাম","সবজির দাম","কোথায় সস্তা"]],
-["🚌","বাসের সময়","যাতায়াতের খবর",["বাস কখন ছাড়ে","ভাড়া কত","কোন রাস্তায় যাবেন"]],
-["🏥","হাসপাতালের নম্বর","জরুরি নম্বর",["হাসপাতালের ফোন","অ্যাম্বুলেন্স","জরুরি সেবা"]],
-["🩸","রক্তদাতা খোঁজা","রক্ত দরকার হলে",["রক্তের গ্রুপ ধরে খোঁজা","কাছের দাতা","ফোন নম্বর"]],
-["🔍","হারানো জিনিস","হারালে খুঁজে পাওয়া",["হারানো জিনিসের খবর","পাওয়া জিনিসের খবর","যোগাযোগ"]],
-["🏡","গ্রামের খবর","নিজের গ্রামের কথা",["গ্রামের ঘোষণা","মসজিদ-মাদ্রাসার খবর","সবার কথা"]],
-["🕋","মসজিদের সময়","জামাতের সময়",["জামাত কখন","জুমার সময়","খতিবের বয়ান"]],
-["🎙️","ওয়াজ শোনা","ওয়াজ ও বয়ান",["বড় আলেমদের ওয়াজ","বিষয় ধরে শোনা","পছন্দের তালিকা"]],
-["🎵","গজল","ইসলামি গজল",["নতুন গজল","পুরোনো গজল","শুনে মন ভালো"]],
-["🔤","ইংরেজি শেখা","সহজ ইংরেজি",["প্রতিদিন পাঁচটি কথা","শুনে বলা","বাচ্চাদের ইংরেজি"]],
-["🌙","আরবি শেখা","সহজ আরবি",["আরবি হরফ","কোরআনের শব্দ","অর্থসহ শেখা"]],
-["✍️","হাতের লেখা","সুন্দর লেখা",["বাংলা লেখা","আরবি লেখা","প্রতিদিন অনুশীলন"]],
-["⭐","ভালো কাজের খাতা","প্রতিদিনের ভালো কাজ",["ভালো কাজ লেখা","পয়েন্ট পাওয়া","সপ্তাহের হিসাব"]],
-["👨‍👩‍👧","পরিবারের যোগাযোগ","পরিবারের কথা",["পরিবারের নম্বর","কে কোথায় থাকে","প্রশ্ন করলেই উত্তর"]]
-];
-var bn=function(n){return String(n).replace(/[0-9]/g,function(d){return "০১২৩৪৫৬৭৮৯"[d];});};
-var grid=document.getElementById("grid");
-SECTIONS.forEach(function(s,i){
-var d=document.createElement("div");d.className="card";d.dataset.name=s[1]+" "+s[2];
-d.innerHTML='<div class="ico">'+s[0]+'</div><span class="num">'+bn(i+1)+'</span><h3>'+s[1]+'</h3><p>'+s[2]+'</p>';
-d.onclick=function(){openSection(i);};
-grid.appendChild(d);
-});
-function filterCards(q){q=(q||"").trim();Array.prototype.forEach.call(grid.children,function(c){c.classList.toggle("hidden",!!q&&c.dataset.name.indexOf(q)<0);});}
-var tasbih=0,water=0;
-function openSection(i){
-var s=SECTIONS[i];
-document.getElementById("home").style.display="none";
-document.getElementById("detail").style.display="block";
-window.scrollTo(0,0);
-var extra="";
-if(i===3){tasbih=0;extra='<div class="count" id="tasbih">০</div><button class="bigbtn" onclick="tasbih++;document.getElementById(\'tasbih\').textContent=bn(tasbih)">সুবহানাল্লাহ</button>';}
-else if(i===5){extra='<input class="num" id="zakatIn" type="number" placeholder="মোট টাকা লিখুন"><br><button class="bigbtn" onclick="calcZakat()">যাকাত বের করুন</button><div class="result" id="zakatOut"></div>';}
-else if(i===7){water=0;extra='<div class="glasses" id="glasses" onclick="drink()">🥛🥛🥛🥛🥛🥛🥛🥛</div><div class="result" id="waterOut">আজ ০ গ্লাস</div><p>গ্লাসে টিপ দিন</p>';}
-else{extra='<button class="bigbtn" onclick="alert(\'এটি নমুনা। পুরো অংশ পরে আসবে ইনশাআল্লাহ।\')">শুরু করুন</button>';}
-document.getElementById("panel").innerHTML='<div class="ico">'+s[0]+'</div><h2>'+s[1]+'</h2><p class="desc">'+s[2]+'</p><ul>'+s[3].map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul>'+extra;
+var bn=function(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d];});};
+var sections=[
+ {id:"namaz",i:"🕌",n:"নামাজের সময়",d:"পাঁচ ওয়াক্তের সময়",c:"c1"},
+ {id:"quran",i:"📖",n:"কুরআন শেখা",d:"হরফ ও ছোট সূরা",c:"c2"},
+ {id:"dua",i:"🤲",n:"দোয়ার বই",d:"প্রতিদিনের দোয়া",c:"c3"},
+ {id:"zikir",i:"📿",n:"জিকির করুন",d:"তসবিহ গোনা",c:"c4"},
+ {id:"roja",i:"🌙",n:"রোজার হিসাব",d:"কাজা রোজার খাতা",c:"c5"},
+ {id:"zakat",i:"💰",n:"যাকাত দিন",d:"যাকাতের হিসাব",c:"c6"}];
+var grid=document.getElementById("grid"),panel=document.getElementById("panel"),box=document.getElementById("box");
+sections.forEach(function(s){
+ var b=document.createElement("button");b.className="card "+s.c;
+ b.innerHTML='<div class="i">'+s.i+'</div><div class="n">'+s.n+'</div><div class="d">'+s.d+'</div>';
+ b.onclick=function(){openSec(s.id);};grid.appendChild(b);});
+function show(html){box.innerHTML=html;panel.style.display="block";panel.scrollIntoView({behavior:"smooth"});}
+var places={"কিশোরগঞ্জ":[24.43,90.78],"ঢাকা":[23.81,90.41],"চট্টগ্রাম":[22.36,91.78],"খুলনা":[22.85,89.54],"রাজশাহী":[24.37,88.60],"সিলেট":[24.90,91.87],"বরিশাল":[22.70,90.37],"রংপুর":[25.74,89.25],"ময়মনসিংহ":[24.75,90.41],"কুমিল্লা":[23.46,91.18]};
+function prayerTimes(lat,lng,date){
+ var D=Math.PI/180,jd=date.getTime()/86400000+2440587.5,d=jd-2451545;
+ var g=(357.529+0.98560028*d)%360,q=(280.459+0.98564736*d)%360;
+ var L=(q+1.915*Math.sin(g*D)+0.020*Math.sin(2*g*D))%360;
+ var e=23.439-0.00000036*d;
+ var RA=Math.atan2(Math.cos(e*D)*Math.sin(L*D),Math.cos(L*D))/D/15;if(RA<0)RA+=24;
+ var decl=Math.asin(Math.sin(e*D)*Math.sin(L*D))/D;
+ var eqt=q/15-RA;if(eqt>12)eqt-=24;if(eqt<-12)eqt+=24;
+ var noon=12+6-lng/15-eqt;
+ function ha(angle){var c=(Math.sin(-angle*D)-Math.sin(lat*D)*Math.sin(decl*D))/(Math.cos(lat*D)*Math.cos(decl*D));return Math.acos(Math.max(-1,Math.min(1,c)))/D/15;}
+ var asrAlt=Math.atan(1/(2+Math.tan(Math.abs(lat-decl)*D)))/D;
+ function haAlt(alt){var c=(Math.sin(alt*D)-Math.sin(lat*D)*Math.sin(decl*D))/(Math.cos(lat*D)*Math.cos(decl*D));return Math.acos(Math.max(-1,Math.min(1,c)))/D/15;}
+ return [["ফজর",noon-ha(18)],["সূর্যোদয়",noon-ha(0.833)],["যোহর",noon+0.05],["আসর",noon+haAlt(asrAlt)],["মাগরিব",noon+ha(0.833)],["ইশা",noon+ha(18)]];}
+function fmt(h){h=((h%24)+24)%24;var H=Math.floor(h),M=Math.round((h-H)*60);if(M===60){H++;M=0;}
+ var ap=H<12?"সকাল":(H<16?"দুপুর":(H<19?"বিকাল":"রাত"));var h12=H%12;if(h12===0)h12=12;
+ return ap+" "+bn(h12)+":"+bn(String(M).padStart(2,"0"));}
+function namazHTML(place){
+ var p=places[place],now=new Date(),ts=prayerTimes(p[0],p[1],now);
+ var nowH=now.getHours()+now.getMinutes()/60,next=-1;
+ ts.forEach(function(t,i){if(next<0&&t[1]>nowH)next=i;});
+ var opts=Object.keys(places).map(function(k){return '<option'+(k===place?" selected":"")+'>'+k+"</option>";}).join("");
+ var rows=ts.map(function(t,i){return '<div class="row'+(i===next?" next":"")+'"><span>'+t[0]+(i===next?" ← পরের নামাজ":"")+"</span><span>"+fmt(t[1])+"</span></div>";}).join("");
+ return "<h2>🕌 নামাজের সময়</h2><label>আপনার জেলা বেছে নিন</label><select id='place'>"+opts+"</select>"+rows+
+ "<p>সময় হিসাব করে বের করা। মসজিদের আজানের সময়ের সঙ্গে এক-দুই মিনিট এদিক-ওদিক হতে পারে।</p>";}
+function openNamaz(place){
+ show(namazHTML(place||localStorage.getItem("ans_place")||"কিশোরগঞ্জ"));
+ document.getElementById("place").onchange=function(){localStorage.setItem("ans_place",this.value);openNamaz(this.value);};}
+var duas=[
+ ["ঘুম থেকে উঠার দোয়া","اَلْحَمْدُ لِلَّهِ الَّذِيْ أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُوْرُ","সব প্রশংসা আল্লাহর, যিনি আমাদের মৃত্যুর (ঘুমের) পর জীবিত করেছেন, আর তাঁর কাছেই ফিরে যেতে হবে।"],
+ ["খাওয়ার আগের দোয়া","بِسْمِ اللهِ وَعَلَى بَرَكَةِ اللهِ","আল্লাহর নামে শুরু করছি এবং আল্লাহর বরকতের উপর।"],
+ ["খাওয়ার পরের দোয়া","اَلْحَمْدُ لِلَّهِ الَّذِيْ أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِيْنَ","সব প্রশংসা আল্লাহর, যিনি আমাদের খাইয়েছেন, পান করিয়েছেন এবং মুসলমান বানিয়েছেন।"],
+ ["ঘর থেকে বের হওয়ার দোয়া","بِسْمِ اللهِ تَوَكَّلْتُ عَلَى اللهِ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ","আল্লাহর নামে বের হচ্ছি, আল্লাহর উপর ভরসা করলাম। আল্লাহ ছাড়া কোনো শক্তি নেই।"],
+ ["বাবা-মায়ের জন্য দোয়া","رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِيْ صَغِيْرًا","হে আমার রব, তাঁদের প্রতি দয়া করুন, যেমন তাঁরা ছোটবেলায় আমাকে লালন-পালন করেছেন।"],
+ ["জ্ঞান বাড়ার দোয়া","رَّبِّ زِدْنِيْ عِلْمًا","হে আমার রব, আমার জ্ঞান বাড়িয়ে দিন।"],
+ ["বিপদে পড়লে দোয়া","لَا إِلٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّيْ كُنْتُ مِنَ الظَّالِمِيْنَ","আপনি ছাড়া কোনো ইলাহ নেই, আপনি পবিত্র। নিশ্চয় আমি জালিমদের অন্তর্ভুক্ত ছিলাম।"],
+ ["ঘুমানোর আগের দোয়া","اَللّٰهُمَّ بِاسْمِكَ أَمُوْتُ وَأَحْيَا","হে আল্লাহ, আপনার নামেই আমি মরি (ঘুমাই) ও বাঁচি।"]];
+var letters=[["ا","আলিফ"],["ب","বা"],["ت","তা"],["ث","ছা"],["ج","জিম"],["ح","হা"],["خ","খা"],["د","দাল"],["ذ","যাল"],["ر","রা"],["ز","যা"],["س","সিন"],["ش","শিন"],["ص","সদ"],["ض","দদ"],["ط","ত্বা"],["ظ","জ্বা"],["ع","আইন"],["غ","গাইন"],["ف","ফা"],["ق","ক্বফ"],["ك","কাফ"],["ل","লাম"],["م","মিম"],["ن","নুন"],["و","ওয়াও"],["ه","হা"],["ي","ইয়া"]];
+var surahs=[["সূরা আল-ফাতিহা","১"],["সূরা আল-ইখলাস","১১২"],["সূরা আল-ফালাক","১১৩"],["সূরা আন-নাস","১১৪"],["সূরা আল-কাউসার","১০৮"],["সূরা আল-আসর","১০৩"]];
+var zcount=0,ztarget=33;
+function openSec(id){
+ if(id==="namaz")return openNamaz();
+ if(id==="quran"){
+  show("<h2>📖 কুরআন শেখা</h2><p>প্রথমে আরবি হরফগুলো শিখুন:</p><div class='letters'>"+
+   letters.map(function(l){return "<div>"+l[0]+"<small>"+l[1]+"</small></div>";}).join("")+
+   "</div><p style='margin-top:16px'><b>ছোট সূরা মুখস্থ করুন:</b></p>"+
+   surahs.map(function(s){return "<div class='row'><span>"+s[0]+"</span><span>সূরা নং "+s[1]+"</span></div>";}).join("")+
+   "<p>এটি হালকা নমুনা। পরে পুরো কুরআন পড়া ও শোনা যোগ হবে, ইনশাআল্লাহ।</p>");return;}
+ if(id==="dua"){
+  show("<h2>🤲 দোয়ার বই</h2>"+duas.map(function(d){
+   return "<div class='dua'><b>"+d[0]+"</b><div class='ar'>"+d[1]+"</div><div>"+d[2]+"</div></div>";}).join(""));return;}
+ if(id==="zikir"){
+  show("<h2>📿 জিকির করুন</h2><label>কোন জিকির করবেন</label><select id='zname'>"+
+   "<option>সুবহানাল্লাহ</option><option>আলহামদুলিল্লাহ</option><option>আল্লাহু আকবার</option><option>লা ইলাহা ইল্লাল্লাহ</option><option>আস্তাগফিরুল্লাহ</option></select>"+
+   "<label>কতবার</label><select id='zt'><option>৩৩</option><option>৯৯</option><option>১০০</option></select>"+
+   "<div class='count' id='zc'>০</div><button class='btn big' id='ztap'>চাপ দিন</button>"+
+   "<div style='text-align:center'><button class='btn gold' id='zreset'>আবার শুরু</button></div><p class='result' id='zmsg' style='display:none'></p>");
+  zcount=0;
+  document.getElementById("zt").onchange=function(){ztarget=[33,99,100][this.selectedIndex];};
+  document.getElementById("ztap").onclick=function(){
+   zcount++;document.getElementById("zc").textContent=bn(zcount);
+   if(navigator.vibrate)navigator.vibrate(20);
+   if(zcount>=ztarget){var m=document.getElementById("zmsg");m.style.display="block";
+    m.textContent="মাশাআল্লাহ! "+bn(ztarget)+" বার শেষ হয়েছে।";if(navigator.vibrate)navigator.vibrate([80,60,80]);}};
+  document.getElementById("zreset").onclick=function(){zcount=0;document.getElementById("zc").textContent="০";
+   document.getElementById("zmsg").style.display="none";};
+  return;}
+ if(id==="roja"){
+  var left=parseInt(localStorage.getItem("ans_roja")||"0",10);
+  show("<h2>🌙 রোজার হিসাব</h2><p>কাজা রোজা বাকি থাকলে এখানে হিসাব রাখুন।</p>"+
+   "<div class='result'>বাকি কাজা রোজা: <span id='rleft'>"+bn(left)+"</span>টি</div>"+
+   "<label>কাজা রোজা কয়টি বাকি, লিখুন</label><input id='rnum' type='number' min='0' value='"+left+"'>"+
+   "<button class='btn' id='rsave'>সেভ করুন</button> "+
+   "<button class='btn gold' id='rdone'>আজ একটি রোজা রাখলাম</button><p id='rmsg'></p>");
+  function saveRoja(v){left=Math.max(0,v);localStorage.setItem("ans_roja",left);
+   document.getElementById("rleft").textContent=bn(left);document.getElementById("rnum").value=left;}
+  document.getElementById("rsave").onclick=function(){saveRoja(parseInt(document.getElementById("rnum").value||"0",10));
+   document.getElementById("rmsg").textContent="সেভ হয়েছে, ইনশাআল্লাহ।";};
+  document.getElementById("rdone").onclick=function(){if(left>0)saveRoja(left-1);
+   document.getElementById("rmsg").textContent=left===0?"আলহামদুলিল্লাহ! সব কাজা রোজা শেষ।":"মাশাআল্লাহ! আর "+bn(left)+"টি বাকি।";};
+  return;}
+ if(id==="zakat"){
+  show("<h2>💰 যাকাত দিন</h2><p>নগদ টাকা, ব্যাংকের টাকা ও ব্যবসার মালের মোট মূল্য লিখুন। যাকাত মোটের চল্লিশ ভাগের এক ভাগ (২.৫%)।</p>"+
+   "<label>মোট সম্পদ (টাকা)</label><input id='zamt' type='number' min='0' placeholder='যেমন: 100000'>"+
+   "<label>ঋণ থাকলে বাদ দিন (টাকা)</label><input id='zdebt' type='number' min='0' value='0'>"+
+   "<button class='btn' id='zcalc'>হিসাব করুন</button><p class='result' id='zout' style='display:none'></p>"+
+   "<p>নিসাব পরিমাণ সম্পদ এক বছর থাকলেই যাকাত ফরজ হয়। সোনা-রুপার হিসাব ও নিসাবের ব্যাপারে আলেমের কাছে জেনে নিন।</p>");
+  document.getElementById("zcalc").onclick=function(){
+   var a=parseFloat(document.getElementById("zamt").value||"0"),d=parseFloat(document.getElementById("zdebt").value||"0");
+   var net=Math.max(0,a-d),z=net*0.025,o=document.getElementById("zout");o.style.display="block";
+   o.textContent="আপনার যাকাত: "+bn(Math.round(z).toLocaleString("en-IN"))+" টাকা";};
+  return;}
 }
-function calcZakat(){var v=parseFloat(document.getElementById("zakatIn").value)||0;document.getElementById("zakatOut").textContent="যাকাত: "+bn(Math.round(v*0.025))+" টাকা";}
-function drink(){if(water<8)water++;document.getElementById("glasses").textContent="💧".repeat(water)+"🥛".repeat(8-water);document.getElementById("waterOut").textContent="আজ "+bn(water)+" গ্লাস"+(water>=8?" — মাশাআল্লাহ!":"");}
-function goHome(){document.getElementById("detail").style.display="none";document.getElementById("home").style.display="block";window.scrollTo(0,0);}
-</script>
-</body>
-</html>
+</script></body></html>
