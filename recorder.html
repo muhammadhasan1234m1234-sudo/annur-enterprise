@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>রেকর্ডার</title><link rel="manifest" href="recorder-manifest.webmanifest"><meta name="theme-color" content="#073b2a"><link rel="icon" href="recorder-icon-192.png"><link rel="apple-touch-icon" href="recorder-icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Bengali",sans-serif;background:#073b2a;color:#fff;text-align:center;padding:18px}
+h1{color:#ffd76a;margin:8px 0 4px}.sub{opacity:.9;margin-bottom:16px}
+.wrap{position:relative;width:min(920px,100%);margin:auto}video{width:100%;aspect-ratio:16/9;background:#000;border:3px solid #d4af37;border-radius:16px;display:block}#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+button{border:0;border-radius:18px;padding:22px 34px;font-size:26px;font-weight:700;cursor:pointer;background:#16a34a;color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}#stop{background:#dc2626}#save{background:#2563eb}
+#timer{font-size:34px;font-weight:800;color:#ffd76a}.card{max-width:920px;margin:auto;background:#ffffff18;border:1px solid #ffffff33;border-radius:16px;padding:14px;text-align:left;line-height:1.8}
+label{font-size:18px}input{width:22px;height:22px;vertical-align:middle}
+</style>
+</head>
+<body>
+<h1>🎥 রেকর্ডার</h1>
+<div class="wrap"><video id="preview" autoplay muted playsinline></video><canvas id="fx"></canvas></div>
+<div id="timer">০০:০০:০০</div>
+<div class="row">
+<button id="start">🔴 রেকর্ড শুরু</button>
+<button id="stop" disabled>⏹ বন্ধ করুন</button>
+</div>
+<p id="msg">সবুজ বোতামে টিপ দিন। জানালা খুলবে, জুম / ক্রোম বেছে নিন। যার ক্লাস, তাঁর অনুমতি নিয়ে রেকর্ড করুন।</p>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let stream=null,recorder=null,chunks=[],blob=null,ext="mp4",started=0,timerId=null,mixed=null,ripples=[],mouse=null,rafId=null;
+const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+function setMsg(t){$("msg").textContent=t}
+function tick(){const s=Math.floor((Date.now()-started)/1000);const p=n=>bn(String(n).padStart(2,"0"));$("timer").textContent=p(Math.floor(s/3600))+":"+p(Math.floor(s%3600/60))+":"+p(s%60)}
+function pickMime(){
+  const list=[
+    ["video/mp4;codecs=avc1.42E01E,mp4a.40.2","mp4"],
+    ["video/mp4","mp4"],
+    ["video/webm;codecs=vp9,opus","webm"],
+    ["video/webm","webm"]
+  ];
+  for(const [m,e] of list){if(window.MediaRecorder&&MediaRecorder.isTypeSupported(m))return{mime:m,ext:e}}
+  return{mime:"",ext:"webm"};
+}
+
+// Click highlight (teaching style): yellow ring at cursor + expanding ripple on click, drawn over preview
+const fx=$("fx"),fxc=fx.getContext("2d");
+function fxSize(){const r=fx.getBoundingClientRect();fx.width=r.width;fx.height=r.height}
+window.addEventListener("resize",fxSize);fxSize();
+document.querySelector(".wrap").addEventListener("mousemove",e=>{const r=fx.getBoundingClientRect();mouse={x:e.clientX-r.left,y:e.clientY-r.top}});
+document.querySelector(".wrap").addEventListener("mouseleave",()=>mouse=null);
+document.querySelector(".wrap").addEventListener("mousedown",e=>{if(!true)return;const r=fx.getBoundingClientRect();ripples.push({x:e.clientX-r.left,y:e.clientY-r.top,t:Date.now()})});
+function drawFx(){fxc.clearRect(0,0,fx.width,fx.height);
+ if(true&&mouse){fxc.beginPath();fxc.arc(mouse.x,mouse.y,18,0,7);fxc.strokeStyle="rgba(255,215,0,.95)";fxc.lineWidth=4;fxc.stroke();fxc.beginPath();fxc.arc(mouse.x,mouse.y,4,0,7);fxc.fillStyle="#ff3b30";fxc.fill()}
+ const now=Date.now();ripples=ripples.filter(r=>now-r.t<700);
+ for(const r of ripples){const k=(now-r.t)/700;fxc.beginPath();fxc.arc(r.x,r.y,10+k*55,0,7);fxc.strokeStyle=`rgba(255,59,48,${1-k})`;fxc.lineWidth=6-4*k;fxc.stroke();fxc.beginPath();fxc.arc(r.x,r.y,10+k*35,0,7);fxc.strokeStyle=`rgba(255,215,0,${1-k})`;fxc.lineWidth=3;fxc.stroke()}
+ rafId=requestAnimationFrame(drawFx)}
+drawFx();
+// Composite stream: video + click effect baked into recording
+function compositeStream(src){
+ const v=$("preview"),c=document.createElement("canvas");c.width=1280;c.height=720;const x=c.getContext("2d");
+ (function draw(){x.drawImage(v,0,0,c.width,c.height);
+   if(true){const sx=c.width/fx.width,sy=c.height/fx.height;
+     if(mouse){x.beginPath();x.arc(mouse.x*sx,mouse.y*sy,22,0,7);x.strokeStyle="rgba(255,215,0,.95)";x.lineWidth=5;x.stroke()}
+     const now=Date.now();for(const r of ripples){const k=(now-r.t)/700;if(k>1)continue;x.beginPath();x.arc(r.x*sx,r.y*sy,12+k*65,0,7);x.strokeStyle=`rgba(255,59,48,${1-k})`;x.lineWidth=7-4*k;x.stroke()}}
+   if(recorder&&recorder.state==="recording")requestAnimationFrame(draw)})();
+ const out=c.captureStream(30);
+ src.getAudioTracks().forEach(t=>out.addTrack(t));
+ return out;
+}
+$("start").onclick=async()=>{
+  try{
+    if(stream)stream.getTracks().forEach(t=>t.stop());
+    stream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30},audio:true});
+    $("preview").srcObject=stream;
+    await $("preview").play().catch(()=>{});
+    stream.getVideoTracks()[0].addEventListener("ended",()=>{if(recorder&&recorder.state==="recording")$("stop").click()});
+  }catch(e){setMsg("জানালা বাছা হয়নি। আবার সবুজ বোতামে টিপ দিন।");return}
+  try{
+    let recordStream=stream; mixed=null;
+    try{
+      const micStream=await navigator.mediaDevices.getUserMedia({audio:true});
+      const ctx=new AudioContext();const dest=ctx.createMediaStreamDestination();
+      if(stream.getAudioTracks().length)ctx.createMediaStreamSource(stream).connect(dest);
+      ctx.createMediaStreamSource(micStream).connect(dest);
+      recordStream=new MediaStream([...stream.getVideoTracks(),...dest.stream.getAudioTracks()]);
+      mixed={ctx,micStream};
+    }catch(e){}
+    recordStream=compositeStream(recordStream);
+    const chosen=pickMime();ext=chosen.ext;chunks=[];blob=null;
+    recorder=new MediaRecorder(recordStream,chosen.mime?{mimeType:chosen.mime,videoBitsPerSecond:2500000,audioBitsPerSecond:128000}:{videoBitsPerSecond:2500000});
+    recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+    recorder.onstop=()=>{
+      blob=new Blob(chunks,{type:chosen.mime||"video/webm"});
+      $("stop").disabled=true;$("start").disabled=false;
+      clearInterval(timerId);
+      if(mixed){mixed.micStream.getTracks().forEach(t=>t.stop());mixed.ctx.close()}
+      setMsg("রেকর্ড শেষ। ভিডিও সেভ হচ্ছে…");
+      saveFile();
+    };
+    recorder.start(1000);
+    started=Date.now();tick();timerId=setInterval(tick,500);
+    $("start").disabled=true;$("stop").disabled=false;
+    setMsg("🔴 রেকর্ড চলছে… এই পেজ বন্ধ করবেন না।");
+  }catch(e){setMsg("রেকর্ড শুরু হয়নি। আবার সবুজ বোতামে টিপ দিন।")}
+};
+$("stop").onclick=()=>{if(recorder&&recorder.state!=="inactive")recorder.stop()};
+function saveFile(){
+  if(!blob)return;
+  const d=new Date(),p=n=>String(n).padStart(2,"0");
+  const name="class-record-"+d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"-"+p(d.getHours())+p(d.getMinutes())+"."+ext;
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  setMsg("✅ সেভ হয়েছে: "+name+" (Downloads ফোল্ডারে দেখুন)");
+}
+if("serviceWorker" in navigator)navigator.serviceWorker.register("recorder-sw.js").catch(()=>{});
+window.addEventListener("beforeunload",e=>{if(recorder&&recorder.state==="recording"){e.preventDefault();e.returnValue=""}});
+</script>
+</body>
+</html>
