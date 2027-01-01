@@ -1,0 +1,19 @@
+{
+  "name": "আন-নূর একাডেমি — ভর্তি ফর্ম",
+  "short_name": "আন-নূর ভর্তি",
+  "id": "./an-nur-vorti.html",
+  "start_url": "./an-nur-vorti.html",
+  "scope": "./an-nur-vorti.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#e9f2e6",
+  "theme_color": "#043d22",
+  "lang": "bn",
+  "dir": "ltr",
+  "icons": [
+    { "src": "./an-nur-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./an-nur-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./an-nur-icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "./an-nur-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
