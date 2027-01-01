@@ -1,8 +1,9 @@
 {
  "name": "হিফজ সাথী",
  "short_name": "হিফজ সাথী",
- "start_url": "hifzsathi.html",
- "scope": "./",
+ "id": "./hifzsathi.html",
+ "start_url": "./hifzsathi.html",
+ "scope": "./hifzsathi.html",
  "display": "standalone",
  "background_color": "#f4f7f5",
  "theme_color": "#0f5c40",
