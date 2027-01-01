@@ -13,14 +13,14 @@ body{margin:0;font-family:system-ui,sans-serif;background:#eef6ee;padding:18px}
 button{display:block;width:100%;max-width:520px;margin:16px auto 0;padding:16px;border:0;border-radius:16px;background:#0d6b4a;color:#fff;font-size:18px;font-weight:700;cursor:pointer}
 </style></head><body>
 <div class="receipt" id="box">রসিদ খোলা হচ্ছে…</div>
-<button onclick="savePng()">⬇️ রসিদের ছবি সেভ করুন</button>
+<button id="saveBtn" style="display:none" disabled onclick="savePng()">⬇️ রসিদের ছবি সেভ করুন</button>
 <script>
 function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var r=null;
 try{var enc=location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/');while(enc.length%4)enc+='=';r=JSON.parse(decodeURIComponent(escape(atob(enc))));}catch(e){r=null}
 var box=document.getElementById('box');
 if(!r||!r.n){box.innerHTML='<h1>আন-নূর একাডেমি</h1><p>রসিদ পাওয়া যায়নি। লিংকটি আবার টিপ দিন।</p>';}
-else{box.innerHTML='<div>بسم الله الرحمن الرحيم</div><h1>আন-নূর একাডেমি</h1><div>An-Nur Academy</div><h2>🧾 বেতনের রসিদ</h2>'
+else{var sb=document.getElementById('saveBtn');sb.style.display='block';sb.disabled=false;box.innerHTML='<div>بسم الله الرحمن الرحيم</div><h1>আন-নূর একাডেমি</h1><div>An-Nur Academy</div><h2>🧾 বেতনের রসিদ</h2>'
 +'<div class=rline><span>ছাত্রীর নাম</span><b>'+esc(r.n)+'</b></div>'
 +(r.i?'<div class=rline><span>আইডি নম্বর</span><b>'+esc(r.i)+'</b></div>':'')
 +'<div class=rline><span>কোন মাসের বেতন</span><b>'+esc(r.m)+'</b></div>'
@@ -29,7 +29,7 @@ else{box.innerHTML='<div>بسم الله الرحمن الرحيم</div><h1>আ�
 +(Number(r.d)>0?'<div class=rline><span>বাকি আছে</span><b style="color:#a11">৳ '+esc(r.d)+'</b></div>':'<div class=rline><span>বাকি</span><b>বাকি নেই ✅</b></div>')
 +'<p>আলহামদুলিল্লাহ, বেতন গ্রহণ করা হয়েছে।<br>জাযাকুমুল্লাহু খাইরান।</p>'
 +'<div class=rline><span>তারিখ<br><b>'+esc(r.dt)+'</b></span><span style="text-align:right">গ্রহণকারীর স্বাক্ষর<br><b>______________</b></span></div>';}
-function savePng(){if(!r)return;var c=document.createElement('canvas');c.width=900;c.height=1150;var g=c.getContext('2d');
+function savePng(){if(!r||!r.n)return;var c=document.createElement('canvas');c.width=900;c.height=1150;var g=c.getContext('2d');
 g.fillStyle='#fffdf4';g.fillRect(0,0,900,1150);g.strokeStyle='#c9a227';g.lineWidth=10;g.strokeRect(25,25,850,1100);
 g.fillStyle='#053b2a';g.textAlign='center';g.font='bold 54px sans-serif';g.fillText('আন-নূর একাডেমি',450,120);
 g.font='bold 40px sans-serif';g.fillText('বেতনের রসিদ',450,185);
