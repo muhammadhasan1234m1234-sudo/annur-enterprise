@@ -1,7 +1,45 @@
 <!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ইলেকট্রনিক্স সাথী</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(160deg,#dff3e4,#dff0ff,#fff6da);color:#17301f}header{background:#075e35;color:#fff;padding:14px;text-align:center}header a{float:left;background:#fff;color:#075e35;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:700}.wrap{max-width:900px;margin:auto;padding:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}button{border:0;border-radius:16px;padding:16px;color:#fff;font-size:18px;font-weight:700;cursor:pointer}.b1{background:#0a8a4a}.b2{background:#1565c0}.b3{background:#ef6c00}.b4{background:#6a1b9a}.b5{background:#c62828}.b6{background:#00838f}.card{background:#fffdf4;border:2px solid #d9b64a;border-radius:18px;padding:18px;margin:14px 0;font-size:18px;line-height:1.7}input,select{width:100%;padding:12px;font-size:18px;border-radius:10px;border:2px solid #999;margin:5px 0 12px}.result{background:#e8f7ec;border-radius:12px;padding:14px;font-weight:700}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ccc;padding:8px}.dot{display:inline-block;width:22px;height:22px;border-radius:50%;vertical-align:middle;border:1px solid #888}.warn{background:#fff3e0}</style></head><body>
 <header><a href="./">⬅ হোম</a><h1>⚡ ইলেকট্রনিক্স সাথী</h1><div>সহজ বাংলায় কারেন্টের জিনিস শিখুন</div></header><div class="wrap">
-<div class="grid"><button class="b1" onclick="show('basic')">ভোল্ট, অ্যাম্পিয়ার</button><button class="b2" onclick="show('calc')">LED হিসাব</button><button class="b3" onclick="show('color')">রেজিস্টর রঙ</button><button class="b4" onclick="show('connect')">প্লাস–মাইনাস</button><button class="b5" onclick="show('parts')">জিনিস চিনুন</button><button class="b6" onclick="show('battery')">১২ ভোল্ট ব্যাটারি</button></div>
-<section id="basic" class="card"><h2>ভোল্ট, অ্যাম্পিয়ার, ওয়াট, ওহম</h2><p><b>ভোল্ট (V)</b> = ধাক্কা, পানির চাপের মতো। ব্যাটারি ১২V মানে ১২ ভোল্ট ধাক্কা।</p><p><b>অ্যাম্পিয়ার (A)</b> = কারেন্ট কতটা যাচ্ছে, পানির স্রোতের মতো। ১০০০ মিলি অ্যাম্পিয়ার (mA) = ১ অ্যাম্পিয়ার।</p><p><b>ওহম (Ω)</b> = বাধা। রেজিস্টর কারেন্ট কমায়। <b>ওয়াট (W)</b> = শক্তি।</p><p><b>সূত্র:</b> V = I × R | I = V ÷ R | R = V ÷ I | P = V × I</p><p>মনে রাখুন: <b>V ভোল্টেজ, I কারেন্ট, R রেজিস্টর, P ওয়াট।</b></p></section>
+<div class="grid"><button class="b5" onclick="show('game')">🎮 গেমে শিখুন</button><button class="b1" onclick="show('basic')">ভোল্ট, অ্যাম্পিয়ার</button><button class="b2" onclick="show('calc')">LED হিসাব</button><button class="b3" onclick="show('color')">রেজিস্টর রঙ</button><button class="b4" onclick="show('connect')">প্লাস–মাইনাস</button><button class="b5" onclick="show('parts')">জিনিস চিনুন</button><button class="b6" onclick="show('battery')">১২ ভোল্ট ব্যাটারি</button></div>
+
+<section id="game" class="card">
+<h2>🎮 গেমে শিখুন — ধাপে ধাপে</h2>
+<p><b>ভোল্ট</b> = ধাক্কা 💪 &nbsp; <b>অ্যাম্পিয়ার</b> = স্রোত 🌊 &nbsp; <b>প্লাস (+)</b> লাল তার 🔴 &nbsp; <b>মাইনাস (−)</b> কালো তার ⚫</p>
+<div id="stars" style="font-size:22px"></div>
+<div id="levels" class="grid" style="margin:12px 0"></div>
+<div id="stage" class="result"></div>
+</section>
+<script>
+const LEVELS=[
+{t:"ধাপ ১: বাতি জ্বালান 💡",q:"🔋 ব্যাটারি + তার + LED বাতি। বাতি জ্বালাতে কোনটা ঠিক?",opts:["🔴 প্লাস → রেজিস্টর → LED লম্বা পা, ছোট পা → ⚫ মাইনাস","⚫ মাইনাস → LED লম্বা পা, ছোট পা → 🔴 প্লাস","🔴 প্লাস আর ⚫ মাইনাস দুটোই LED-এর এক পায়ে"],a:0,hint:"মনে রাখুন: LED-এর লম্বা পা প্লাসে, ছোট পা মাইনাসে।",win:"মাশাআল্লাহ! বাতি জ্বলে উঠেছে! 💡✨"},
+{t:"ধাপ ২: সুইচ লাগান 🔘",q:"বাতি চালু-বন্ধ করতে সুইচ কোথায় লাগাবেন?",opts:["তার কেটে মাঝখানে সুইচ, একদিকে ব্যাটারি অন্যদিকে বাতি","ব্যাটারির প্লাস আর মাইনাস সরাসরি জোড়া দিয়ে","সুইচটা বাতির গায়ে আঠা দিয়ে"],a:0,hint:"সুইচ তারের মাঝখানে বসে, টিপলে পথ খোলে-বন্ধ হয়।",win:"মাশাআল্লাহ! সুইচ টিপলেই বাতি জ্বলে-নেভে! 🔘💡"},
+{t:"ধাপ ৩: রেজিস্টর বাছুন 🟫",q:"১২V ব্যাটারিতে ৫V LED, ২০mA। কোন রেজিস্টর কিনবেন?",opts:["৩৯০Ω হাফ ওয়াট","১০Ω কোয়ার্টার ওয়াট","রেজিস্টর লাগবে না, সরাসরি ১২V"],a:0,hint:"হিসাব: (১২−৫)÷০.০২ = ৩৫০Ω, বাজারে কাছের ৩৯০Ω।",win:"মাশাআল্লাহ! ঠিক রেজিস্টর, বাতি পুড়বে না! 🟫💡"},
+{t:"ধাপ ৪: মোটর ঘোরান ⚙️",q:"১২V ব্যাটারিতে মোটর ঘোরাতে কোন মোটর কিনবেন?",opts:["১২ ভোল্ট DC মোটর, প্লাসে লাল মাইনাসে কালো","২২০ ভোল্ট AC মোটর সরাসরি ব্যাটারিতে","৫V মোটরে সরাসরি ১২V"],a:0,hint:"মোটরের গায়ের ভোল্ট আর ব্যাটারির ভোল্ট এক হতে হবে।",win:"মাশাআল্লাহ! মোটর ঘুরছে, ফ্যান চলছে! ⚙️🌀"},
+{t:"ধাপ ৫: বাজার বাজান 🔔",q:"বাজার (buzzer) বাজাতে কীভাবে লাগাবেন?",opts:["প্লাস (+) লেখা পা ব্যাটারির প্লাসে, অন্য পা মাইনাসে, মাঝে সুইচ","দুই পা-ই প্লাসে","বাজারে পানি ঢেলে"],a:0,hint:"বাজারের গায়ে + চিহ্ন দেখুন, সেটা প্লাসে যাবে।",win:"মাশাআল্লাহ! বাজার বাজছে! 🔔🎵"},
+{t:"ধাপ ৬: ফ্যানের দিক 🌀",q:"মোটরের তার উল্টে দিলে কী হবে?",opts:["মোটর উল্টো দিকে ঘুরবে","মোটর দ্বিগুণ জোরে ঘুরবে","ব্যাটারি ভরে যাবে"],a:0,hint:"প্লাস-মাইনাস উল্টালে DC মোটর উল্টো ঘোরে।",win:"মাশাআল্লাহ! আপনি এখন ইলেকট্রনিক্সের পথে এগিয়ে গেছেন! 🏆"}
+];
+let done=JSON.parse(localStorage.getItem('elec_done')||'[]');
+function renderLevels(){
+ document.getElementById('stars').textContent='⭐ পেয়েছেন: '+done.length+' / '+LEVELS.length+(done.length===LEVELS.length?' 🏆 সব ধাপ শেষ!':'');
+ document.getElementById('levels').innerHTML=LEVELS.map((l,i)=>{
+  const unlocked=i===0||done.includes(i-1);
+  return `<button class="b${i%6+1}" ${unlocked?'':'disabled style="opacity:.45"'} onclick="play(${i})">${done.includes(i)?'✅':unlocked?'▶️':'🔒'} ${l.t}</button>`}).join('');
+}
+function play(i){
+ const l=LEVELS[i];
+ document.getElementById('stage').innerHTML=`<h3>${l.t}</h3><p>${l.q}</p>`+l.opts.map((o,j)=>`<button class="b${j+1}" style="display:block;width:100%;margin:8px 0;text-align:left" onclick="answer(${i},${j})">${o}</button>`).join('')+`<p id="msg"></p>`;
+ document.getElementById('stage').scrollIntoView({behavior:'smooth'});
+}
+function answer(i,j){
+ const l=LEVELS[i],m=document.getElementById('msg');
+ if(j===l.a){ if(!done.includes(i))done.push(i); localStorage.setItem('elec_done',JSON.stringify(done));
+  m.innerHTML=`<b style="color:#075e35;font-size:22px">${l.win}</b>`+(i+1<LEVELS.length?`<br><button class="b1" style="margin-top:10px" onclick="play(${i+1})">পরের ধাপে যান ▶️</button>`:'');
+  renderLevels();
+ } else { m.innerHTML=`<b style="color:#c62828">এভাবে না বস। ${l.hint} আবার চেষ্টা করুন।</b>`; }
+}
+renderLevels();
+</script>
+<section id="basic" class="card" hidden><h2>ভোল্ট, অ্যাম্পিয়ার, ওয়াট, ওহম</h2><p><b>ভোল্ট (V)</b> = ধাক্কা, পানির চাপের মতো। ব্যাটারি ১২V মানে ১২ ভোল্ট ধাক্কা।</p><p><b>অ্যাম্পিয়ার (A)</b> = কারেন্ট কতটা যাচ্ছে, পানির স্রোতের মতো। ১০০০ মিলি অ্যাম্পিয়ার (mA) = ১ অ্যাম্পিয়ার।</p><p><b>ওহম (Ω)</b> = বাধা। রেজিস্টর কারেন্ট কমায়। <b>ওয়াট (W)</b> = শক্তি।</p><p><b>সূত্র:</b> V = I × R | I = V ÷ R | R = V ÷ I | P = V × I</p><p>মনে রাখুন: <b>V ভোল্টেজ, I কারেন্ট, R রেজিস্টর, P ওয়াট।</b></p></section>
 <section id="calc" class="card" hidden><h2>LED-এর জন্য রেজিস্টর হিসাব</h2><label>ব্যাটারি কত ভোল্ট?</label><input id="bv" type="number" value="12"><label>LED কত ভোল্ট?</label><input id="lv" type="number" value="5" step="0.1"><label>কারেন্ট কত মিলি অ্যাম্পিয়ার (mA)?</label><input id="ma" type="number" value="20"><button class="b2" style="width:100%" onclick="calc()">হিসাব করুন</button><p class="result" id="out">উদাহরণ: ১২V ব্যাটারি, ৫V LED, ২০mA হলে ৩৫০Ω, বাজারে ৩৯০Ω, হাফ ওয়াট নিরাপদ।</p></section>
 <section id="color" class="card" hidden><h2>রেজিস্টর রঙের হিসাব</h2><p>মনে রাখুন: <b>কা বা লা ক হ স নী বে ধূ সা</b></p><table id="ct"></table><p>প্রথম দুই রঙ = সংখ্যা, তৃতীয় রঙ = শূন্য কয়টা, শেষ সোনালি = ৫% কম-বেশি, রুপালি = ১০%।</p><p>লাল, লাল, বাদামি, সোনালি = <b>২২০Ω</b>। বাদামি, কালো, লাল, সোনালি = <b>১০০০Ω = ১kΩ</b>।</p><label>প্রথম রঙ</label><select id="c1"></select><label>দ্বিতীয় রঙ</label><select id="c2"></select><label>তৃতীয় রঙ (শূন্য)</label><select id="c3"></select><button class="b3" style="width:100%" onclick="colorCalc()">রঙ থেকে ওহম বের করুন</button><p class="result" id="cout"></p></section>
 <section id="connect" class="card" hidden><h2>প্লাস–মাইনাস কীভাবে লাগাবেন</h2><p><b>ব্যাটারি:</b> লাল তার = প্লাস (+), কালো তার = মাইনাস (−)।</p><p><b>LED:</b> লম্বা পা = প্লাস, ছোট পা = মাইনাস। ব্যাটারির প্লাস → রেজিস্টর → LED লম্বা পা। LED ছোট পা → ব্যাটারির মাইনাস। রেজিস্টর ছাড়া LED পুড়ে যেতে পারে।</p><p><b>মোটর:</b> প্লাস-মাইনাস উল্টালে মোটর উল্টো দিকে ঘুরবে। <b>ক্যাপাসিটর:</b> − দাগের পা মাইনাসে।</p></section>
@@ -9,7 +47,7 @@
 <section id="battery" class="card" hidden><h2>১২ ভোল্ট ব্যাটারিতে কী চলবে?</h2><p>১২V মোটর, ১২V লাইট, ১২V ফ্যান সরাসরি চলবে। ৫V LED-তে সরাসরি ১২V দেবেন না, রেজিস্টর বা ৫V কনভার্টার লাগবে।</p><p>মোটর কিনতে বলুন: <b>১২ ভোল্ট DC মোটর</b>। লাইট: <b>১২ ভোল্ট LED লাইট</b>। Ah বেশি হলে বেশি সময় চলবে, ফিউজ লাগাবেন।</p></section>
 <section class="card warn"><h2>⚠️ সাবধান</h2><p>প্লাস আর মাইনাস তার একসঙ্গে লাগাবেন না, শর্ট হবে। ভেজা হাতে কাজ করবেন না। বাসার ২২০V কারেন্টে নিজে হাত দেবেন না।</p></section></div>
 <script>
-function show(id){['basic','calc','color','connect','parts','battery'].forEach(x=>document.getElementById(x).hidden=x!==id)}
+function show(id){['game','basic','calc','color','connect','parts','battery'].forEach(x=>document.getElementById(x).hidden=x!==id)}
 function calc(){let bv=+document.getElementById('bv').value,lv=+document.getElementById('lv').value,ma=+document.getElementById('ma').value,o=document.getElementById('out');if(!(bv>lv&&ma>0)){o.textContent='ব্যাটারির ভোল্ট LED-এর চেয়ে বেশি হতে হবে।';return}let r=(bv-lv)/(ma/1000),w=(bv-lv)*(ma/1000),std=[10,22,47,100,150,220,330,390,470,560,680,1000,2200,4700,10000],buy=std.find(x=>x>=r)||Math.ceil(r);o.textContent='রেজিস্টর প্রায় '+Math.round(r)+'Ω, বাজারে কিনুন '+buy+'Ω। শক্তি '+w.toFixed(2)+'W, '+(w<0.2?'হাফ ওয়াট নিরাপদ।':'হাফ ওয়াট বা বেশি কিনুন।')}
 const colors=[['কালো',0,'#000'],['বাদামি',1,'#8d5524'],['লাল',2,'#e53935'],['কমলা',3,'#fb8c00'],['হলুদ',4,'#fdd835'],['সবুজ',5,'#43a047'],['নীল',6,'#1e88e5'],['বেগুনি',7,'#8e24aa'],['ধূসর',8,'#757575'],['সাদা',9,'#fff']];
 document.getElementById('ct').innerHTML='<tr><th>রঙ</th><th>সংখ্যা</th></tr>'+colors.map(c=>'<tr><td><span class="dot" style="background:'+c[2]+'"></span> '+c[0]+'</td><td>'+c[1]+'</td></tr>').join('');
