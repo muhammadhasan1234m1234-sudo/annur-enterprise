@@ -2935,5 +2935,116 @@ hr,.sh,.botbar{border-top-color:transparent!important}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(wire,120)});else setTimeout(wire,120);
 })();
 </script>
+
+<style id="boss-fix7">
+#bossGear{display:none!important}
+.boss-topbar{position:fixed;top:12px;right:12px;z-index:10000;display:flex;gap:10px;align-items:center}
+.boss-bell{width:48px;height:48px;border-radius:50%!important;background:#fffdf4!important;color:#064e2e!important;border:2px solid #d4af37!important;font-size:22px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;padding:0!important}
+.boss-bell .dot{position:absolute}
+.boss-mcircle{width:48px;height:48px;border-radius:50%!important;background:radial-gradient(circle at 35% 30%,#35d07f,#078a49 75%)!important;color:#fff!important;border:3px solid #d4af37!important;font:900 20px system-ui;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.3);overflow:hidden;padding:0!important;display:flex;align-items:center;justify-content:center}
+.boss-mcircle img{width:100%;height:100%;object-fit:cover;display:block}
+.boss-overlay{position:fixed;inset:0;z-index:10001;background:rgba(3,40,24,.55);display:none;align-items:center;justify-content:center;padding:16px}
+.boss-overlay.open{display:flex}
+.boss-sheet{background:#fffdf4;color:#123524;border:3px solid #d4af37;border-radius:26px;max-width:440px;width:100%;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.45);max-height:90vh;overflow:auto}
+.boss-sheet h2{margin:0 0 6px;color:#064e2e;font-size:24px}
+.boss-sheet p{color:#245c40;font-weight:700}
+.boss-sheet label{display:block;font-weight:900;margin:14px 0 6px;color:#064e2e}
+.boss-sheet input[type=time],.boss-sheet input[type=text]{width:100%;box-sizing:border-box;padding:13px;border:2px solid #9db8a8;border-radius:14px;font-size:17px;background:#fff;color:#123524}
+.boss-sheet .rowbtns{display:grid;gap:10px;margin-top:16px}
+.boss-sheet .rowbtns button{background:linear-gradient(180deg,#0e7a46,#064e2e);color:#fff;border:2px solid #d4af37;border-radius:16px;padding:15px;font:900 17px system-ui;cursor:pointer}
+.boss-sheet .rowbtns button.alt{background:#fff;color:#064e2e}
+.boss-sheet .closebtn{float:right;background:#fff;color:#064e2e;border:2px solid #d4af37;border-radius:50%;width:40px;height:40px;font-size:18px;cursor:pointer}
+.boss-sheet .chk{display:flex;gap:10px;align-items:center;font-weight:900;margin-top:14px}
+.boss-sheet .chk input{width:24px;height:24px}
+.boss-toast{position:fixed;left:50%;transform:translateX(-50%);top:74px;z-index:10002;background:#064e2e;color:#fff;border:2px solid #d4af37;border-radius:18px;padding:14px 20px;font:900 16px system-ui;display:none;max-width:92vw;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+</style>
+<script>window.__BOSS_APP__='hifz';</script>
+<script id="boss-fix7-js">
+(function(){
+ var APP=window.__BOSS_APP__||'app';
+ var RKEY=APP+'_reminder', PKEY=APP+'_photo';
+ function $(i){return document.getElementById(i)}
+ function toast(msg){var t=$('bossToast');t.textContent=msg;t.style.display='block';setTimeout(function(){t.style.display='none'},4500)}
+ function getR(){try{return JSON.parse(localStorage.getItem(RKEY)||'{}')}catch(e){return{}}}
+ function openOv(id){document.querySelectorAll('.boss-overlay').forEach(function(o){o.classList.remove('open')});$(id).classList.add('open')}
+ function closeOv(){document.querySelectorAll('.boss-overlay').forEach(function(o){o.classList.remove('open')})}
+ function refreshPhoto(){var p=localStorage.getItem(PKEY);var m=$('bossMCircle');if(!m)return;
+   m.innerHTML=p?'<img alt="আমার ছবি" src="'+p+'">':'M';}
+ function build(){
+  if($('bossTopbar'))return;
+  var bar=document.createElement('div');bar.className='boss-topbar';bar.id='bossTopbar';
+  bar.innerHTML='<button class="boss-bell" id="bossBell" aria-label="মনে করিয়ে দিন">🔔</button><button class="boss-mcircle" id="bossMCircle" aria-label="আমার ছবি">M</button>';
+  document.body.appendChild(bar);
+  var toastEl=document.createElement('div');toastEl.className='boss-toast';toastEl.id='bossToast';document.body.appendChild(toastEl);
+  var ov=document.createElement('div');ov.innerHTML=
+  '<div class="boss-overlay" id="bossRemindOv"><div class="boss-sheet"><button class="closebtn" data-close>✕</button><h2>🔔 মনে করিয়ে দিন</h2><p>সময় ঠিক করে রাখুন, অ্যাপ খোলা থাকলে ওই সময়ে মনে করিয়ে দেবে, ইনশাআল্লাহ।</p><label>কখন মনে করাবো?</label><input type="time" id="bossRemindTime"><label>কী মনে করাবো?</label><input type="text" id="bossRemindText" placeholder="যেমন: পড়তে বসো"><label class="chk"><input type="checkbox" id="bossRemindOn"> মনে করানো চালু রাখুন</label><div class="rowbtns"><button id="bossRemindSave">💾 সেভ করুন</button><button class="alt" data-close>বন্ধ করুন</button></div></div></div>'
+  +'<div class="boss-overlay" id="bossPhotoOv"><div class="boss-sheet"><button class="closebtn" data-close>✕</button><h2>📷 আমার ছবি</h2><p>ইমেইল লাগবে না। নিজের ছবি দিলে উপরের গোল জায়গায় ছবিটা দেখাবে। ছবি শুধু এই ফোনেই থাকবে।</p><div class="rowbtns"><button id="bossPhotoPick">📷 ছবি দিন / বদলান</button><button class="alt" id="bossPhotoDel">🗑️ ছবি মুছুন</button><button class="alt" data-close>বন্ধ করুন</button></div><input type="file" id="bossPhotoFile" accept="image/*" style="display:none"></div></div>'
+  +'<div class="boss-overlay" id="bossQuizOv"><div class="boss-sheet"><button class="closebtn" data-close>✕</button><h2>❓ কুইজ</h2><p id="bossQuizBody">কুইজ শুরু করুন, অথবা নিচে সেটিংসে যান।</p><div class="rowbtns"><button id="bossQuizStart">▶️ কুইজ শুরু করুন</button><button id="bossQuizSettings">⚙️ সেটিংস</button><button class="alt" id="bossQuizRemind">🔔 মনে করিয়ে দিন</button><button class="alt" id="bossQuizPhoto">📷 আমার ছবি</button></div></div></div>';
+  document.body.appendChild(ov);
+  document.querySelectorAll('[data-close]').forEach(function(b){b.onclick=closeOv});
+  document.querySelectorAll('.boss-overlay').forEach(function(o){o.addEventListener('click',function(e){if(e.target===o)closeOv()})});
+  var r=getR();
+  if(r.time)$('bossRemindTime').value=r.time;
+  if(r.text)$('bossRemindText').value=r.text;
+  $('bossRemindOn').checked=!!r.on;
+  $('bossBell').onclick=function(){var rr=getR();if(rr.time)$('bossRemindTime').value=rr.time;if(rr.text)$('bossRemindText').value=rr.text;$('bossRemindOn').checked=!!rr.on;openOv('bossRemindOv')};
+  $('bossMCircle').onclick=function(){openOv('bossPhotoOv')};
+  $('bossRemindSave').onclick=function(){
+    var v={time:$('bossRemindTime').value,text:$('bossRemindText').value.trim()||'মনে করিয়ে দিলাম',on:$('bossRemindOn').checked,last:''};
+    localStorage.setItem(RKEY,JSON.stringify(v));closeOv();
+    toast(v.on&&v.time?('🔔 ঠিক আছে, '+v.time+'-এ মনে করিয়ে দেব, ইনশাআল্লাহ।'):'🔔 মনে করানো সেভ হয়েছে।');
+    if(v.on&&window.Notification&&Notification.permission==='default'){try{Notification.requestPermission()}catch(e){}}
+  };
+  $('bossPhotoPick').onclick=function(){$('bossPhotoFile').click()};
+  $('bossPhotoDel').onclick=function(){localStorage.removeItem(PKEY);refreshPhoto();closeOv();toast('ছবি মুছে গেছে।')};
+  $('bossPhotoFile').onchange=function(){
+    var f=this.files&&this.files[0];if(!f)return;
+    var img=new Image(),url=URL.createObjectURL(f);
+    img.onload=function(){var c=document.createElement('canvas');c.width=c.height=256;var x=c.getContext('2d');
+      var s=Math.min(img.width,img.height);x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,256,256);
+      try{localStorage.setItem(PKEY,c.toDataURL('image/jpeg',0.85))}catch(e){}
+      URL.revokeObjectURL(url);refreshPhoto();closeOv();toast('📷 ছবি বসে গেছে, আলহামদুলিল্লাহ।');};
+    img.src=url;
+  };
+  $('bossQuizRemind').onclick=function(){$('bossBell').click()};
+  $('bossQuizPhoto').onclick=function(){openOv('bossPhotoOv')};
+  refreshPhoto();
+  // reminder checker (app open)
+  setInterval(function(){var rr=getR();if(!rr.on||!rr.time)return;
+    var now=new Date(),hh=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+    var stamp=now.toDateString()+' '+rr.time;
+    if(hh===rr.time&&rr.last!==stamp){rr.last=stamp;localStorage.setItem(RKEY,JSON.stringify(rr));
+      toast('🔔 '+(rr.text||'মনে করিয়ে দিলাম'));
+      if(navigator.vibrate)navigator.vibrate([120,60,120]);
+      if(window.Notification&&Notification.permission==='granted'){try{new Notification('🔔 মনে করিয়ে দিলাম',{body:rr.text||''})}catch(e){}}
+    }},20000);
+  window.__bossTopbar={openQuiz:function(){openOv('bossQuizOv')},close:closeOv,toast:toast};
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(build,30)});else setTimeout(build,30);
+})();
+</script>
+
+<script id="boss-fix7b-js">
+(function(){
+ function $(i){return document.getElementById(i)}
+ function wire(){
+  document.querySelectorAll('.boss-nav button').forEach(function(b){
+   if(b.textContent.indexOf('কুইজ')>=0)b.onclick=function(){if(window.__bossTopbar)window.__bossTopbar.openQuiz();};
+  });
+  var st=$('bossQuizStart');
+  if(st)st.onclick=function(){if(window.__bossTopbar)window.__bossTopbar.close();
+    document.body.setAttribute('data-view','rec');
+    ['sec1','sec4','sec6','sec7','sec9','sec10','sec11','sec12'].forEach(function(id){var e=$(id);if(e)e.style.display='none'});
+    var d=$('demoBtn');if(d)setTimeout(function(){d.click()},80);};
+  var se=$('bossQuizSettings');
+  if(se)se.onclick=function(){if(window.__bossTopbar)window.__bossTopbar.close();
+    ['sec1','sec4','sec6','sec9','sec10','sec11','sec12'].forEach(function(id){var e=$(id);if(e)e.style.display='none'});
+    var s=$('sec7');if(s)s.style.display='block';
+    var pp=$('progressPage');if(pp)pp.style.display='none';
+    document.body.setAttribute('data-view','panel');window.scrollTo({top:0,behavior:'smooth'});};
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(wire,350)});else setTimeout(wire,350);
+})();
+</script>
 </body>
 </html>
