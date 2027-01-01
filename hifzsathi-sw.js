@@ -14,9 +14,9 @@ self.addEventListener('fetch',e=>{
       if(r&&r.ok)cache.put(e.request,r.clone()).catch(()=>{});
       return r;
     }catch(err){
-      const hit=await cache.match(e.request)||await caches.match(e.request);
+      const hit=await cache.match(e.request);
       if(hit)return hit;
-      if(e.request.mode==='navigate'){const shell=await caches.match('hifzsathi.html');if(shell)return shell}
+      if(e.request.mode==='navigate'){const shell=await (await caches.open(C)).match('hifzsathi.html');if(shell)return shell}
       throw err;
     }
   })());
