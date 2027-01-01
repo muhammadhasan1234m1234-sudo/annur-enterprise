@@ -2695,5 +2695,35 @@ function upd(){var h=[];try{h=JSON.parse(localStorage.getItem("hifzHistory")||"[
  var l=document.getElementById("bossLeader");if(l)l.textContent=h.length?("🏆 লিডারবোর্ড — কতটুকু আগিয়েছেন: গড় "+bd(avg)+"% · সর্বোচ্চ "+bd(best)+"% · আজ "+bd(done)+" আয়াত · মোট ভুল "+bd(wrong)+"টি"):"🏆 লিডারবোর্ড — কতটুকু আগিয়েছেন: এখনও অনুশীলন শুরু হয়নি";}
 upd();setInterval(upd,2000);})();
 </script>
+<style id="boss-fix2">
+body{background:linear-gradient(180deg,#064e2e,#032d19)!important;color:#fff!important}
+.boss-hero .sky{display:none!important}
+.boss-hero .logoimg{margin-top:8px!important;width:130px!important;height:130px!important;object-fit:contain;background:#fff}
+.boss-hero h2{color:#fff!important}
+.boss-ayah,.boss-dash .dc,.boss-banner{background:#fff!important;color:#073d23!important}
+.boss-ayah .ar2{color:#073d23!important}
+.boss-nav .mic{background:radial-gradient(circle at 35% 30%,#35d07f,#078a49 75%)!important;color:#fff!important}
+.boss-nav .mic svg{width:30px;height:30px;fill:#fff}
+.boss-homebtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:760px;margin:0 auto 90px;padding:0 14px}
+.boss-homebtns button{background:#fff;color:#064e2e;border:2px solid #e8c33a;border-radius:22px;padding:18px;font:900 18px system-ui;cursor:pointer}
+</style>
+<script id="boss-fix2-js">
+document.addEventListener('DOMContentLoaded',function(){
+ var l=document.getElementById('bossLeader'); if(l) l.textContent=l.textContent.replace('লিডারবোর্ড','ভুল ও সঠিক');
+ document.querySelectorAll('.boss-nav button').forEach(function(b){if(b.textContent.includes('লিডারবোর্ড'))b.innerHTML='<span class="ic">✓✗</span>ভুল ও সঠিক';});
+ var mic=document.querySelector('.boss-nav .mic');
+ if(mic) mic.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm6-3a6 6 0 0 1-11.9 1H4a8 8 0 0 0 7 7.9V23h2v-2.1A8 8 0 0 0 20 13h-2.1A6 6 0 0 1 18 12z"/></svg>';
+ var hero=document.querySelector('.boss-hero');
+ if(hero&&!document.querySelector('.boss-homebtns')){
+  var d=document.createElement('div');d.className='boss-homebtns';
+  d.innerHTML='<button id="bhQuran">📖 কুরআন শরীফ পড়ুন</button><button id="bhTarabi">🌙 আজকের তারাবি</button><button id="bhListen">▶ তেলাওয়াত শুনুন</button><button id="bhSettings">⚙ সেটিংস</button>';
+  hero.after(d);
+  document.getElementById('bhQuran').onclick=function(){var t=document.getElementById('tile1');if(t)t.click();};
+  document.getElementById('bhTarabi').onclick=function(){var b=[].slice.call(document.querySelectorAll('button')).filter(function(x){return x.textContent.includes('তারাবি')})[0];if(b)b.click();};
+  document.getElementById('bhListen').onclick=function(){try{new Audio('https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3').play()}catch(e){}};
+  document.getElementById('bhSettings').onclick=function(){var g=document.getElementById('gearBtn');if(g)g.click();};
+ }
+});
+</script>
 </body>
 </html>
