@@ -1,0 +1,39 @@
+{
+  "name": "পরিবারের লাইফ ক্লক",
+  "short_name": "লাইফ ক্লক",
+  "id": "./family-life-clock.html",
+  "start_url": "./family-life-clock.html",
+  "scope": "./family-life-clock.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#151515",
+  "lang": "bn",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "./life-clock-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./life-clock-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./life-clock-icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./life-clock-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
