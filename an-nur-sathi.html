@@ -82,19 +82,18 @@ footer{color:#cdeed8!important}
 .boss-hello{text-align:left;font-size:20px;margin:4px 0}.boss-hello b{color:#ffd83d;font-size:27px;display:block}
 .boss-rowbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
 .boss-banner{border:2px solid #e8c33a;border-radius:999px;padding:13px 18px;margin:12px 0;font-weight:900;background:rgba(3,48,27,.9)}
+.grid{display:none!important}.boss-rowbtns button{padding:13px 22px;font-size:16px}
 </style></head><body>
-<header><img src="deen-sathi-logo.png?v=4" alt="দ্বীন সাথী লোগো" style="width:150px;height:150px;border-radius:50%;box-shadow:0 12px 28px rgba(3,82,51,.35)"><h1>দ্বীন <span>সাথী</span></h1>
-<p class="tag">দ্বীনের পথে প্রতিদিনের সাথী</p>
-<p class="note">এটি হালকা নমুনা। আস্তে আস্তে আরও সুন্দর করে আপডেট হবে, ইনশাআল্লাহ।</p></header>
+
 <div class="boss-hero"><svg class="sky" viewBox="0 0 800 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#032d19" opacity=".85"><rect x="30" y="45" width="18" height="75"/><path d="M24 45h30l-15-34z"/><rect x="740" y="45" width="18" height="75"/><path d="M734 45h30l-15-34z"/><rect x="150" y="70" width="14" height="50"/><path d="M145 70h24l-12-28z"/><rect x="635" y="70" width="14" height="50"/><path d="M630 70h24l-12-28z"/><path d="M270 120v-38a130 130 0 0 1 260 0v38z"/><rect x="394" y="6" width="10" height="34"/><circle cx="399" cy="48" r="13"/></g><path d="M660 18a20 20 0 1 0 14 34 24 24 0 1 1-14-34z" fill="#ffe98a"/></svg><img class="logoimg" src="deen-sathi-logo.png?v=4" alt="দ্বীন সাথী লোগো"><h2>দ্বীন সাথী</h2><p class="sub">দ্বীনের পথে প্রতিদিনের সাথী</p><div class="boss-amal"><span class="pill2">আজকের আমল</span><b>পাঁচ ওয়াক্ত নামাজ আদায় করুন</b><p>“নামাজই সফলতার চাবিকাঠি”</p></div>
 <div class="boss-tiles">
 <button onclick="openSec('quran')"><span class="ti">📖</span>কুরআন</button>
 <button onclick="openSec('namaz')"><span class="ti">🕌</span>নামাজ</button>
 <button onclick="openSec('dua')"><span class="ti">🤲</span>দোয়া</button>
 <button onclick="openSec('zikir')"><span class="ti">📿</span>জিকির</button>
-<button onclick="openSec('quran')"><span class="ti">🕋</span>দ্বীন শিক্ষা</button>
-<button onclick="openSec('roja')"><span class="ti">✅</span>দৈনিক আমল</button></div>
-<div class="boss-banner">🔔 আজকের স্মরণীয় বিষয় — ইসলামের পথে চলুন</div><div class="boss-dash"><div class="dc"><b>🎯 দৈনিক লক্ষ্য</b><p>০ / ৫ কাজ</p><div class="boss-bar"><i style="width:8%"></i></div></div><div class="dc"><b>📖 আপনার অগ্রগতি</b><p>লক্ষ্য পূরণে এগিয়ে যান</p><div class="boss-bar"><i style="width:33%"></i></div></div></div></div><div class="grid" id="grid"></div>
+<button onclick="openSec('deen')"><span class="ti">🕋</span>দ্বীন শিক্ষা</button>
+<button onclick="openSec('amal')"><span class="ti">✅</span>দৈনিক আমল</button></div>
+<div class="boss-rowbtns"><button onclick="openSec('roja')">🌙 রোজার হিসাব</button><button onclick="openSec('zakat')">💰 যাকাত দিন</button></div><div class="boss-banner">🔔 আজকের স্মরণীয় বিষয় — ইসলামের পথে চলুন</div><div class="boss-dash"><div class="dc"><b>🎯 দৈনিক লক্ষ্য</b><p>০ / ৫ কাজ</p><div class="boss-bar"><i style="width:8%"></i></div></div><div class="dc"><b>📖 আপনার অগ্রগতি</b><p>লক্ষ্য পূরণে এগিয়ে যান</p><div class="boss-bar"><i style="width:33%"></i></div></div></div></div><div class="grid" id="grid"></div>
 <div class="panel" id="panel"><div class="box" id="box"></div></div>
 <footer>দ্বীন সাথী · দ্বীনের পথে প্রতিদিন</footer>
 <script>
@@ -204,7 +203,30 @@ function openSec(id){
    var net=Math.max(0,a-d),z=net*0.025,o=document.getElementById("zout");o.style.display="block";
    o.textContent="আপনার যাকাত: "+bn(Math.round(z).toLocaleString("en-IN"))+" টাকা";};
   return;}
+ if(id==="deen"){
+  show("<h2>🕋 দ্বীন শিক্ষা</h2>"+
+   [["ঈমান","আল্লাহ, ফেরেশতা, কিতাব, রাসূল, আখিরাত ও তাকদিরের উপর বিশ্বাস।"],
+    ["নামাজ","পাঁচ ওয়াক্ত নামাজ সময়মতো আদায় করা।"],
+    ["রোজা","রমজান মাসে রোজা রাখা।"],
+    ["যাকাত","নিসাব পরিমাণ সম্পদ থাকলে যাকাত দেওয়া।"],
+    ["হজ","সামর্থ্য থাকলে জীবনে একবার হজ করা।"],
+    ["ভালো আখলাক","সত্য কথা, বাবা-মায়ের সেবা, মানুষকে কষ্ট না দেওয়া।"]]
+   .map(function(x){return "<div class='dua'><b>"+x[0]+"</b><div>"+x[1]+"</div></div>";}).join(""));return;}
+ if(id==="amal"||id==="profile"){
+  var items=["ফজরের নামাজ","যোহরের নামাজ","আসরের নামাজ","মাগরিবের নামাজ","ইশার নামাজ","কুরআন তিলাওয়াত","সকাল-সন্ধ্যার জিকির","বাবা-মায়ের জন্য দোয়া"];
+  var key="ans_amal_"+new Date().toISOString().slice(0,10);
+  var done=[];try{done=JSON.parse(localStorage.getItem(key)||"[]");}catch(e){}
+  show("<h2>"+(id==="profile"?"👤 আমার আমল":"✅ দৈনিক আমল")+"</h2><p>আজকের আমল শেষ হলে টিক দিন।</p>"+
+   items.map(function(t,i){return "<label class='row' style='display:flex;gap:12px;align-items:center;cursor:pointer'><input type='checkbox' data-amal='"+i+"' style='width:24px;height:24px'"+(done.indexOf(i)>=0?" checked":"")+"><span>"+t+"</span></label>";}).join("")+
+   "<p class='result' id='amalMsg'></p>");
+  function upd(){var c=document.querySelectorAll("[data-amal]:checked").length;
+   document.getElementById("amalMsg").textContent="আজ "+bn(c)+" / "+bn(items.length)+" আমল শেষ, আলহামদুলিল্লাহ।";}
+  document.querySelectorAll("[data-amal]").forEach(function(cb){cb.onchange=function(){
+   var arr=[];document.querySelectorAll("[data-amal]:checked").forEach(function(x){arr.push(Number(x.getAttribute("data-amal")));});
+   localStorage.setItem(key,JSON.stringify(arr));upd();};});
+  upd();return;}
+
 }
 </script>
 <a class="boss-home" href="index.html">⬅ হোম</a><svg class="lantern l" viewBox="0 0 60 130" aria-hidden="true"><line x1="30" y1="0" x2="30" y2="26" stroke="#ffd83d" stroke-width="3"/><path d="M18 34h24l6 14v42l-8 14H20l-8-14V48z" fill="#0a6b3a" stroke="#ffd83d" stroke-width="3"/><ellipse cx="30" cy="70" rx="11" ry="20" fill="#ffe98a"/><path d="M22 112h16l-8 14z" fill="#ffd83d"/></svg><svg class="lantern r" viewBox="0 0 60 130" aria-hidden="true"><line x1="30" y1="0" x2="30" y2="26" stroke="#ffd83d" stroke-width="3"/><path d="M18 34h24l6 14v42l-8 14H20l-8-14V48z" fill="#0a6b3a" stroke="#ffd83d" stroke-width="3"/><ellipse cx="30" cy="70" rx="11" ry="20" fill="#ffe98a"/><path d="M22 112h16l-8 14z" fill="#ffd83d"/></svg>
-<nav class="boss-nav"><a href="index.html"><span class="ic">⌂</span>হোম</a><button onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})"><span class="ic">📖</span>কুরআন</button><button class="mic" onclick="openSec('zikir')" aria-label="মাইক">🎙</button><button onclick="window.scrollTo({top:0,behavior:'smooth'})"><span class="ic">⭐</span>আমল</button><button onclick="openSec('quran')"><span class="ic">👤</span>প্রোফাইল</button></nav></body></html>
+<nav class="boss-nav"><button onclick="window.scrollTo({top:0,behavior:'smooth'})"><span class="ic">⌂</span>হোম</button><button onclick="openSec('quran')"><span class="ic">📖</span>কুরআন</button><button class="mic" onclick="openSec('dua')" aria-label="দোয়া">🎙</button><button onclick="openSec('amal')"><span class="ic">⭐</span>আমল</button><button onclick="openSec('profile')"><span class="ic">👤</span>প্রোফাইল</button></nav></body></html>
