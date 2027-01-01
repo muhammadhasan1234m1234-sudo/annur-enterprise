@@ -72,11 +72,29 @@ footer{color:#cdeed8!important}
 .boss-nav .mic{width:62px;height:62px;border-radius:50%!important;background:radial-gradient(circle at 35% 30%,#4be38f,#0a8a4a 70%)!important;border:3px solid #ffd83d!important;font-size:27px;margin-top:-30px;box-shadow:0 12px 26px rgba(0,0,0,.4);align-items:center;justify-content:center}
 .boss-home{position:fixed;top:12px;left:12px;z-index:60;background:linear-gradient(135deg,#159a55,#065c33);color:#fff;text-decoration:none;font-weight:900;border:2px solid #ffd83d;border-radius:999px;padding:9px 16px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
 @media(min-width:900px){.boss-hero{max-width:900px}.boss-dash{grid-template-columns:1fr 1fr}}
+</style><style id="boss-final-ref">
+.boss-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.boss-tiles button{border-radius:24px!important;padding:18px 6px;font-size:17px;background:linear-gradient(160deg,#0a7a44,#043d22)!important}
+.boss-tiles .ti{display:block;font-size:34px;margin-bottom:6px}
+.boss-amal{background:linear-gradient(160deg,rgba(6,84,46,.97),rgba(3,48,27,.98));border:2px solid #e8c33a;border-radius:26px;padding:18px;margin-bottom:12px;text-align:left}
+.boss-amal .pill2{display:inline-block;background:linear-gradient(135deg,#ffd83d,#c9a227);color:#043d22;font-weight:900;border-radius:999px;padding:6px 18px}
+.boss-amal b{font-size:21px;display:block;margin-top:10px}.boss-amal p{color:#ffe98a;margin:4px 0}
+.boss-hello{text-align:left;font-size:20px;margin:4px 0}.boss-hello b{color:#ffd83d;font-size:27px;display:block}
+.boss-rowbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.boss-banner{border:2px solid #e8c33a;border-radius:999px;padding:13px 18px;margin:12px 0;font-weight:900;background:rgba(3,48,27,.9)}
 </style></head><body>
 <header><img src="deen-sathi-logo.png?v=4" alt="দ্বীন সাথী লোগো" style="width:150px;height:150px;border-radius:50%;box-shadow:0 12px 28px rgba(3,82,51,.35)"><h1>দ্বীন <span>সাথী</span></h1>
 <p class="tag">দ্বীনের পথে প্রতিদিনের সাথী</p>
 <p class="note">এটি হালকা নমুনা। আস্তে আস্তে আরও সুন্দর করে আপডেট হবে, ইনশাআল্লাহ।</p></header>
-<div class="boss-hero"><svg class="sky" viewBox="0 0 800 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#032d19" opacity=".85"><rect x="30" y="45" width="18" height="75"/><path d="M24 45h30l-15-34z"/><rect x="740" y="45" width="18" height="75"/><path d="M734 45h30l-15-34z"/><rect x="150" y="70" width="14" height="50"/><path d="M145 70h24l-12-28z"/><rect x="635" y="70" width="14" height="50"/><path d="M630 70h24l-12-28z"/><path d="M270 120v-38a130 130 0 0 1 260 0v38z"/><rect x="394" y="6" width="10" height="34"/><circle cx="399" cy="48" r="13"/></g><path d="M660 18a20 20 0 1 0 14 34 24 24 0 1 1-14-34z" fill="#ffe98a"/></svg><img class="logoimg" src="deen-sathi-logo.png?v=4" alt="দ্বীন সাথী লোগো"><h2>দ্বীন সাথী</h2><p class="sub">দ্বীনের পথে প্রতিদিনের সাথী</p><div class="boss-dash"><div class="dc"><b>🎯 দৈনিক লক্ষ্য</b><p>০ / ৫ কাজ</p><div class="boss-bar"><i style="width:8%"></i></div></div><div class="dc"><b>📖 আপনার অগ্রগতি</b><p>লক্ষ্য পূরণে এগিয়ে যান</p><div class="boss-bar"><i style="width:33%"></i></div></div></div></div><div class="grid" id="grid"></div>
+<div class="boss-hero"><svg class="sky" viewBox="0 0 800 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#032d19" opacity=".85"><rect x="30" y="45" width="18" height="75"/><path d="M24 45h30l-15-34z"/><rect x="740" y="45" width="18" height="75"/><path d="M734 45h30l-15-34z"/><rect x="150" y="70" width="14" height="50"/><path d="M145 70h24l-12-28z"/><rect x="635" y="70" width="14" height="50"/><path d="M630 70h24l-12-28z"/><path d="M270 120v-38a130 130 0 0 1 260 0v38z"/><rect x="394" y="6" width="10" height="34"/><circle cx="399" cy="48" r="13"/></g><path d="M660 18a20 20 0 1 0 14 34 24 24 0 1 1-14-34z" fill="#ffe98a"/></svg><img class="logoimg" src="deen-sathi-logo.png?v=4" alt="দ্বীন সাথী লোগো"><h2>দ্বীন সাথী</h2><p class="sub">দ্বীনের পথে প্রতিদিনের সাথী</p><div class="boss-amal"><span class="pill2">আজকের আমল</span><b>পাঁচ ওয়াক্ত নামাজ আদায় করুন</b><p>“নামাজই সফলতার চাবিকাঠি”</p></div>
+<div class="boss-tiles">
+<button onclick="openSec('quran')"><span class="ti">📖</span>কুরআন</button>
+<button onclick="openSec('namaz')"><span class="ti">🕌</span>নামাজ</button>
+<button onclick="openSec('dua')"><span class="ti">🤲</span>দোয়া</button>
+<button onclick="openSec('zikir')"><span class="ti">📿</span>জিকির</button>
+<button onclick="openSec('quran')"><span class="ti">🕋</span>দ্বীন শিক্ষা</button>
+<button onclick="openSec('roja')"><span class="ti">✅</span>দৈনিক আমল</button></div>
+<div class="boss-banner">🔔 আজকের স্মরণীয় বিষয় — ইসলামের পথে চলুন</div><div class="boss-dash"><div class="dc"><b>🎯 দৈনিক লক্ষ্য</b><p>০ / ৫ কাজ</p><div class="boss-bar"><i style="width:8%"></i></div></div><div class="dc"><b>📖 আপনার অগ্রগতি</b><p>লক্ষ্য পূরণে এগিয়ে যান</p><div class="boss-bar"><i style="width:33%"></i></div></div></div></div><div class="grid" id="grid"></div>
 <div class="panel" id="panel"><div class="box" id="box"></div></div>
 <footer>দ্বীন সাথী · দ্বীনের পথে প্রতিদিন</footer>
 <script>
@@ -189,4 +207,4 @@ function openSec(id){
 }
 </script>
 <a class="boss-home" href="index.html">⬅ হোম</a><svg class="lantern l" viewBox="0 0 60 130" aria-hidden="true"><line x1="30" y1="0" x2="30" y2="26" stroke="#ffd83d" stroke-width="3"/><path d="M18 34h24l6 14v42l-8 14H20l-8-14V48z" fill="#0a6b3a" stroke="#ffd83d" stroke-width="3"/><ellipse cx="30" cy="70" rx="11" ry="20" fill="#ffe98a"/><path d="M22 112h16l-8 14z" fill="#ffd83d"/></svg><svg class="lantern r" viewBox="0 0 60 130" aria-hidden="true"><line x1="30" y1="0" x2="30" y2="26" stroke="#ffd83d" stroke-width="3"/><path d="M18 34h24l6 14v42l-8 14H20l-8-14V48z" fill="#0a6b3a" stroke="#ffd83d" stroke-width="3"/><ellipse cx="30" cy="70" rx="11" ry="20" fill="#ffe98a"/><path d="M22 112h16l-8 14z" fill="#ffd83d"/></svg>
-<nav class="boss-nav"><a href="index.html"><span class="ic">⌂</span>হোম</a><button onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})"><span class="ic">▥</span>অগ্রগতি</button><button class="mic" onclick="openSec('zikir')" aria-label="মাইক">🎙</button><button onclick="window.scrollTo({top:0,behavior:'smooth'})"><span class="ic">🏆</span>লিডারবোর্ড</button><button onclick="openSec('quran')"><span class="ic">?</span>কুইজ</button></nav></body></html>
+<nav class="boss-nav"><a href="index.html"><span class="ic">⌂</span>হোম</a><button onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})"><span class="ic">📖</span>কুরআন</button><button class="mic" onclick="openSec('zikir')" aria-label="মাইক">🎙</button><button onclick="window.scrollTo({top:0,behavior:'smooth'})"><span class="ic">⭐</span>আমল</button><button onclick="openSec('quran')"><span class="ic">👤</span>প্রোফাইল</button></nav></body></html>
