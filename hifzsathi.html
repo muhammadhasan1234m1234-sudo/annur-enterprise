@@ -2800,5 +2800,85 @@ html,body{background-color:#e6f4ea!important;background-image:linear-gradient(18
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(wire,50)});else setTimeout(wire,50);
 })();
 </script>
+
+<style id="boss-fix5">
+/* Life Clock colours + readable contrast everywhere */
+html,body{background-color:#e6f4ea!important;background-image:linear-gradient(180deg,#e6f4ea 0%,#e3f1ff 55%,#fff7e0 100%) fixed!important;color:#123524!important}
+body{padding-bottom:110px!important}
+.card,.box,#sec2,#result,#progressPage,#readerCard,.dd{background:#fffdf4!important;color:#123524!important;border:2px solid #c9a227!important}
+.card h1,.card h2,.card h3,.card p,.card label,.card td,.card th,.card li,.card .small,.dd h2,.dd h3,.dd p,.dd label,.dd .small,#progressPage h2,#progressPage h3,#progressPage p,#progressPage td,#progressPage th{color:#123524!important}
+.arabic,.ar,.transcript,#verses,#verses .verse,#verses .vtext,#marked,#heard,#rdText,#fsPrev,.boss-ayah .ar2{color:#123524!important}
+#verses .verse .word,#marked .word{color:#123524!important}
+#verses .verse .word.correct,#marked .word.correct{background:#cdeed8!important;color:#0b4d2a!important}
+#verses .verse .word.wrong,#verses .verse .word.missing,#marked .word.wrong,#marked .word.missing{background:#ffd9d9!important;color:#8f1d1d!important;opacity:1!important}
+#verses .verse .word.near,#marked .word.near{background:#ffe9bd!important;color:#6b4a00!important}
+#verses .verse .word.pending,#marked .word.pending{opacity:.75!important;color:#345544!important}
+.vrow{background:#fffdf4!important;border:2px solid #c9a227!important;color:#123524!important}
+.vrow .vtext,.vrow .vtext .word{color:#123524!important;background:none!important}
+.vpill{background:#0b5d3b!important;color:#fff!important}.vpill.ok{background:#147d53!important}.vpill.bad{background:#b3261e!important}
+select,input,textarea{background:#fff!important;color:#123524!important;border:2px solid #9db8a8!important}
+.notice{background:#fff7e0!important;color:#123524!important;border:2px solid #c9a227!important}
+#status{color:#245c40!important;font-weight:700}
+.boss-hero h2{color:#064e2e!important}.boss-hero .sub{color:#8a6d00!important}
+.boss-ayah,.boss-dash .dc,.boss-banner{background:#fffdf4!important;color:#123524!important;border:2px solid #c9a227!important}
+.boss-dash .dc b,.boss-dash .dc p{color:#123524!important}
+.boss-bar{background:#d7e8dc!important}
+.pill.red{background:#ffd9d9!important;color:#8f1d1d!important}
+table{color:#123524!important}
+/* View state: home clean first; recitation only after mic */
+body[data-view="home"] #dock,body[data-view="home"] main,body[data-view="home"] footer{display:none!important}
+body[data-view="panel"] main,body[data-view="panel"] footer{display:none!important}
+body[data-view="panel"] #dock .dockin>*:not(section.dd){display:none!important}
+body[data-view="rec"] .boss-hero,body[data-view="rec"] .boss-homebtns,body[data-view="progress"] .boss-hero,body[data-view="progress"] .boss-homebtns,body[data-view="reader"] .boss-hero,body[data-view="reader"] .boss-homebtns{display:none!important}
+body[data-view="rec"] #dock .tiles{display:none!important}
+body[data-view="progress"] #dock,body[data-view="reader"] #dock{display:none!important}
+body[data-view="progress"] #homePage{display:none!important}
+body[data-view="reader"] #sec2,body[data-view="reader"] #result,body[data-view="reader"] #progressPage{display:none!important}
+#dock{position:static!important;background:transparent!important;border:0!important;box-shadow:none!important;max-width:760px;margin:8px auto!important;padding:0 14px!important}
+main{max-width:760px;margin:0 auto;padding:0 14px 20px}
+body:not([data-view]) #dock,body:not([data-view]) main,body:not([data-view]) footer{display:none!important}
+.boss-hero~.boss-hero{display:none!important}
+#result:empty{display:none!important}
+</style>
+<script id="boss-fix5-js">
+(function(){
+ var PANELS=['sec1','sec4','sec6','sec7','sec9','sec10','sec11','sec12'];
+ function $(i){return document.getElementById(i)}
+ function closePanels(){PANELS.forEach(function(id){var e=$(id);if(e)e.style.display='none'})}
+ function setView(v){document.body.setAttribute('data-view',v);window.scrollTo({top:0,behavior:'smooth'})}
+ function home(){closePanels();var pp=$('progressPage');if(pp)pp.style.display='none';var hp=$('homePage');if(hp)hp.style.display='grid';setView('home')}
+ function rec(openSel){closePanels();var pp=$('progressPage');if(pp)pp.style.display='none';var hp=$('homePage');if(hp)hp.style.display='grid';setView('rec');if(openSel){var s=$('sec1');if(s)s.style.display='block'}}
+ function panel(id){closePanels();var pp=$('progressPage');if(pp)pp.style.display='none';var e=$(id);if(e)e.style.display='block';setView('panel')}
+ function progress(){closePanels();var hp=$('homePage');if(hp)hp.style.display='none';var pp=$('progressPage');if(pp)pp.style.display='block';if(window.showProgress)try{showProgress()}catch(e){} setView('progress')}
+ function wire(){
+  document.body.setAttribute('data-view','home');closePanels();
+  var pp=$('progressPage');if(pp)pp.style.display='none';
+  // empty boxes: fill defaults
+  var pb=$('progressBody');if(pb&&!pb.textContent.trim())pb.innerHTML='<p class="small">এখনও কোনো অনুশীলনের ফলাফল সংরক্ষিত নেই। মাইকে টিপ দিয়ে তিলাওয়াত যাচাই শুরু করুন।</p>';
+  var vs=$('verses');if(vs&&!vs.textContent.trim())vs.innerHTML='<p class="small">আয়াত লোড হচ্ছে…</p>';
+  document.querySelectorAll('.boss-nav button').forEach(function(b){
+   var t=b.textContent;
+   if(b.classList.contains('mic'))b.onclick=function(){rec(true)};
+   else if(t.indexOf('ভুল ও সঠিক')>=0||t.indexOf('লিডারবোর্ড')>=0)b.onclick=function(){panel('sec4')};
+   else if(t.indexOf('অগ্রগতি')>=0)b.onclick=progress;
+   else if(t.indexOf('হোম')>=0)b.onclick=home;
+   else if(t.indexOf('কুইজ')>=0)b.onclick=function(){rec(false);var d=$('demoBtn');if(d)setTimeout(function(){d.click()},80)};
+  });
+  var q=$('bhQuran');if(q)q.onclick=function(){panel('sec10')};
+  var tr=$('bhTarabi');if(tr)tr.onclick=function(){panel('sec12');var t=$('tile12');if(t)t.click();panel('sec12')};
+  var gear=$('bossGear');if(gear)gear.onclick=function(){panel('sec7')};
+  var bc=$('bcCheck');if(bc)bc.onclick=function(){rec(false);var t=$('tile3');if(t)t.click()};
+  var bh=$('bcHide');if(bh)bh.onclick=function(){rec(false);var t=$('tile2');if(t)t.click()};
+  var load=$('load');if(load)load.addEventListener('click',function(){setTimeout(function(){rec(false)},30)});
+  var rd=$('rdGo');if(rd)rd.addEventListener('click',function(){setTimeout(function(){closePanels();var hp=$('homePage');if(hp)hp.style.display='grid';setView('reader')},60)});
+  var rc=$('rdClose');if(rc)rc.addEventListener('click',function(){setTimeout(home,30)});
+  document.addEventListener('click',function(e){
+   if(e.target.closest&&e.target.closest('#trvBody .seg'))setTimeout(function(){rec(false)},80);
+   if(e.target.closest&&e.target.closest('.pgback'))setTimeout(home,30);
+  },true);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(wire,80)});else setTimeout(wire,80);
+})();
+</script>
 </body>
 </html>
