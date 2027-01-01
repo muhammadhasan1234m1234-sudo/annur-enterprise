@@ -2,7 +2,7 @@
 <html lang="bn"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>দ্বীন সাথী — দ্বীনের পথে প্রতিদিনের সাথী</title>
-<link rel="icon" href="deen-sathi-logo.png?v=3">
+<link rel="icon" href="deen-sathi-logo.png?v=4">
 <meta name="theme-color" content="#035233">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -33,11 +33,50 @@ select,input{font-family:inherit;font-size:18px;padding:12px;border-radius:14px;
 .letters div{background:#eafff2;border-radius:16px;padding:12px 4px;font-size:32px;font-weight:900}
 .letters small{display:block;font-size:14px}
 footer{text-align:center;padding:16px;opacity:.8;font-weight:700}
+</style>
+<style id="boss-dashboard-theme">
+*{ -webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(ellipse at 50% -10%,#2fae5f 0,#0a6b3a 38%,#043d22 78%,#032d19 100%) fixed!important;color:#fff!important;min-height:100vh;padding-bottom:96px!important}
+header{background:transparent!important;color:#fff!important}
+main,.grid,.panel{position:relative;z-index:2}
+.card,.box{background:linear-gradient(160deg,rgba(6,84,46,.96),rgba(3,48,27,.98))!important;border:2px solid #e8c33a!important;border-radius:26px!important;color:#fff!important;box-shadow:0 14px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,230,140,.5)!important}
+button,.btn{border:2px solid #e8c33a!important;border-radius:999px!important;background:linear-gradient(135deg,#159a55,#065c33)!important;color:#fff!important;font-weight:800}
+button.secondary{background:rgba(255,255,255,.12)!important;color:#ffe98a!important}
+select,input{border:2px solid #e8c33a!important;border-radius:16px!important;background:#eafff2!important;color:#043d22!important}
+h1,h2,.name,.n{color:#fff!important} h1 span{color:#ffd83d!important}
+.tag,.desc,.d,.note,.small{color:#d9ffe6!important}
+.row{border-color:rgba(232,195,58,.35)!important;color:#fff}
+.ar,.arabic,.transcript{color:#fff!important}
+.dua,.verse{border-color:rgba(232,195,58,.3)!important}
+.letters div{background:rgba(255,255,255,.1)!important;border:1.5px solid #e8c33a;color:#fff}
+.result{background:rgba(255,255,255,.12)!important;color:#ffe98a!important}
+footer{color:#cdeed8!important}
+.boss-hero{max-width:760px;margin:6px auto 14px;padding:0 14px;text-align:center;position:relative;z-index:2}
+.boss-hero .sky{width:100%;height:86px;display:block}
+.boss-hero .logoimg{width:118px;height:118px;border-radius:28px;border:3px solid #ffd83d;box-shadow:0 14px 32px rgba(0,0,0,.4);margin-top:-46px;background:#043d22}
+.boss-hero h2{font-size:clamp(30px,7vw,44px);margin:6px 0 2px;text-shadow:0 3px 10px rgba(0,0,0,.4)}
+.boss-hero .sub{color:#ffd83d;font-weight:900;margin:0 0 12px}
+.boss-dash{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left}
+.boss-dash .dc{background:linear-gradient(160deg,rgba(6,84,46,.96),rgba(3,48,27,.98));border:2px solid #e8c33a;border-radius:24px;padding:16px;box-shadow:0 12px 26px rgba(0,0,0,.32)}
+.boss-dash .dc b{font-size:19px}.boss-dash .dc p{margin:5px 0;color:#d9ffe6;font-weight:700}
+.boss-bar{height:12px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-top:8px}
+.boss-bar i{display:block;height:100%;background:linear-gradient(90deg,#37e08a,#ffd83d);border-radius:99px}
+.boss-ayah{background:linear-gradient(160deg,rgba(6,84,46,.96),rgba(3,48,27,.98));border:2px solid #e8c33a;border-radius:26px;padding:18px;margin-bottom:12px;box-shadow:0 12px 26px rgba(0,0,0,.32)}
+.boss-ayah .pill2{display:inline-block;background:linear-gradient(135deg,#ffd83d,#c9a227);color:#043d22;font-weight:900;border-radius:999px;padding:6px 18px}
+.boss-ayah .ar2{font-size:clamp(28px,6vw,40px);direction:rtl;line-height:1.9;margin:10px 0 4px}
+.lantern{position:fixed;top:0;width:44px;z-index:1;opacity:.95;pointer-events:none}
+.lantern.l{left:8px}.lantern.r{right:8px}
+.boss-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:50;width:min(560px,96vw);display:flex;justify-content:space-around;align-items:flex-end;background:linear-gradient(180deg,#075c33,#032d19);border:2px solid #e8c33a;border-radius:28px;padding:8px 6px 10px;box-shadow:0 16px 36px rgba(0,0,0,.45)}
+.boss-nav a,.boss-nav button{background:none!important;border:0!important;color:#fff!important;text-decoration:none;font:800 12px system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:2px 6px}
+.boss-nav .ic{font-size:21px;line-height:1}
+.boss-nav .mic{width:62px;height:62px;border-radius:50%!important;background:radial-gradient(circle at 35% 30%,#4be38f,#0a8a4a 70%)!important;border:3px solid #ffd83d!important;font-size:27px;margin-top:-30px;box-shadow:0 12px 26px rgba(0,0,0,.4);align-items:center;justify-content:center}
+.boss-home{position:fixed;top:12px;left:12px;z-index:60;background:linear-gradient(135deg,#159a55,#065c33);color:#fff;text-decoration:none;font-weight:900;border:2px solid #ffd83d;border-radius:999px;padding:9px 16px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+@media(min-width:900px){.boss-hero{max-width:900px}.boss-dash{grid-template-columns:1fr 1fr}}
 </style></head><body>
-<header><img src="deen-sathi-logo.png?v=3" alt="দ্বীন সাথী লোগো" style="width:150px;height:150px;border-radius:50%;box-shadow:0 12px 28px rgba(3,82,51,.35)"><h1>দ্বীন <span>সাথী</span></h1>
+<header><img src="deen-sathi-logo.png?v=4" alt="দ্বীন সাথী লোগো" style="width:150px;height:150px;border-radius:50%;box-shadow:0 12px 28px rgba(3,82,51,.35)"><h1>দ্বীন <span>সাথী</span></h1>
 <p class="tag">দ্বীনের পথে প্রতিদিনের সাথী</p>
 <p class="note">এটি হালকা নমুনা। আস্তে আস্তে আরও সুন্দর করে আপডেট হবে, ইনশাআল্লাহ।</p></header>
-<div class="grid" id="grid"></div>
+<div class="boss-hero"><svg class="sky" viewBox="0 0 800 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#032d19" opacity=".85"><rect x="30" y="45" width="18" height="75"/><path d="M24 45h30l-15-34z"/><rect x="740" y="45" width="18" height="75"/><path d="M734 45h30l-15-34z"/><rect x="150" y="70" width="14" height="50"/><path d="M145 70h24l-12-28z"/><rect x="635" y="70" width="14" height="50"/><path d="M630 70h24l-12-28z"/><path d="M270 120v-38a130 130 0 0 1 260 0v38z"/><rect x="394" y="6" width="10" height="34"/><circle cx="399" cy="48" r="13"/></g><path d="M660 18a20 20 0 1 0 14 34 24 24 0 1 1-14-34z" fill="#ffe98a"/></svg><img class="logoimg" src="deen-sathi-logo.png?v=4" alt="দ্বীন সাথী লোগো"><h2>দ্বীন সাথী</h2><p class="sub">দ্বীনের পথে প্রতিদিনের সাথী</p><div class="boss-dash"><div class="dc"><b>🎯 দৈনিক লক্ষ্য</b><p>০ / ৫ কাজ</p><div class="boss-bar"><i style="width:8%"></i></div></div><div class="dc"><b>📖 আপনার অগ্রগতি</b><p>লক্ষ্য পূরণে এগিয়ে যান</p><div class="boss-bar"><i style="width:33%"></i></div></div></div></div><div class="grid" id="grid"></div>
 <div class="panel" id="panel"><div class="box" id="box"></div></div>
 <footer>দ্বীন সাথী · দ্বীনের পথে প্রতিদিন</footer>
 <script>
@@ -148,5 +187,6 @@ function openSec(id){
    o.textContent="আপনার যাকাত: "+bn(Math.round(z).toLocaleString("en-IN"))+" টাকা";};
   return;}
 }
-</script><a id="annur-home-btn" href="./" aria-label="Annur Enterprise হোমপেজে ফিরুন" style="position:fixed;top:calc(10px + env(safe-area-inset-top));left:10px;z-index:2147483647;display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#0a7a4a,#035233);color:#fff;text-decoration:none;font-family:system-ui,'Noto Sans Bengali',sans-serif;font-weight:900;font-size:16px;border:2px solid #e9c95c;border-radius:999px;padding:9px 16px;box-shadow:0 8px 20px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent">⬅ হোম</a>
-</body></html>
+</script>
+<a class="boss-home" href="index.html">⬅ হোম</a><svg class="lantern l" viewBox="0 0 60 130" aria-hidden="true"><line x1="30" y1="0" x2="30" y2="26" stroke="#ffd83d" stroke-width="3"/><path d="M18 34h24l6 14v42l-8 14H20l-8-14V48z" fill="#0a6b3a" stroke="#ffd83d" stroke-width="3"/><ellipse cx="30" cy="70" rx="11" ry="20" fill="#ffe98a"/><path d="M22 112h16l-8 14z" fill="#ffd83d"/></svg><svg class="lantern r" viewBox="0 0 60 130" aria-hidden="true"><line x1="30" y1="0" x2="30" y2="26" stroke="#ffd83d" stroke-width="3"/><path d="M18 34h24l6 14v42l-8 14H20l-8-14V48z" fill="#0a6b3a" stroke="#ffd83d" stroke-width="3"/><ellipse cx="30" cy="70" rx="11" ry="20" fill="#ffe98a"/><path d="M22 112h16l-8 14z" fill="#ffd83d"/></svg>
+<nav class="boss-nav"><a href="index.html"><span class="ic">⌂</span>হোম</a><button onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})"><span class="ic">▥</span>অগ্রগতি</button><button class="mic" onclick="openSec('zikir')" aria-label="মাইক">🎙</button><button onclick="window.scrollTo({top:0,behavior:'smooth'})"><span class="ic">🏆</span>লিডারবোর্ড</button><button onclick="openSec('quran')"><span class="ic">?</span>কুইজ</button></nav></body></html>
