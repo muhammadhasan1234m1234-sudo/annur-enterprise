@@ -1,43 +1,109 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ইলেকট্রনিক্স সাথী</title><link rel="icon" href="electronics-sathi-logo.png"><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(160deg,#dff3e4,#dff0ff,#fff6da);color:#17301f}header{background:#075e35;color:#fff;padding:14px;text-align:center}header a{float:left;background:#fff;color:#075e35;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:700}.wrap{max-width:900px;margin:auto;padding:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}button{border:0;border-radius:16px;padding:16px;color:#fff;font-size:18px;font-weight:700;cursor:pointer}.b1{background:#0a8a4a}.b2{background:#1565c0}.b3{background:#ef6c00}.b4{background:#6a1b9a}.b5{background:#c62828}.b6{background:#00838f}.card{background:#fffdf4;border:2px solid #d9b64a;border-radius:18px;padding:18px;margin:14px 0;font-size:18px;line-height:1.7}input,select{width:100%;padding:12px;font-size:18px;border-radius:10px;border:2px solid #999;margin:5px 0 12px}.result{background:#e8f7ec;border-radius:12px;padding:14px;font-weight:700}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ccc;padding:8px}.dot{display:inline-block;width:22px;height:22px;border-radius:50%;vertical-align:middle;border:1px solid #888}.warn{background:#fff3e0}</style></head><body>
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ইলেকট্রনিক্স সাথী</title><link rel="icon" href="electronics-sathi-logo.png"><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(160deg,#dff3e4,#dff0ff,#fff6da);color:#17301f}header{background:#075e35;color:#fff;padding:14px;text-align:center}header a{float:left;background:#fff;color:#075e35;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:700}.wrap{max-width:900px;margin:auto;padding:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}button{border:0;border-radius:16px;padding:16px;color:#fff;font-size:18px;font-weight:700;cursor:pointer}.b1{background:#0a8a4a}.b2{background:#1565c0}.b3{background:#ef6c00}.b4{background:#6a1b9a}.b5{background:#c62828}.b6{background:#00838f}.card{background:#fffdf4;border:2px solid #d9b64a;border-radius:18px;padding:18px;margin:14px 0;font-size:18px;line-height:1.7}input,select{width:100%;padding:12px;font-size:18px;border-radius:10px;border:2px solid #999;margin:5px 0 12px}.result{background:#e8f7ec;border-radius:12px;padding:14px;font-weight:700}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ccc;padding:8px}.dot{display:inline-block;width:22px;height:22px;border-radius:50%;vertical-align:middle;border:1px solid #888}.warn{background:#fff3e0}
+.board{position:relative;height:430px;background:linear-gradient(180deg,#bfe8ff,#eaffef 65%,#ffe9a8);border:4px solid #075e35;border-radius:22px;overflow:hidden;touch-action:manipulation}
+.board svg{position:absolute;inset:0;width:100%;height:100%}
+.comp{position:absolute;transform:translate(-50%,-50%);text-align:center;font-weight:800;color:#17301f;z-index:2;pointer-events:none}
+.comp .pic{font-size:64px;line-height:1;filter:drop-shadow(0 4px 4px #0004)}
+.comp .lab{background:#fffdf4;border:2px solid #d9b64a;border-radius:12px;padding:2px 8px;font-size:15px}
+.term{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:4px solid #fff;font-size:22px;font-weight:900;color:#fff;z-index:4;padding:0;box-shadow:0 3px 8px #0006}
+.term.plus{background:#e53935}.term.minus{background:#263238}.term.mid{background:#ef6c00}
+.term.sel{outline:5px solid #ffd600;transform:translate(-50%,-50%) scale(1.18)}
+.term.done{background:#0a8a4a}
+.term small{position:absolute;top:44px;left:50%;transform:translateX(-50%);background:#fff;color:#17301f;border-radius:8px;padding:1px 6px;font-size:12px;white-space:nowrap}
+.tray{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.tray button{flex:1;min-width:130px}
+.glow{animation:glow 1s infinite alternate}
+@keyframes glow{from{filter:drop-shadow(0 0 4px #ffd600)}to{filter:drop-shadow(0 0 28px #ffd600)}}
+.spin{display:inline-block;animation:spin .45s linear infinite}
+.spinrev{display:inline-block;animation:spin .45s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.wire{stroke-width:1.6;stroke-linecap:round}
+.current{stroke:#ffd600;stroke-width:.7;stroke-dasharray:2 2;animation:dash .5s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-4}}
+@media(max-width:600px){.board{height:380px}.comp .pic{font-size:48px}.comp .lab{font-size:13px}.term{width:40px;height:40px}}
+</style></head><body>
 <header><a href="./">⬅ হোম</a><img src="electronics-sathi-logo.png" alt="ইলেকট্রনিক্স সাথী লোগো" style="width:130px;height:130px;border-radius:24px"><h1>⚡ ইলেকট্রনিক্স সাথী</h1><div>সহজ বাংলায় কারেন্টের জিনিস শিখুন</div></header><div class="wrap">
 <div class="grid"><button class="b5" onclick="show('game')">🎮 গেমে শিখুন</button><button class="b1" onclick="show('basic')">ভোল্ট, অ্যাম্পিয়ার</button><button class="b2" onclick="show('calc')">LED হিসাব</button><button class="b3" onclick="show('color')">রেজিস্টর রঙ</button><button class="b4" onclick="show('connect')">প্লাস–মাইনাস</button><button class="b5" onclick="show('parts')">জিনিস চিনুন</button><button class="b6" onclick="show('battery')">১২ ভোল্ট ব্যাটারি</button></div>
 
 <section id="game" class="card">
-<h2>🎮 গেমে শিখুন — ধাপে ধাপে</h2>
-<p><b>ভোল্ট</b> = ধাক্কা 💪 &nbsp; <b>অ্যাম্পিয়ার</b> = স্রোত 🌊 &nbsp; <b>প্লাস (+)</b> লাল তার 🔴 &nbsp; <b>মাইনাস (−)</b> কালো তার ⚫</p>
+<h2>🎮 হাতে বানান — তার জোড়া লাগান</h2>
+<p><b>কীভাবে খেলবেন:</b> প্রথমে জিনিসটা টিপে জায়গায় বসান। তারপর একটা গোল জোড়ার জায়গা টিপুন, আবার আরেকটা টিপুন — তার জোড়া লেগে যাবে। 🔴 লাল = প্লাস (+), ⚫ কালো = মাইনাস (−)।</p>
 <div id="stars" style="font-size:22px"></div>
 <div id="levels" class="grid" style="margin:12px 0"></div>
 <div id="stage" class="result"></div>
 </section>
 <script>
 const LEVELS=[
-{t:"ধাপ ১: বাতি জ্বালান 💡",q:"🔋 ব্যাটারি + তার + LED বাতি। বাতি জ্বালাতে কোনটা ঠিক?",opts:["🔴 প্লাস → রেজিস্টর → LED লম্বা পা, ছোট পা → ⚫ মাইনাস","⚫ মাইনাস → LED লম্বা পা, ছোট পা → 🔴 প্লাস","🔴 প্লাস আর ⚫ মাইনাস দুটোই LED-এর এক পায়ে"],a:0,hint:"মনে রাখুন: LED-এর লম্বা পা প্লাসে, ছোট পা মাইনাসে।",win:"মাশাআল্লাহ! বাতি জ্বলে উঠেছে! 💡✨"},
-{t:"ধাপ ২: সুইচ লাগান 🔘",q:"বাতি চালু-বন্ধ করতে সুইচ কোথায় লাগাবেন?",opts:["তার কেটে মাঝখানে সুইচ, একদিকে ব্যাটারি অন্যদিকে বাতি","ব্যাটারির প্লাস আর মাইনাস সরাসরি জোড়া দিয়ে","সুইচটা বাতির গায়ে আঠা দিয়ে"],a:0,hint:"সুইচ তারের মাঝখানে বসে, টিপলে পথ খোলে-বন্ধ হয়।",win:"মাশাআল্লাহ! সুইচ টিপলেই বাতি জ্বলে-নেভে! 🔘💡"},
-{t:"ধাপ ৩: রেজিস্টর বাছুন 🟫",q:"১২V ব্যাটারিতে ৫V LED, ২০mA। কোন রেজিস্টর কিনবেন?",opts:["৩৯০Ω হাফ ওয়াট","১০Ω কোয়ার্টার ওয়াট","রেজিস্টর লাগবে না, সরাসরি ১২V"],a:0,hint:"হিসাব: (১২−৫)÷০.০২ = ৩৫০Ω, বাজারে কাছের ৩৯০Ω।",win:"মাশাআল্লাহ! ঠিক রেজিস্টর, বাতি পুড়বে না! 🟫💡"},
-{t:"ধাপ ৪: মোটর ঘোরান ⚙️",q:"১২V ব্যাটারিতে মোটর ঘোরাতে কোন মোটর কিনবেন?",opts:["১২ ভোল্ট DC মোটর, প্লাসে লাল মাইনাসে কালো","২২০ ভোল্ট AC মোটর সরাসরি ব্যাটারিতে","৫V মোটরে সরাসরি ১২V"],a:0,hint:"মোটরের গায়ের ভোল্ট আর ব্যাটারির ভোল্ট এক হতে হবে।",win:"মাশাআল্লাহ! মোটর ঘুরছে, ফ্যান চলছে! ⚙️🌀"},
-{t:"ধাপ ৫: বাজার বাজান 🔔",q:"বাজার (buzzer) বাজাতে কীভাবে লাগাবেন?",opts:["প্লাস (+) লেখা পা ব্যাটারির প্লাসে, অন্য পা মাইনাসে, মাঝে সুইচ","দুই পা-ই প্লাসে","বাজারে পানি ঢেলে"],a:0,hint:"বাজারের গায়ে + চিহ্ন দেখুন, সেটা প্লাসে যাবে।",win:"মাশাআল্লাহ! বাজার বাজছে! 🔔🎵"},
-{t:"ধাপ ৬: ফ্যানের দিক 🌀",q:"মোটরের তার উল্টে দিলে কী হবে?",opts:["মোটর উল্টো দিকে ঘুরবে","মোটর দ্বিগুণ জোরে ঘুরবে","ব্যাটারি ভরে যাবে"],a:0,hint:"প্লাস-মাইনাস উল্টালে DC মোটর উল্টো ঘোরে।",win:"মাশাআল্লাহ! আপনি এখন ইলেকট্রনিক্সের পথে এগিয়ে গেছেন! 🏆"}
+{t:"ধাপ ১: বাতি জ্বালান 💡",task:"LED বাতিটা হোল্ডারে বসান। তারপর লাল প্লাস তার LED-এর লম্বা পায়ে, কালো মাইনাস তার ছোট পায়ে লাগান।",insert:{id:"led",label:"💡 LED বাতি বসান",slot:"হোল্ডারে বসান"},comps:[["bat",16,48,"🔋","৩V ব্যাটারি"],["ledc",72,42,"💡","LED হোল্ডার"]],terms:[["bp",27,34,"+","plus","ব্যাটারি প্লাস"],["bm",27,66,"−","minus","ব্যাটারি মাইনাস"],["lp",61,30,"+","plus","LED লম্বা পা"],["lm",61,58,"−","minus","LED ছোট পা"]],need:[["bp","lp"],["lm","bm"]],effect:"light",hint:"লম্বা পা প্লাসে (+), ছোট পা মাইনাসে (−) যাবে।",win:"মাশাআল্লাহ! বাতি জ্বলে উঠেছে! 💡✨"},
+{t:"ধাপ ২: সুইচ লাগান 🔘",task:"বাতি বসান। ব্যাটারির প্লাস থেকে সুইচে, সুইচ থেকে LED-এর লম্বা পায়ে তার লাগান। ছোট পা মাইনাসে। শেষে সুইচটা টিপে চালু করুন।",insert:{id:"led",label:"💡 LED বাতি বসান",slot:"হোল্ডারে বসান"},comps:[["bat",13,48,"🔋","ব্যাটারি"],["sw",44,30,"🔘","সুইচ"],["ledc",78,42,"💡","LED হোল্ডার"]],terms:[["bp",23,34,"+","plus","প্লাস"],["bm",23,66,"−","minus","মাইনাস"],["sa",36,30,"●","mid","সুইচ একদিক"],["sb",52,30,"●","mid","সুইচ অন্যদিক"],["lp",67,30,"+","plus","লম্বা পা"],["lm",67,58,"−","minus","ছোট পা"]],need:[["bp","sa"],["sb","lp"],["lm","bm"]],switch:true,effect:"light",hint:"সুইচ তারের মাঝখানে বসবে: প্লাস → সুইচ → বাতি।",win:"মাশাআল্লাহ! সুইচ টিপলেই বাতি জ্বলে! 🔘💡"},
+{t:"ধাপ ৩: রেজিস্টর বসান 🟫",task:"১২V ব্যাটারিতে LED বাঁচাতে ঠিক রেজিস্টরটা বেছে বসান (৩৯০Ω)। তারপর প্লাস → রেজিস্টর → LED লম্বা পা, ছোট পা → মাইনাস।",insert:{id:"res",label:"ঠিক রেজিস্টর বসান",choices:[["১০Ω",false],["৩৯০Ω",true],["রেজিস্টর নয়",false]]},comps:[["bat",12,48,"🔋","১২V ব্যাটারি"],["res",42,30,"🟫","রেজিস্টর"],["ledc",80,42,"💡","LED"]],terms:[["bp",21,34,"+","plus","প্লাস"],["bm",21,66,"−","minus","মাইনাস"],["ra",34,30,"●","mid","রেজিস্টর একদিক"],["rb",50,30,"●","mid","রেজিস্টর অন্যদিক"],["lp",69,30,"+","plus","লম্বা পা"],["lm",69,58,"−","minus","ছোট পা"]],need:[["bp","ra"],["rb","lp"],["lm","bm"]],effect:"light",hint:"হিসাব (১২−৫)÷০.০২=৩৫০Ω, বাজারে ৩৯০Ω। রেজিস্টর প্লাস তারের মাঝখানে।",win:"মাশাআল্লাহ! রেজিস্টর বাতিটা বাঁচিয়ে দিল! 🟫💡"},
+{t:"ধাপ ৪: ফ্যান ঘোরান 🌀",task:"ফ্যানটা মোটরে লাগান। লাল প্লাস তার মোটরের লাল জায়গায়, কালো মাইনাস তার কালো জায়গায় লাগান।",insert:{id:"fan",label:"🌀 ফ্যান মোটরে লাগান",slot:"মোটরে লাগান"},comps:[["bat",15,48,"🔋","১২V ব্যাটারি"],["mot",72,45,"⚙️","১২V মোটর + ফ্যান"]],terms:[["bp",26,34,"+","plus","প্লাস"],["bm",26,66,"−","minus","মাইনাস"],["mp",58,32,"+","plus","মোটর লাল"],["mm",58,60,"−","minus","মোটর কালো"]],need:[["bp","mp"],["mm","bm"]],effect:"fan",hint:"মোটরের লাল জায়গা প্লাসে, কালো জায়গা মাইনাসে।",win:"মাশাআল্লাহ! ফ্যান ঘুরছে! 🌀"},
+{t:"ধাপ ৫: বাজার বাজান 🔔",task:"বাজারটা বসান। প্লাস তার বাজারের + পায়ে, মাইনাস তার অন্য পায়ে লাগান।",insert:{id:"buz",label:"🔔 বাজার বসান",slot:"জায়গায় বসান"},comps:[["bat",15,48,"🔋","ব্যাটারি"],["buz",72,45,"🔔","বাজার"]],terms:[["bp",26,34,"+","plus","প্লাস"],["bm",26,66,"−","minus","মাইনাস"],["zp",58,32,"+","plus","বাজার + পা"],["zm",58,60,"−","minus","বাজার অন্য পা"]],need:[["bp","zp"],["zm","bm"]],effect:"buzz",hint:"বাজারের গায়ে + লেখা পা প্লাসে যাবে।",win:"মাশাআল্লাহ! বাজার বাজছে! 🔔🎵"},
+{t:"ধাপ ৬: ফ্যান উল্টো ঘোরান 🌀",task:"ফ্যান মোটরে লাগান। এবার তার উল্টে লাগান: প্লাস মোটরের কালো জায়গায়, মাইনাস লাল জায়গায় — ফ্যান উল্টো ঘুরবে।",insert:{id:"fan",label:"🌀 ফ্যান মোটরে লাগান",slot:"মোটরে লাগান"},comps:[["bat",15,48,"🔋","ব্যাটারি"],["mot",72,45,"⚙️","মোটর + ফ্যান"]],terms:[["bp",26,34,"+","plus","প্লাস"],["bm",26,66,"−","minus","মাইনাস"],["mp",58,32,"+","plus","মোটর লাল"],["mm",58,60,"−","minus","মোটর কালো"]],need:[["bp","mm"],["mp","bm"]],effect:"fanrev",hint:"এই ধাপে ইচ্ছা করে উল্টো: প্লাস কালোতে, মাইনাস লালে।",win:"মাশাআল্লাহ! ফ্যান উল্টো দিকে ঘুরছে! 🏆"}
 ];
 let done=JSON.parse(localStorage.getItem('elec_done')||'[]');
+let cur=-1,inserted=false,joined=[],selected=null,switchOn=false;
+function pairKey(a,b){return [a,b].sort().join('-')}
+function isNeed(l,a,b){return l.need.some(n=>pairKey(n[0],n[1])===pairKey(a,b))}
+function levelComplete(l,st){return st.inserted&&l.need.every(n=>st.joined.includes(pairKey(n[0],n[1])))&&(!l.switch||st.switchOn)}
 function renderLevels(){
  document.getElementById('stars').textContent='⭐ পেয়েছেন: '+done.length+' / '+LEVELS.length+(done.length===LEVELS.length?' 🏆 সব ধাপ শেষ!':'');
- document.getElementById('levels').innerHTML=LEVELS.map((l,i)=>{
-  const unlocked=i===0||done.includes(i-1);
-  return `<button class="b${i%6+1}" ${unlocked?'':'disabled style="opacity:.45"'} onclick="play(${i})">${done.includes(i)?'✅':unlocked?'▶️':'🔒'} ${l.t}</button>`}).join('');
+ document.getElementById('levels').innerHTML=LEVELS.map((l,i)=>{const u=i===0||done.includes(i-1);return `<button class="b${i%6+1}" ${u?'':'disabled style="opacity:.45"'} onclick="play(${i})">${done.includes(i)?'✅':u?'▶️':'🔒'} ${l.t}</button>`}).join('');
 }
 function play(i){
+ cur=i;inserted=false;joined=[];selected=null;switchOn=false;
  const l=LEVELS[i];
- document.getElementById('stage').innerHTML=`<h3>${l.t}</h3><p>${l.q}</p>`+l.opts.map((o,j)=>`<button class="b${j+1}" style="display:block;width:100%;margin:8px 0;text-align:left" onclick="answer(${i},${j})">${o}</button>`).join('')+`<p id="msg"></p>`;
- document.getElementById('stage').scrollIntoView({behavior:'smooth'});
+ const tray=l.insert.choices?l.insert.choices.map((c,j)=>`<button class="b${j+2}" draggable="true" onclick="insertPart(${c[1]})">${c[0]} বসান</button>`).join(''):`<button class="b1" draggable="true" onclick="insertPart(true)">${l.insert.label}</button>`;
+ document.getElementById('stage').innerHTML=`<h3>${l.t}</h3><p><b>কাজ:</b> ${l.task}</p><div class="tray" id="tray">${tray}</div><div class="board" id="board"></div><p id="msg" style="font-size:20px">প্রথমে উপরের জিনিসটা টিপে বসান।</p>`;
+ draw();document.getElementById('stage').scrollIntoView({behavior:'smooth'});
 }
-function answer(i,j){
- const l=LEVELS[i],m=document.getElementById('msg');
- if(j===l.a){ if(!done.includes(i))done.push(i); localStorage.setItem('elec_done',JSON.stringify(done));
-  m.innerHTML=`<b style="color:#075e35;font-size:22px">${l.win}</b>`+(i+1<LEVELS.length?`<br><button class="b1" style="margin-top:10px" onclick="play(${i+1})">পরের ধাপে যান ▶️</button>`:'');
-  renderLevels();
- } else { m.innerHTML=`<b style="color:#c62828">এভাবে না বস। ${l.hint} আবার চেষ্টা করুন।</b>`; }
+function termPos(l,id){const t=l.terms.find(x=>x[0]===id);return [t[1],t[2]*0.56]}
+function draw(){
+ const l=LEVELS[cur],board=document.getElementById('board');if(!board)return;
+ const complete=levelComplete(l,{inserted,joined,switchOn});
+ let wires=joined.map(k=>{const [a,b]=k.split('-'),p=termPos(l,a),q=termPos(l,b);const col=(a==='bp'||b==='bp')?'#e53935':(a==='bm'||b==='bm')?'#263238':'#ef6c00';return `<line class="wire" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${col}"/>`+(complete?`<line class="current" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`:'')}).join('');
+ let comps=l.comps.map(c=>{
+   let pic=c[3],cls='pic';
+   const isLoad=['ledc','mot','buz'].includes(c[0]);
+   if(isLoad&&!inserted){pic='⬜';}
+   if(complete&&c[0]==='ledc')cls+=' glow';
+   if(complete&&c[0]==='mot')pic='<span class="'+(l.effect==='fanrev'?'spinrev':'spin')+'">🌀</span>';
+   if(complete&&c[0]==='buz')cls+=' glow';
+   return `<div class="comp" style="left:${c[1]}%;top:${c[2]}%"><div class="${cls}">${pic}</div><div class="lab">${c[4]}${isLoad&&!inserted?' (খালি)':''}</div></div>`}).join('');
+ let terms=l.terms.map(t=>{const isDone=joined.some(k=>k.split('-').includes(t[0]));return `<button class="term ${t[4]} ${selected===t[0]?'sel':''} ${isDone?'done':''}" style="left:${t[1]}%;top:${t[2]}%" onclick="tapTerm('${t[0]}')" aria-label="${t[5]}">${t[3]}<small>${t[5]}</small></button>`}).join('');
+ let sw=l.switch?`<button class="b${switchOn?1:5}" style="position:absolute;left:44%;top:8%;transform:translateX(-50%);z-index:5" onclick="toggleSwitch()">${switchOn?'🔘 সুইচ চালু':'🔘 সুইচ টিপুন'}</button>`:'';
+ board.innerHTML=`<svg viewBox="0 0 100 56" preserveAspectRatio="none">${wires}</svg>${comps}${terms}${sw}`;
 }
-renderLevels();
+function msg(t,color){const m=document.getElementById('msg');m.innerHTML=`<b style="color:${color||'#17301f'}">${t}</b>`}
+function insertPart(ok){
+ const l=LEVELS[cur];
+ if(!ok){msg('এভাবে না বস। '+l.hint+' আবার বাছুন।','#c62828');document.getElementById('board').classList.add('shake');setTimeout(()=>document.getElementById('board')?.classList.remove('shake'),400);return}
+ inserted=true;document.getElementById('tray').innerHTML='<button class="b1" disabled>✅ বসানো হয়েছে</button>';
+ msg('ভালো হয়েছে! এখন একটা গোল জায়গা টিপুন, তারপর আরেকটা টিপে তার জোড়া লাগান।');draw();checkWin();
+}
+function tapTerm(id){
+ const l=LEVELS[cur];
+ if(!inserted){msg('আগে জিনিসটা বসান বস, তারপর তার লাগান।','#c62828');return}
+ if(selected===null){selected=id;msg('একদিক ধরেছেন। এখন যেখানে তারটা যাবে, সেই গোল জায়গাটা টিপুন।');draw();return}
+ if(selected===id){selected=null;draw();return}
+ const a=selected;selected=null;
+ if(joined.includes(pairKey(a,id))){msg('এই তারটা আগেই লাগানো আছে।');draw();return}
+ if(isNeed(l,a,id)){joined.push(pairKey(a,id));msg('✅ তার জোড়া লেগেছে! '+(joined.length<l.need.length?'আরেকটা তার লাগান।':'সব তার লাগানো শেষ!'));draw();checkWin();}
+ else{msg('এভাবে না বস। '+l.hint+' আবার চেষ্টা করুন।','#c62828');draw();const b=document.getElementById('board');b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);}
+}
+function toggleSwitch(){
+ if(joined.length<LEVELS[cur].need.length){msg('আগে সব তার জোড়া লাগান, তারপর সুইচ টিপুন।','#c62828');return}
+ switchOn=!switchOn;msg(switchOn?'সুইচ চালু!':'সুইচ বন্ধ।');draw();checkWin();
+}
+function checkWin(){
+ const l=LEVELS[cur];
+ if(!levelComplete(l,{inserted,joined,switchOn}))return;
+ if(!done.includes(cur))done.push(cur);
+ localStorage.setItem('elec_done',JSON.stringify(done));renderLevels();draw();
+ msg(l.win+(cur+1<LEVELS.length?' পরের ধাপ খুলে গেছে!':''),'#075e35');
+ if(cur+1<LEVELS.length){const m=document.getElementById('msg');m.innerHTML+=`<br><button class="b1" style="margin-top:10px" onclick="play(${cur+1})">পরের ধাপে যান ▶️</button>`}
+}
+renderLevels();play(done.length<LEVELS.length?Math.min(done.length,LEVELS.length-1):0);
 </script>
 <section id="basic" class="card" hidden><h2>ভোল্ট, অ্যাম্পিয়ার, ওয়াট, ওহম</h2><p><b>ভোল্ট (V)</b> = ধাক্কা, পানির চাপের মতো। ব্যাটারি ১২V মানে ১২ ভোল্ট ধাক্কা।</p><p><b>অ্যাম্পিয়ার (A)</b> = কারেন্ট কতটা যাচ্ছে, পানির স্রোতের মতো। ১০০০ মিলি অ্যাম্পিয়ার (mA) = ১ অ্যাম্পিয়ার।</p><p><b>ওহম (Ω)</b> = বাধা। রেজিস্টর কারেন্ট কমায়। <b>ওয়াট (W)</b> = শক্তি।</p><p><b>সূত্র:</b> V = I × R | I = V ÷ R | R = V ÷ I | P = V × I</p><p>মনে রাখুন: <b>V ভোল্টেজ, I কারেন্ট, R রেজিস্টর, P ওয়াট।</b></p></section>
 <section id="calc" class="card" hidden><h2>LED-এর জন্য রেজিস্টর হিসাব</h2><label>ব্যাটারি কত ভোল্ট?</label><input id="bv" type="number" value="12"><label>LED কত ভোল্ট?</label><input id="lv" type="number" value="5" step="0.1"><label>কারেন্ট কত মিলি অ্যাম্পিয়ার (mA)?</label><input id="ma" type="number" value="20"><button class="b2" style="width:100%" onclick="calc()">হিসাব করুন</button><p class="result" id="out">উদাহরণ: ১২V ব্যাটারি, ৫V LED, ২০mA হলে ৩৫০Ω, বাজারে ৩৯০Ω, হাফ ওয়াট নিরাপদ।</p></section>
