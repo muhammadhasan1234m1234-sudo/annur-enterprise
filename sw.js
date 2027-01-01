@@ -3,7 +3,7 @@
 // থেকে নতুনটা আনে, ইন্টারনেট না থাকলে আগের সেভ করা কপি দেখায়।
 // ভিডিও / range অনুরোধে হাত দেয় না, যাতে ভিডিও আটকে না যায়।
 // আগের sw.js-এর notification-এ টিপ দিলে অ্যাপ খোলার কাজটাও রাখা হয়েছে।
-const CACHE = 'annur-pwa-v117';
+const CACHE = 'annur-pwa-v118';
 self.addEventListener('install', e => { self.skipWaiting() });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())) });
 self.addEventListener('fetch', e => {
