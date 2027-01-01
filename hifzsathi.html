@@ -826,7 +826,7 @@ footer{color:#cdeed8!important}
 <div class="brand"><h1>হিফজসাথী</h1><p>মুখস্থ করুন · ভুল শুধরান · নির্ভুল হোন</p></div>
 <p class="tag">প্রতিটি ভুল ধরা পড়ে, প্রতিটি আয়াত পাকা হয়</p>
 <div class="statbar"><span>⭐ সঠিকতা: <em id="sbAcc">০%</em></span><span>📖 মোট পাঠ: <em id="sbCnt">০</em></span><span>🕒 সময়: <em id="sbTime">০০:০০</em></span></div>
-</header><div class="boss-hero"><svg class="sky" viewBox="0 0 800 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#032d19" opacity=".85"><rect x="30" y="45" width="18" height="75"/><path d="M24 45h30l-15-34z"/><rect x="740" y="45" width="18" height="75"/><path d="M734 45h30l-15-34z"/><rect x="150" y="70" width="14" height="50"/><path d="M145 70h24l-12-28z"/><rect x="635" y="70" width="14" height="50"/><path d="M630 70h24l-12-28z"/><path d="M270 120v-38a130 130 0 0 1 260 0v38z"/><rect x="394" y="6" width="10" height="34"/><circle cx="399" cy="48" r="13"/></g><path d="M660 18a20 20 0 1 0 14 34 24 24 0 1 1-14-34z" fill="#ffe98a"/></svg><img class="logoimg" src="hifz-sathi-logo.png?v=5" alt="হিফজ সাথী লোগো"><h2>হিফজ সাথী</h2><p class="sub">কুরআন মুখস্থের সেরা সাথী</p><p class="boss-hello">Assalamu Alaikum,<b>প্রিয় শিক্ষার্থী!</b></p><div class="boss-ayah"><span class="pill2">আজকের আয়াত</span><div class="ar2">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="boss-rowbtns"><button onclick="document.getElementById('tile1').click();document.getElementById('dock').scrollIntoView({behavior:'smooth'})">▶ পড়া শুনুন</button><button onclick="document.getElementById('tile5').click();document.getElementById('progressPage').scrollIntoView({behavior:'smooth'})">📖 সূরা অগ্রগতি</button></div></div><div class="boss-dash"><div class="dc"><b>🎯 দৈনিক লক্ষ্য</b><p id="bossGoal">০ / ৩ আয়াত</p><div class="boss-bar"><i id="bossGoalBar" style="width:8%"></i></div></div><div class="dc"><b>📖 আপনার অগ্রগতি</b><p id="bossProg">এখনও অনুশীলন শুরু হয়নি</p><p id="bossMistakes">❌ মোট ভুল: ০টি</p><div class="boss-bar"><i id="bossProgBar" style="width:0%"></i></div></div></div><div class="boss-banner" id="bossLeader">🏆 লিডারবোর্ড — কতটুকু আগিয়েছেন: এখনও অনুশীলন শুরু হয়নি</div></div>
+</header><div class="boss-hero"><svg class="sky" viewBox="0 0 800 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#032d19" opacity=".85"><rect x="30" y="45" width="18" height="75"/><path d="M24 45h30l-15-34z"/><rect x="740" y="45" width="18" height="75"/><path d="M734 45h30l-15-34z"/><rect x="150" y="70" width="14" height="50"/><path d="M145 70h24l-12-28z"/><rect x="635" y="70" width="14" height="50"/><path d="M630 70h24l-12-28z"/><path d="M270 120v-38a130 130 0 0 1 260 0v38z"/><rect x="394" y="6" width="10" height="34"/><circle cx="399" cy="48" r="13"/></g><path d="M660 18a20 20 0 1 0 14 34 24 24 0 1 1-14-34z" fill="#ffe98a"/></svg><img class="logoimg" src="hifz-sathi-logo.png?v=5" alt="হিফজ সাথী লোগো"><h2>হিফজ সাথী</h2><p class="sub">কুরআন মুখস্থের সেরা সাথী</p><div class="boss-ayah"><span class="pill2">আজকের আয়াত</span><div class="ar2">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="boss-rowbtns"><button onclick="try{new Audio('https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3').play()}catch(e){}">▶ শুনুন</button><button onclick="document.getElementById('tile5').click();document.getElementById('progressPage').scrollIntoView({behavior:'smooth'})">📖 সূরা অগ্রগতি</button></div></div><div class="boss-dash"><div class="dc"><b>🎯 দৈনিক লক্ষ্য</b><p id="bossGoal">০ / ৩ আয়াত</p><div class="boss-bar"><i id="bossGoalBar" style="width:8%"></i></div></div><div class="dc"><b>📖 আপনার অগ্রগতি</b><p id="bossProg">এখনও অনুশীলন শুরু হয়নি</p><p id="bossMistakes">❌ মোট ভুল: ০টি</p><div class="boss-bar"><i id="bossProgBar" style="width:0%"></i></div></div></div><div class="boss-banner" id="bossLeader">🏆 লিডারবোর্ড — কতটুকু আগিয়েছেন: এখনও অনুশীলন শুরু হয়নি</div></div>
 
 <div id="dock"><div class="dockin">
 <div class="tiles">
@@ -2716,12 +2716,49 @@ document.addEventListener('DOMContentLoaded',function(){
  var hero=document.querySelector('.boss-hero');
  if(hero&&!document.querySelector('.boss-homebtns')){
   var d=document.createElement('div');d.className='boss-homebtns';
-  d.innerHTML='<button id="bhQuran">📖 কুরআন শরীফ পড়ুন</button><button id="bhTarabi">🌙 আজকের তারাবি</button><button id="bhListen">▶ তেলাওয়াত শুনুন</button><button id="bhSettings">⚙ সেটিংস</button>';
+  d.innerHTML='<button id="bhQuran">📖 কুরআন শরীফ পড়ুন</button><button id="bhTarabi">🌙 আজকের তারাবি</button>';
   hero.after(d);
   document.getElementById('bhQuran').onclick=function(){var t=document.getElementById('tile1');if(t)t.click();};
   document.getElementById('bhTarabi').onclick=function(){var b=[].slice.call(document.querySelectorAll('button')).filter(function(x){return x.textContent.includes('তারাবি')})[0];if(b)b.click();};
-  document.getElementById('bhListen').onclick=function(){try{new Audio('https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3').play()}catch(e){}};
-  document.getElementById('bhSettings').onclick=function(){var g=document.getElementById('gearBtn');if(g)g.click();};
+ }
+});
+</script>
+
+<style id="boss-fix3">
+html{background:#0b5d3b!important}
+body{background:linear-gradient(180deg,#1f7a4d 0%,#0b5d3b 55%,#16261d 100%) fixed!important;color:#fff!important;min-height:100vh}
+main,header,.boss-hero,.wrap{background:transparent!important}
+.lantern,.boss-hero .sky,.boss-hello{display:none!important}
+.tiles{display:none!important}
+.boss-hero h2{color:#fff!important;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.boss-hero .sub{color:#f0cf6a!important}
+.boss-ayah,.boss-dash .dc,.boss-banner{background:#fff8ec!important;color:#16261d!important;border:2px solid #c9a227!important}
+.boss-dash .dc p{color:#51655a!important}
+.boss-ayah .ar2{color:#0b5d3b!important}
+.boss-homebtns button{background:#fff8ec!important;color:#0b5d3b!important;border:2px solid #c9a227!important}
+#bossGear{position:fixed;top:12px;right:12px;z-index:60;width:48px;height:48px;border-radius:50%;background:#fff8ec;color:#0b5d3b;border:2px solid #c9a227;font-size:22px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.boss-checkrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.boss-checkrow button{background:#fff8ec;color:#0b5d3b;border:2px solid #c9a227;border-radius:999px;padding:12px 20px;font:900 16px system-ui;cursor:pointer}
+</style>
+<script id="boss-fix3-js">
+document.addEventListener('DOMContentLoaded',function(){
+ var gear=document.createElement('button');gear.id='bossGear';gear.textContent='⚙️';gear.setAttribute('aria-label','সেটিংস');
+ gear.onclick=function(){var g=document.getElementById('gearBtn');if(g)g.click();var sec=document.getElementById('sec7');if(sec)setTimeout(function(){sec.scrollIntoView({behavior:'smooth'})},80);};
+ document.body.appendChild(gear);
+ // bottom nav: mic opens ayah selection + check area; ভুল ও সঠিক opens tile4
+ var nav=document.querySelectorAll('.boss-nav button');
+ nav.forEach(function(b){
+   if(b.classList.contains('mic')){b.onclick=function(){var t=document.getElementById('tile1');if(t)t.click();var d=document.getElementById('dock');if(d)d.scrollIntoView({behavior:'smooth'});};}
+   if(b.textContent.includes('ভুল ও সঠিক')){b.onclick=function(){var t=document.getElementById('tile4');if(t)t.click();var d=document.getElementById('dock');if(d)d.scrollIntoView({behavior:'smooth'});};}
+ });
+ // check row inside dock: তিলাওয়াত যাচাই + লুকিয়ে পড়া
+ var dock=document.querySelector('#dock .dockin');
+ if(dock&&!document.querySelector('.boss-checkrow')){
+   var r=document.createElement('div');r.className='boss-checkrow';
+   r.innerHTML='<button id="bcCheck">🎙 তিলাওয়াত যাচাই</button><button id="bcHide">👁 লুকিয়ে পড়া</button>';
+   dock.insertBefore(r,dock.firstChild);
+   document.getElementById('bcCheck').onclick=function(){var t=document.getElementById('tile3');if(t)t.click();};
+   document.getElementById('bcHide').onclick=function(){var t=document.getElementById('tile2');if(t)t.click();};
  }
 });
 </script>
