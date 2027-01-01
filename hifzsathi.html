@@ -2424,7 +2424,7 @@ init();
   const IDS=['sec1','sec4','sec6','sec7','sec8','sec9','sec10','sec11','sec12'];
   document.addEventListener('click',e=>{
     const t=e.target;
-    if(!t.closest||t.closest('.dd,.tiles,#gearBtn,#teachBtn,#goalBox,datalist,option,#chatOv'))return;
+    if(!t.closest||t.closest('.dd,.tiles,#gearBtn,#teachBtn,#goalBox,datalist,option,#chatOv,.boss-nav,.boss-homebtns,#bossGear,.boss-checkrow,.boss-hero,#progressPage'))return;
     IDS.forEach(id=>{const el=$(id);if(el&&el.style.display!=='none')el.style.display='none'});
   });
 })();
@@ -2441,7 +2441,7 @@ init();
     if(!ids.some(isOpen))return;
     const t=e.target;
     if(ids.some(i=>isOpen(i)&&el(i).contains(t)))return;       // প্যানেলের ভেতরে
-    if(t.closest&&t.closest('#roleGate,#chatOv,#stSheet,#tcBanner,.tile,#gearBtn,#teachBtn,#navHome,#navProgress'))return; // নিজের কাজ আছে এমন বোতাম
+    if(t.closest&&t.closest('#roleGate,#chatOv,#stSheet,#tcBanner,.tile,#gearBtn,#teachBtn,#navHome,#navProgress,.boss-nav,.boss-homebtns,#bossGear,.boss-checkrow,.boss-hero'))return; // নিজের কাজ আছে এমন বোতাম
     e.preventDefault();e.stopPropagation();closeAll();
   },true);
   ['navHome','navProgress'].forEach(id=>{const b=el(id);if(b)b.addEventListener('click',closeAll)});
@@ -2761,6 +2761,44 @@ document.addEventListener('DOMContentLoaded',function(){
    document.getElementById('bcHide').onclick=function(){var t=document.getElementById('tile2');if(t)t.click();};
  }
 });
+</script>
+<style id="boss-fix4">
+html,body{background-color:#e6f4ea!important;background-image:linear-gradient(180deg,#e6f4ea 0%,#e3f1ff 55%,#fff7e0 100%) fixed!important;color:#123524!important}
+.dd:not([style*="none"]),#progressPage[style*="block"]{background:linear-gradient(180deg,#e6f4ea,#e3f1ff 60%,#fff7e0)!important;color:#123524!important;z-index:40!important;padding-bottom:120px!important}
+.boss-nav{z-index:9999!important}
+#bossGear{z-index:9999!important}
+.boss-hero h2{color:#064e2e!important;text-shadow:none!important}
+.boss-hero .sub{color:#8a6d00!important}
+.card,.boss-ayah,.boss-dash .dc{background:#fffdf4!important;color:#123524!important}
+.boss-dash .dc p{color:#245c40!important}
+#dock{background:linear-gradient(180deg,#e6f4ea,#fff7e0)!important}
+</style>
+<script id="boss-fix4-js">
+(function(){
+ function openPanel(id){['sec1','sec4','sec6','sec7','sec9','sec10','sec11','sec12'].forEach(function(x){var e=document.getElementById(x);if(e)e.style.display=(x===id?'block':'none')});
+  var pp=document.getElementById('progressPage');if(pp)pp.style.display='none';
+  var hp=document.getElementById('homePage');if(hp)hp.style.display='grid';
+  var t=document.getElementById(id);if(t)t.scrollTop=0;}
+ function closeAll(){['sec1','sec4','sec6','sec7','sec9','sec10','sec11','sec12'].forEach(function(x){var e=document.getElementById(x);if(e)e.style.display='none'});
+  var pp=document.getElementById('progressPage');if(pp)pp.style.display='none';
+  var hp=document.getElementById('homePage');if(hp)hp.style.display='grid';}
+ function wire(){
+  var nav=document.querySelectorAll('.boss-nav button');
+  nav.forEach(function(b){
+   var txt=b.textContent;
+   if(b.classList.contains('mic'))b.onclick=function(){openPanel('sec1');};
+   else if(txt.includes('ভুল ও সঠিক')||txt.includes('লিডারবোর্ড'))b.onclick=function(){openPanel('sec4');};
+   else if(txt.includes('অগ্রগতি'))b.onclick=function(){closeAll();var pp=document.getElementById('progressPage');if(pp){pp.style.display='block';pp.scrollTop=0;} if(window.showProgress)try{showProgress()}catch(e){}};
+   else if(txt.includes('হোম'))b.onclick=function(){closeAll();window.scrollTo({top:0,behavior:'smooth'});};
+   else if(txt.includes('কুইজ'))b.onclick=function(){var t=document.getElementById('demoBtn')||[].slice.call(document.querySelectorAll('button')).filter(function(x){return /ডেমো|কুইজ/.test(x.textContent)&&!x.closest('.boss-nav')})[0];closeAll();if(t){t.scrollIntoView({behavior:'smooth',block:'center'});t.click();}};
+  });
+  var q=document.getElementById('bhQuran');if(q)q.onclick=function(){openPanel('sec10')};
+  var tr=document.getElementById('bhTarabi');if(tr)tr.onclick=function(){openPanel('sec12')};
+  var bc=document.getElementById('bcCheck');if(bc)bc.onclick=function(){closeAll();var t=document.getElementById('tile3');if(t)t.click();};
+  var bh=document.getElementById('bcHide');if(bh)bh.onclick=function(){var t=document.getElementById('tile2');if(t)t.click();};
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(wire,50)});else setTimeout(wire,50);
+})();
 </script>
 </body>
 </html>
