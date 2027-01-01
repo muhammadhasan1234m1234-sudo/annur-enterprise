@@ -2880,5 +2880,60 @@ body:not([data-view]) #dock,body:not([data-view]) main,body:not([data-view]) foo
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(wire,80)});else setTimeout(wire,80);
 })();
 </script>
+<style id="boss-fix6">
+#bossLeader,.boss-hero~.boss-hero{display:none!important}
+button,.tile,.seg,.trvrow button,.boss-homebtns button,.boss-rowbtns button,.actions button{
+ background:linear-gradient(180deg,#0e7a46,#064e2e)!important;color:#fff!important;
+ border:2px solid #d4af37!important;border-radius:18px!important;
+ font-weight:900!important;box-shadow:0 4px 12px rgba(6,78,46,.35),inset 0 1px 0 rgba(255,255,255,.35)!important;
+ text-shadow:0 1px 2px rgba(0,0,0,.35)}
+button:active{transform:scale(.98)}
+button.secondary,.trvrow button.secondary{background:linear-gradient(180deg,#fffdf4,#eaf5ec)!important;color:#064e2e!important;text-shadow:none}
+.trvrow button.on,.seg.cur{background:linear-gradient(180deg,#f6c915,#d4a017)!important;color:#123524!important;text-shadow:none;outline:none!important}
+#trvBody .seg{justify-content:flex-start;padding:14px 16px!important;font-size:16px}
+#trvBody,#trvBody p,#trvBody summary{color:#123524!important}
+#bcCheck{display:none!important}
+#bcHide{display:inline-flex;align-items:center;gap:10px;padding:14px 26px!important;border-radius:999px!important;font-size:17px}
+#bcHide svg{width:26px;height:26px;stroke:#f6c915;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+hr,.sh,.botbar{border-top-color:transparent!important}
+#dock,main,.card,.dd{border-top:0!important}
+.boss-nav button{background:transparent!important;border:0!important;box-shadow:none!important}
+.boss-nav .mic{background:radial-gradient(circle at 35% 30%,#35d07f,#078a49 75%)!important;border:3px solid #d4af37!important}
+</style>
+<script id="boss-fix6-js">
+(function(){
+ function $(i){return document.getElementById(i)}
+ function wire(){
+  var l=$('bossLeader'); if(l)l.remove();
+  // সূরা অগ্রগতি -> surah/para selection; শুনুন -> selected ayah audio
+  document.querySelectorAll('.boss-rowbtns button').forEach(function(b){
+   if(b.textContent.indexOf('সূরা অগ্রগতি')>=0){b.onclick=function(){var m=document.querySelector('.boss-nav .mic');if(m)m.click();};}
+   if(b.textContent.indexOf('শুনুন')>=0){b.onclick=function(){
+     var lis=$('listen');
+     if(lis&&!lis.disabled){lis.click();}
+     else{try{new Audio('https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3').play()}catch(e){}}
+   };}
+  });
+  // beautiful hide button with eye, no check button
+  var bc=$('bcCheck'); if(bc)bc.remove();
+  var bh=$('bcHide');
+  if(bh){bh.innerHTML='<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/><line x1="4" y1="4" x2="20" y2="20"/></svg> লুকিয়ে পড়ুন';}
+  // after ayah selection save/load (trusted tap) auto-start recitation check
+  var load=$('load');
+  if(load&&!load.dataset.autoCheck){
+   load.dataset.autoCheck='1';
+   load.textContent='💾 সংরক্ষণ করে যাচাই শুরু করুন';
+   load.addEventListener('click',function(e){
+    if(!e.isTrusted)return;
+    setTimeout(function(){
+     var rec=$('record');
+     if(rec&&!rec.disabled){var t=$('tile3');if(t)t.click();}
+    },700);
+   });
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(wire,120)});else setTimeout(wire,120);
+})();
+</script>
 </body>
 </html>
