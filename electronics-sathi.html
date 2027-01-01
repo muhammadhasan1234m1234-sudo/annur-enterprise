@@ -21,6 +21,32 @@
 .current{stroke:#ffd600;stroke-width:.7;stroke-dasharray:2 2;animation:dash .5s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-4}}
 @media(max-width:600px){.board{height:380px}.comp .pic{font-size:48px}.comp .lab{font-size:13px}.term{width:40px;height:40px}}
+
+/* green-gold redesign v2 */
+body{background:radial-gradient(900px 500px at 50% -100px,#0f9d63,transparent),linear-gradient(180deg,#032d1c,#064e31 45%,#043d27);color:#fff8dc;min-height:100vh}
+header{position:relative;background:linear-gradient(180deg,#075c37,#043d27);border-bottom:4px solid #d4af37;padding:18px 14px 22px;box-shadow:0 8px 30px #0008}
+header:before,header:after{content:"🏮";position:absolute;top:8px;font-size:44px;filter:drop-shadow(0 0 12px #ffd54f)}
+header:before{left:14px}header:after{right:14px}
+header a{position:absolute;left:14px;top:74px;float:none;background:linear-gradient(180deg,#0d7a45,#064e31);color:#fff;border:2px solid #d4af37;box-shadow:0 4px 12px #0007}
+header img{width:168px!important;height:168px!important;border-radius:34px!important;border:3px solid #d4af37;box-shadow:0 0 34px #ffd54f88,0 10px 24px #0009}
+header h1{margin:10px 0 2px;font-size:42px;color:#fff;text-shadow:0 3px 0 #8a6d00,0 0 22px #ffd54f66}
+header div{color:#ffe082;font-size:19px;font-weight:700}
+.wrap{max-width:960px;padding:18px 14px 40px}
+.grid{gap:14px}
+button{border:2px solid #d4af37;border-radius:20px;padding:18px 12px;box-shadow:0 6px 16px #0007,inset 0 1px 0 #fff7;transition:transform .15s}
+button:active{transform:scale(.97)}
+.b1,.b2,.b3,.b4,.b5,.b6{background:linear-gradient(180deg,#0d8a4e,#065f38)}
+.card{background:linear-gradient(180deg,#075c37,#05452b);border:3px solid #d4af37;border-radius:26px;color:#fff8dc;box-shadow:0 10px 28px #0008,inset 0 0 0 2px #ffffff14;padding:22px}
+.card h2,.card h3{color:#ffe082}
+input,select{background:#fffdf4;color:#17301f;border:3px solid #d4af37;border-radius:14px;font-weight:700}
+.result{background:#043d27;border:2px solid #ffd54f;color:#ffe082}
+table{background:#fffdf4;color:#17301f;border-radius:14px;overflow:hidden}
+td,th{border-color:#d4af37}
+.board{background:radial-gradient(600px 300px at 50% 0,#0f9d63aa,transparent),linear-gradient(180deg,#075c37,#043d27);border:4px solid #d4af37;box-shadow:inset 0 0 40px #0009}
+.comp .lab{background:#043d27;color:#ffe082;border-color:#d4af37}
+.term{border-color:#ffd54f}
+.warn{background:linear-gradient(180deg,#6d4c00,#4e3600)}
+@media(max-width:600px){header h1{font-size:32px}header img{width:138px!important;height:138px!important}header:before,header:after{font-size:32px}.board{height:400px}}
 </style></head><body>
 <header><a href="./">⬅ হোম</a><img src="electronics-sathi-logo.png" alt="ইলেকট্রনিক্স সাথী লোগো" style="width:130px;height:130px;border-radius:24px"><h1>⚡ ইলেকট্রনিক্স সাথী</h1><div>সহজ বাংলায় কারেন্টের জিনিস শিখুন</div></header><div class="wrap">
 <div class="grid"><button class="b5" onclick="show('game')">🎮 গেমে শিখুন</button><button class="b1" onclick="show('basic')">ভোল্ট, অ্যাম্পিয়ার</button><button class="b2" onclick="show('calc')">LED হিসাব</button><button class="b3" onclick="show('color')">রেজিস্টর রঙ</button><button class="b4" onclick="show('connect')">প্লাস–মাইনাস</button><button class="b5" onclick="show('parts')">জিনিস চিনুন</button><button class="b6" onclick="show('battery')">১২ ভোল্ট ব্যাটারি</button></div>
