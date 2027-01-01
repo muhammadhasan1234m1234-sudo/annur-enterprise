@@ -1,6 +1,6 @@
 {
   "name": "লাইফ ক্লক",
-  "short_name": "লাইফ ক্লক",
+  "short_name": "আমার লাইফ ক্লক",
   "description": "প্রতিদিনের রুটিন আর নামাজের খাতা",
   "start_url": "./life-clock.html",
   "scope": "./life-clock.html",
