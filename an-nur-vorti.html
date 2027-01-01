@@ -3,22 +3,22 @@
 <header><h1>আন-নূর একাডেমি</h1><p>দক্ষ ও অভিজ্ঞ শিক্ষিকা দ্বারা পরিচালিত</p><p>যোগাযোগ: 01611-159580 (হোয়াটসঅ্যাপ)</p></header>
 <div id="queueBox" class="note hidden">আগের ভর্তির ফর্মটি পাঠানো বাকি আছে (ইন্টারনেট ছিল না)। ফর্ম সেভ করা আছে।<button onclick="sendQueued()">এখন পাঠান</button></div>
 <section id="stepForm"><div class="pill">ভর্তি ফর্ম</div><h3>শিক্ষার্থীর তথ্য</h3>
-<label>শিক্ষার্থীর নাম:</label><input id="name" type="text">
-<label>বয়স:</label><input id="age" type="text" inputmode="numeric">
-<label>জেলা / ঠিকানা:</label><input id="address" type="text">
-<label>অভিভাবকের নাম:</label><input id="guardian" type="text">
-<label>মোবাইল / হোয়াটসঅ্যাপ নম্বর:</label><input id="mobile" type="tel" inputmode="tel">
+<label>শিক্ষার্থীর নাম: *</label><input id="name" type="text">
+<label>বয়স: *</label><input id="age" type="text" inputmode="numeric">
+<label>জেলা / ঠিকানা: *</label><input id="address" type="text">
+<label>অভিভাবকের নাম: *</label><input id="guardian" type="text">
+<label>মোবাইল / হোয়াটসঅ্যাপ নম্বর: *</label><input id="mobile" type="tel" inputmode="tel">
 <label>আগে কোথায় পড়েছেন (যদি থাকে):</label><input id="before" type="text">
-<h3>কোর্স নির্বাচন (টিক দিন)</h3><div class="grid" id="courses">
+<h3>কোর্স নির্বাচন (টিক দিন) *</h3><div class="grid" id="courses">
 <label class="tick"><input type="radio" name="course" value="কুরআনুল কারীম নাজেরা" onchange="courseField()">কুরআনুল কারীম নাজেরা</label>
 <label class="tick"><input type="radio" name="course" value="কুরআনুল কারীম হিফজ" onchange="courseField()">কুরআনুল কারীম হিফজ</label>
 <label class="tick"><input type="radio" name="course" value="কুরআনুল কারীম হিফজ রিভিশন" onchange="courseField()">কুরআনুল কারীম হিফজ রিভিশন</label>
 <label class="tick"><input type="radio" name="course" value="দুই বছরের আলেমা কোর্স" onchange="courseField()">দুই বছরের আলেমা কোর্স</label></div>
 <div id="courseExtra" class="hidden"><label id="courseExtraLabel"></label><input id="hifz" type="text"></div>
-<h3>ক্লাসের সময়</h3><div class="grid">
+<h3>ক্লাসের সময় *</h3><div class="grid">
 <label class="tick"><input type="radio" name="hours" value="1">প্রতিদিন ১ ঘণ্টা ক্লাস</label>
 <label class="tick"><input type="radio" name="hours" value="2">প্রতিদিন ২ ঘণ্টা ক্লাস</label></div>
-<label>কোন সময়ে ক্লাস করতে চান:</label><input id="ptime" type="text">
+<label>কোন সময়ে ক্লাস করতে চান: *</label><input id="ptime" type="text">
 <label>আমাদের কথা কোথা থেকে জানলেন:</label><input id="source" type="text">
 <p class="note">ক্লাস: হোয়াটসঅ্যাপে, বিভিন্ন ব্যাচে — সুবিধামতো সময় বেছে নিন</p>
 <input id="annur_hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
@@ -39,6 +39,18 @@ function courseField(){let c=document.querySelector('input[name=course]:checked'
 function go(a,b){document.getElementById(a).classList.add('hidden');document.getElementById(b).classList.remove('hidden');window.scrollTo(0,0)}
 
 function bn2en(s){return String(s==null?'':s).replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d)})}
+function validateData(d){if(!d)return 'আগে ভর্তি ফর্মটি পূরণ করুন।';
+if(String(d.name||'').trim().length<2)return 'শিক্ষার্থীর নাম ঠিক করে লিখুন।';
+var age=bn2en(d.age).replace(/\D/g,'');if(!age||+age<4||+age>100)return 'বয়স ঠিক করে লিখুন — ৪ থেকে ১০০ বছরের মধ্যে বয়স দিন।';
+if(String(d.address||'').trim().length<3)return 'জেলা / ঠিকানা লিখুন।';
+if(String(d.guardian||'').trim().length<2)return 'অভিভাবকের নাম লিখুন।';
+var mob=bn2en(d.mobile).replace(/\D/g,'');if(mob.length==13&&mob.indexOf('880')==0)mob='0'+mob.slice(3);
+if(mob.length!=11||mob.indexOf('01')!=0)return 'মোবাইল নম্বরটি ঠিক করে লিখুন — ১১ সংখ্যার নম্বর দিন (যেমন 01 দিয়ে শুরু)।';
+if(!String(d.course||'').trim())return 'কোর্স নির্বাচন করুন — একটিতে টিক দিন।';
+if(!String(d.hours||'').trim())return 'ক্লাসের সময় নির্বাচন করুন — প্রতিদিন ১ ঘণ্টা নাকি ২ ঘণ্টা, টিক দিন।';
+if(!String(d.ptime||'').trim())return 'কোন সময়ে ক্লাস করতে চান, তা লিখুন।';
+return ''}
+function normalizedMobile(v){var mob=bn2en(v).replace(/\D/g,'');if(mob.length==13&&mob.indexOf('880')==0)mob='0'+mob.slice(3);return mob}
 var formStart=Date.now();
 var DRAFT_FIELDS=['name','age','address','guardian','mobile','before','hifz','ptime','source'];
 function saveDraft(){try{var d={};DRAFT_FIELDS.forEach(function(id){d[id]=document.getElementById(id).value});var c=document.querySelector('input[name=course]:checked');d.course=c?c.value:'';d.hours=hours();localStorage.setItem('annur_vorti_draft',JSON.stringify(d))}catch(e){}}
@@ -47,21 +59,20 @@ function clearDraft(){try{localStorage.removeItem('annur_vorti_draft');localStor
 function hpFilled(){var h=document.getElementById('annur_hp');return !!(h&&h.value)}
 function queueAdmission(){try{localStorage.setItem('annur_vorti_queue',JSON.stringify(saved))}catch(e){}var b=document.getElementById('queueBox');if(b)b.classList.remove('hidden')}
 function queuedAdmission(){try{return JSON.parse(localStorage.getItem('annur_vorti_queue')||'null')}catch(e){return null}}
-async function sendQueued(){var q=queuedAdmission();if(!q)return;if(!navigator.onLine){alert('এখনো ইন্টারনেট নেই। ইন্টারনেট এলে আবার টিপুন। ফর্ম সেভ করা আছে।');return}saved=q;try{var r=await backend(Object.assign({action:'admit'},saved));if(!r||!r.ok)throw new Error('failed');saved.id=r.id;try{localStorage.removeItem('annur_vorti_queue')}catch(e){}clearDraft();var b=document.getElementById('queueBox');if(b)b.classList.add('hidden');showDone()}catch(e){alert('পাঠানো যায়নি। ইন্টারনেট ঠিক করে আবার “এখন পাঠান” টিপুন। ফর্ম সেভ করা আছে।')}}
+async function sendQueued(){var q=queuedAdmission();if(!q)return;var problem=validateData(q);if(problem){try{localStorage.removeItem('annur_vorti_queue')}catch(e){}var qb=document.getElementById('queueBox');if(qb)qb.classList.add('hidden');restoreDraft();alert('সেভ করা ফর্মটি অসম্পূর্ণ: '+problem+' ফর্মটি পূরণ করে আবার সেভ করুন।');return}q.mobile=normalizedMobile(q.mobile);if(!navigator.onLine){alert('এখনো ইন্টারনেট নেই। ইন্টারনেট এলে আবার টিপুন। ফর্ম সেভ করা আছে।');return}saved=q;try{var r=await backend(Object.assign({action:'admit'},saved));if(!r||!r.ok)throw new Error('failed');saved.id=r.id;try{localStorage.removeItem('annur_vorti_queue')}catch(e){}clearDraft();var b=document.getElementById('queueBox');if(b)b.classList.add('hidden');showDone()}catch(e){alert('পাঠানো যায়নি। ইন্টারনেট ঠিক করে আবার “এখন পাঠান” টিপুন। ফর্ম সেভ করা আছে।')}}
 document.addEventListener('input',function(e){if(e.target.id=='age')e.target.value=bn2en(e.target.value).replace(/\D/g,'');if(e.target.id=='mobile')e.target.value=bn2en(e.target.value).replace(/[^0-9+]/g,'');saveDraft()});
 document.addEventListener('change',function(){saveDraft()});
 window.addEventListener('online',function(){if(queuedAdmission())sendQueued()});
 window.addEventListener('DOMContentLoaded',function(){restoreDraft();if(queuedAdmission()){var b=document.getElementById('queueBox');if(b)b.classList.remove('hidden')}});
 function saveForm(){let course=document.querySelector('input[name=course]:checked');let err=document.getElementById('err');
 if(hpFilled()){err.textContent='ফর্মটি আবার খুলে চেষ্টা করুন।';return}
-if(!val('name')||!val('mobile')||!course||!hours()){err.textContent='নাম, মোবাইল নম্বর, কোর্স ও ক্লাসের সময় দিন।';return}
-let mob=bn2en(val('mobile')).replace(/\D/g,'');if(mob.length==13&&mob.indexOf('880')==0)mob='0'+mob.slice(3);
-if(mob.length!=11||mob.indexOf('01')!=0){err.textContent='মোবাইল নম্বরটি ঠিক করে লিখুন — ১১ সংখ্যার নম্বর দিন (যেমন 01 দিয়ে শুরু)।';return}err.textContent='';
-saved={name:val('name'),age:bn2en(val('age')).replace(/\D/g,''),address:val('address'),guardian:val('guardian'),mobile:mob,before:val('before'),course:course.value,hifz:val('hifz'),hours:hours(),ptime:val('ptime'),source:val('source'),date:new Date().toLocaleDateString('bn-BD')};
+let candidate={name:val('name'),age:bn2en(val('age')).replace(/\D/g,''),address:val('address'),guardian:val('guardian'),mobile:val('mobile'),before:val('before'),course:course?course.value:'',hifz:val('hifz'),hours:hours(),ptime:val('ptime'),source:val('source'),date:new Date().toLocaleDateString('bn-BD')};
+let problem=validateData(candidate);if(problem){err.textContent=problem;err.scrollIntoView({block:'center'});return}
+candidate.mobile=normalizedMobile(candidate.mobile);err.textContent='';saved=candidate;
 localStorage.setItem('annur_pending',JSON.stringify(saved));
 document.getElementById('leafletImg2').src=saved.hours=='1'?SMALL:BIG;document.getElementById('leafletTitle2').textContent=saved.hours=='1'?'ছোট লিফলেট':'বড় লিফলেট';
 go('stepForm','stepLeaflet')}
-async function finish(){if(saved&&saved.id){showDone();return}let btn=document.getElementById('finishBtn'),err=document.getElementById('finishErr');if(hpFilled()){err.textContent='ফর্মটি আবার খুলে চেষ্টা করুন।';return}if(Date.now()-formStart<3000){err.textContent='একটু অপেক্ষা করে আবার “ভর্তি শেষ করুন” টিপুন।';return}if(!navigator.onLine){queueAdmission();err.textContent='এখন ইন্টারনেট নেই। ভয় নেই — আপনার ফর্ম সেভ করা আছে। ইন্টারনেট এলে এই পাতা আবার খুলুন, ফর্ম নিজে পাঠানো হবে, অথবা “এখন পাঠান” টিপুন।';return}btn.disabled=true;btn.textContent='পাঠানো হচ্ছে…';err.textContent='';
+async function finish(){if(saved&&saved.id){showDone();return}let btn=document.getElementById('finishBtn'),err=document.getElementById('finishErr');if(hpFilled()){err.textContent='ফর্মটি আবার খুলে চেষ্টা করুন।';return}let problem=validateData(saved);if(problem){err.textContent=problem+' ফর্মে ফিরে ঠিক করে আবার সেভ করুন।';document.getElementById('stepOng').classList.add('hidden');document.getElementById('stepLeaflet').classList.add('hidden');document.getElementById('stepForm').classList.remove('hidden');document.getElementById('err').textContent=problem;window.scrollTo(0,0);return}saved.mobile=normalizedMobile(saved.mobile);if(Date.now()-formStart<3000){err.textContent='একটু অপেক্ষা করে আবার “ভর্তি শেষ করুন” টিপুন।';return}if(!navigator.onLine){queueAdmission();err.textContent='এখন ইন্টারনেট নেই। ভয় নেই — আপনার ফর্ম সেভ করা আছে। ইন্টারনেট এলে এই পাতা আবার খুলুন, ফর্ম নিজে পাঠানো হবে, অথবা “এখন পাঠান” টিপুন।';return}btn.disabled=true;btn.textContent='পাঠানো হচ্ছে…';err.textContent='';
 try{let r=await backend(Object.assign({action:'admit'},saved));if(!r||!r.ok)throw new Error((r&&r.error)||'failed');saved.id=r.id;
 let list=JSON.parse(localStorage.getItem('annur_students')||'[]');list.push(saved);localStorage.setItem('annur_students',JSON.stringify(list));clearDraft();try{localStorage.removeItem('annur_vorti_queue')}catch(e){}
 showDone()}catch(e){err.textContent='ইন্টারনেটে পাঠানো যায়নি। ইন্টারনেট ঠিক করে আবার “ভর্তি শেষ করুন” টিপুন।';btn.disabled=false;btn.textContent='ভর্তি শেষ করুন'}}
