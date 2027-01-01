@@ -5,7 +5,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0f5c40"><link rel="manifest" href="hifzsathi-manifest.webmanifest"><link rel="apple-touch-icon" href="hifz-sathi-logo.png?v=5">
-<title>হিফজসাথী</title><script>try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('hifzsathi-sw.js').catch(function(){})}catch(e){}</script><link rel="icon" type="image/webp" href="hifz-sathi-logo.webp"><meta name="theme-color" content="#0b3d26">
+<title>হিফজসাথী</title><script>try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('hifzsathi-sw.js',{scope:'./hifzsathi.html'}).catch(function(){})}catch(e){}</script><link rel="icon" type="image/webp" href="hifz-sathi-logo.webp"><meta name="theme-color" content="#0b3d26">
 <style>
 :root{--bg:#f4f7f5;--panel:#fff;--ink:#17251f;--muted:#64736b;--green:#147d53;--greenbg:#e7f5ed;--red:#c62828;--redbg:#ffebee;--gold:#946200;--goldbg:#fff2d2;--line:#dce6df;--arabic-size:29px}
 body.dark{--bg:#10171a;--panel:#18222a;--ink:#e6efe9;--muted:#9fb1a8;--greenbg:#16382a;--redbg:#3b1d1f;--goldbg:#3d3213;--line:#2a3a43}
@@ -554,10 +554,10 @@ footer{color:#cdeed8!important}
 <label class="big">সূরা খুঁজুন<input id="search" type="text" placeholder="বাংলা নাম (যেমন: বাকারা), আরবি, ইংরেজি বা নম্বর"></label><p id="searchNoMatch" class="small" role="status" style="display:none;color:#b3261e;font-weight:900;font-size:16px;margin:8px 0">পাওয়া যায়নি — অন্য নাম বা সূরার নম্বর লিখুন।</p>
 <label class="big">সূরা<select id="surah" class="bigsel"><option>লোড হচ্ছে…</option></select></label>
 <div class="row"><label>শুরু আয়াত<input id="start" type="text" inputmode="numeric" pattern="[0-9০-৯]*" autocomplete="off" value="১"></label><label>শেষ আয়াত<input id="end" type="text" inputmode="numeric" pattern="[0-9০-৯]*" autocomplete="off" value="১"></label></div>
-<div class="row"><label>পারা<select id="paraSel"><option value="">—</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option></select></label><label>পৃষ্ঠা (পারার ভেতরে ১–২০)<select id="pageSel"><option value="">—</option></select></label></div>
+<div class="row"><label>পারা<select id="paraSel"><option value="">—</option><option value="1">১</option><option value="2">২</option><option value="3">৩</option><option value="4">৪</option><option value="5">৫</option><option value="6">৬</option><option value="7">৭</option><option value="8">৮</option><option value="9">৯</option><option value="10">১০</option><option value="11">১১</option><option value="12">১২</option><option value="13">১৩</option><option value="14">১৪</option><option value="15">১৫</option><option value="16">১৬</option><option value="17">১৭</option><option value="18">১৮</option><option value="19">১৯</option><option value="20">২০</option><option value="21">২১</option><option value="22">২২</option><option value="23">২৩</option><option value="24">২৪</option><option value="25">২৫</option><option value="26">২৬</option><option value="27">২৭</option><option value="28">২৮</option><option value="29">২৯</option><option value="30">৩০</option></select></label><label>পৃষ্ঠা (পারার ভেতরে ১–২০)<select id="pageSel"><option value="">—</option></select></label></div>
 <p class="small">পারা ও পৃষ্ঠা বাছলে সেই পৃষ্ঠার আয়াত লোড হবে। শুধু সূরা ও আয়াত বাছলে আগের মতোই।</p>
 <div class="actions"><button id="load">আয়াত লোড করুন</button><button type="button" class="tilawat-start" id="tilawatStart2">🎙️ তিলাওয়াত যাচাই শুরু</button></div>
-<p class="small">কুরআনের উসমানী আরবি টেক্সটের উৎস: <a href="https://api.alquran.cloud/v1/quran/quran-uthmani" target="_blank" rel="noopener noreferrer">AlQuran Cloud — Quran Uthmani</a></p>
+<p class="small">প্রথমবার কুরআনের লেখা নামাতে ইন্টারনেট লাগবে; একবার নামলে এই ফোনে/কম্পিউটারে জমা থাকবে, পরের বার ইন্টারনেট ছাড়াও লেখা চলবে, ইনশাআল্লাহ।</p><p class="small">কুরআনের উসমানী আরবি টেক্সটের উৎস: <a href="https://api.alquran.cloud/v1/quran/quran-uthmani" target="_blank" rel="noopener noreferrer">AlQuran Cloud — Quran Uthmani</a></p>
 </section>
 
 <section class="card dd" id="sec6" style="display:none">
@@ -615,7 +615,7 @@ footer{color:#cdeed8!important}
 <label style="margin-top:8px">আজ কী কী পড়বেন (লিখে রাখুন)<textarea id="planIn" rows="3" placeholder="যেমন: ইয়াসীন ১–১০, ফজরের পর"></textarea></label>
 <p class="small" style="margin:10px 0 4px;color:var(--ink);font-weight:700">সতর্কবার্তার সময় (চাপ দিয়ে বাছুন)</p>
 <input id="remTime" type="hidden">
-<div class="timerow"><label>ঘণ্টা (লিখুন বা বাছুন)<input id="remH" type="text" inputmode="numeric" maxlength="2" list="remHL" placeholder="ঘণ্টা" autocomplete="off"></label><datalist id="remHL"><option value="1"><option value="2"><option value="3"><option value="4"><option value="5"><option value="6"><option value="7"><option value="8"><option value="9"><option value="10"><option value="11"><option value="12"></datalist><label>মিনিট (লিখুন বা বাছুন)<input id="remM" type="text" inputmode="numeric" maxlength="2" list="remML" placeholder="মিনিট" autocomplete="off"></label><datalist id="remML"><option value="00"><option value="01"><option value="02"><option value="03"><option value="04"><option value="05"><option value="06"><option value="07"><option value="08"><option value="09"><option value="10"><option value="11"><option value="12"><option value="13"><option value="14"><option value="15"><option value="16"><option value="17"><option value="18"><option value="19"><option value="20"><option value="21"><option value="22"><option value="23"><option value="24"><option value="25"><option value="26"><option value="27"><option value="28"><option value="29"><option value="30"><option value="31"><option value="32"><option value="33"><option value="34"><option value="35"><option value="36"><option value="37"><option value="38"><option value="39"><option value="40"><option value="41"><option value="42"><option value="43"><option value="44"><option value="45"><option value="46"><option value="47"><option value="48"><option value="49"><option value="50"><option value="51"><option value="52"><option value="53"><option value="54"><option value="55"><option value="56"><option value="57"><option value="58"><option value="59"></datalist><div class="apbox" id="remAP"><button type="button" data-v="AM">AM</button><button type="button" data-v="PM">PM</button></div></div>
+<div class="timerow"><label>ঘণ্টা (লিখুন বা বাছুন)<input id="remH" type="text" inputmode="numeric" maxlength="2" list="remHL" placeholder="ঘণ্টা" autocomplete="off"></label><datalist id="remHL"><option value="১"><option value="২"><option value="৩"><option value="৪"><option value="৫"><option value="৬"><option value="৭"><option value="৮"><option value="৯"><option value="১০"><option value="১১"><option value="১২"></datalist><label>মিনিট (লিখুন বা বাছুন)<input id="remM" type="text" inputmode="numeric" maxlength="2" list="remML" placeholder="মিনিট" autocomplete="off"></label><datalist id="remML"><option value="০০"><option value="০১"><option value="০২"><option value="০৩"><option value="০৪"><option value="০৫"><option value="০৬"><option value="০৭"><option value="০৮"><option value="০৯"><option value="১০"><option value="১১"><option value="১২"><option value="১৩"><option value="১৪"><option value="১৫"><option value="১৬"><option value="১৭"><option value="১৮"><option value="১৯"><option value="২০"><option value="২১"><option value="২২"><option value="২৩"><option value="২৪"><option value="২৫"><option value="২৬"><option value="২৭"><option value="২৮"><option value="২৯"><option value="৩০"><option value="৩১"><option value="৩২"><option value="৩৩"><option value="৩৪"><option value="৩৫"><option value="৩৬"><option value="৩৭"><option value="৩৮"><option value="৩৯"><option value="৪০"><option value="৪১"><option value="৪২"><option value="৪৩"><option value="৪৪"><option value="৪৫"><option value="৪৬"><option value="৪৭"><option value="৪৮"><option value="৪৯"><option value="৫০"><option value="৫১"><option value="৫২"><option value="৫৩"><option value="৫৪"><option value="৫৫"><option value="৫৬"><option value="৫৭"><option value="৫৮"><option value="৫৯"></datalist><div class="apbox" id="remAP"><button type="button" data-v="AM">AM</button><button type="button" data-v="PM">PM</button></div></div>
 <div class="actions"><button id="remClr" class="secondary" type="button">সময় মুছুন</button></div>
 <div class="actions"><button id="goalSave">সংরক্ষণ করুন</button></div>
 <p class="small">সময় হলে অ্যাপে সতর্কবার্তা আসবে, ফোন কাঁপবে। অ্যাপের পাতা খোলা থাকতে হবে।</p>
@@ -657,7 +657,7 @@ footer{color:#cdeed8!important}
 <div id="progressBody"></div>
 <div class="actions"><button id="clearHistory" class="secondary">ইতিহাস মুছুন</button></div>
 </section>
-<div class="notice"><b>গুরুত্বপূর্ণ সতর্কতা:</b> এটি অনুশীলন-সহায়ক সংস্করণ। স্পিচ রিকগনিশন কুরআন তিলাওয়াত, হরকত বা মাখরাজ নির্ভুলভাবে চিনতে পারে না, তাই ফলাফল চূড়ান্ত ধর্মীয় যাচাই নয়। যোগ্য কারী বা শিক্ষকের কাছে তিলাওয়াত যাচাই করুন। তাজউইদ যাচাই এই সংস্করণে নেই। ইন্টারনেট সংযোগ আবশ্যক।</div>
+<div class="notice"><b>গুরুত্বপূর্ণ সতর্কতা:</b> এটি অনুশীলন-সহায়ক সংস্করণ। স্পিচ রিকগনিশন কুরআন তিলাওয়াত, হরকত বা মাখরাজ নির্ভুলভাবে চিনতে পারে না, তাই ফলাফল চূড়ান্ত ধর্মীয় যাচাই নয়। যোগ্য কারী বা শিক্ষকের কাছে তিলাওয়াত যাচাই করুন। তাজউইদ যাচাই এই সংস্করণে নেই। প্রথমবার কুরআনের লেখা নামাতে ইন্টারনেট লাগবে; একবার নামলে পরের বার ইন্টারনেট ছাড়াও কুরআনের লেখা পড়া যাবে, ইনশাআল্লাহ। তবে সঠিক তিলাওয়াত শোনা ও মাইক যাচাইয়ে ইন্টারনেট লাগতে পারে।</div>
 </main>
 <footer style="max-width:1050px;margin:0 auto;padding:0 16px 25px;color:var(--muted);font-size:12px">টেক্সট ও অডিও: AlQuran Cloud API (উসমানী রসম, মিশারি আল-আফাসি)</footer>
 
@@ -703,29 +703,71 @@ const BISM_WORDS=['بسم','الله','الرحمن','الرحيم'];
 function setStatus(s){$('status').textContent=s}
 
 // ===== কুরআনের টেক্সট লোড (ক্যাশসহ) =====
+// প্রথমবার ইন্টারনেট থেকে নামিয়ে এই ফোনে/কম্পিউটারে জমা রাখা হয়
+// (localStorage-এ ছোট আকারে + Cache-এ পুরো উত্তর), যাতে পরের বার
+// ইন্টারনেট ছাড়াও কুরআনের লেখা চলে। পুরো কুরআন অ্যাপের ফাইলের ভেতরে
+// বসানো হয়নি: তাতে ফাইল অনেক বড় হয়ে যেত, খুলতে দেরি হতো।
+function packQuran(surahs){
+  return JSON.stringify({v:2,s:surahs.map(x=>[x.number,x.name,x.englishName,
+    x.ayahs.map(a=>[a.number,a.numberInSurah,a.juz,a.page,a.text])])});
+}
+function unpackQuran(raw){
+  try{
+    const d=JSON.parse(raw||'null');
+    const list=Array.isArray(d)?d:(d&&d.v===2&&Array.isArray(d.s)
+      ?d.s.map(x=>({number:x[0],name:x[1],englishName:x[2],
+          ayahs:x[3].map(a=>({number:a[0],numberInSurah:a[1],juz:a[2],page:a[3],text:a[4]}))}))
+      :null);
+    if(list&&list.length===114&&list[0].ayahs&&list[0].ayahs.length&&list[113].ayahs.length)return list;
+  }catch(e){}
+  return null;
+}
 async function init(){
   try{
-    let cached=null;
     store.del('quranCache');
-    for(const ed of [QURAN_ED,'quran-uthmani','quran-simple']){try{cached=JSON.parse(store.get('quranCache_'+ed)||'null')}catch(e){cached=null}if(cached&&cached.length===114)break;cached=null}
-    if(cached&&cached.length===114){quran=cached}
+    const eds=[...new Set([QURAN_ED,'quran-uthmani','quran-simple'])];
+    const local={};
+    for(const ed of eds){const c=unpackQuran(store.get('quranCache_'+ed));if(c)local[ed]=c}
+    if(local[QURAN_ED]){quran=local[QURAN_ED]}
     else{
-      let usedEd=QURAN_ED,r=null;
-      try{r=await fetch(QURAN_TEXT_API)}catch(e){r=null}
-      if((!r||!r.ok)&&QURAN_ED!=='quran-uthmani'){usedEd='quran-uthmani';try{r=await fetch(API+'/quran/quran-uthmani')}catch(e){r=null}}
-      if(!r||!r.ok){
-        // অফলাইন: সার্ভিস ওয়ার্কারের ক্যাশ থেকে কুরআনের টেক্সট
-        let hit=null;
-        if(window.caches){for(const u of [QURAN_TEXT_API,API+'/quran/quran-uthmani',API+'/quran/quran-simple']){hit=await caches.match(u);if(hit)break}}
-        if(!hit)throw Error('API error');
-        r=hit;
+      // বাছাই করা লেখার ধরন জমা নেই: আগে ইন্টারনেট, না পেলে Cache,
+      // তাও না পেলে অন্য ধরনের জমা লেখা (অফলাইনে অন্তত পড়া চলুক)
+      let usedEd=null,r=null;
+      for(const ed of eds){
+        try{r=await fetch(API+'/quran/'+ed)}catch(e){r=null}
+        if(r&&r.ok){usedEd=ed;break}
+        r=null;
       }
-      // প্রথম লোডেই ক্যাশে রেখে দিন, যাতে পরে ইন্টারনেট ছাড়াও চলে
-      try{if(window.caches){const cl=r.clone();caches.open('hifzsathi-quran-v2').then(c=>c.put(API+'/quran/'+usedEd,cl)).catch(()=>{})}}catch(e){}
-      const j=await r.json();
-      if(j.code!==200)throw Error('টেক্সট লোড হয়নি');
-      quran=j.data.surahs;
-      try{store.set('quranCache_'+usedEd,JSON.stringify(quran))}catch(e){}
+      if(!r&&window.caches){
+        for(const ed of eds){
+          try{r=await caches.match(API+'/quran/'+ed)}catch(e){r=null}
+          if(r){usedEd=ed;break}
+        }
+      }
+      if(!r){
+        const other=eds.find(ed=>local[ed]);
+        if(!other)throw Error('offline-first-time');
+        quran=local[other];
+      }else{
+        // জমা রাখা শেষ হওয়ার অপেক্ষা করা হয়, যাতে পাতা বন্ধ করলেও
+        // পরের বার ইন্টারনেট ছাড়া চলে
+        try{
+          if(window.caches){
+            const cl=r.clone();
+            await caches.open('hifzsathi-quran-v2').then(c=>c.put(API+'/quran/'+usedEd,cl));
+          }
+        }catch(e){}
+        const j=await r.json();
+        if(!j||j.code!==200||!j.data||!Array.isArray(j.data.surahs)||j.data.surahs.length!==114)
+          throw Error('টেক্সট লোড হয়নি');
+        quran=j.data.surahs;
+        try{
+          const packed=packQuran(quran);
+          store.set('quranCache_'+usedEd,packed);
+          if(store.get('quranCache_'+usedEd)!==packed)store.del('quranCache_'+usedEd);
+        }catch(e){}
+        try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+      }
     }
     // API প্রতিটি সূরার আয়াতসংখ্যা আলাদা দেয় না, তাই নিজেরা গুনে নিই
     quran.forEach(s=>{s.numberOfAyahs=s.ayahs.length});
@@ -748,17 +790,19 @@ async function init(){
         const n=quran[Number(sv.s)-1].numberOfAyahs;
         $('surah').value=String(sv.s);
         const a0=Math.min(Math.max(1,Number(sv.a)||1),n);
-        $('start').value=a0;$('end').value=Math.min(Math.max(a0,Number(sv.b)||n),n);
+        $('start').value=bnd(a0);$('end').value=bnd(Math.min(Math.max(a0,Number(sv.b)||n),n));
       }else{
         $('surah').value='1';
-        $('end').value=quran[0].numberOfAyahs;
+        $('end').value=bnd(quran[0].numberOfAyahs);
       }
     }
     $('engine').value='browser';store.del('engine');store.del('api'+'key');store.del('openai'+'Key');
     setStatus('কুরআনের টেক্সট লোড হয়েছে। সূরা ও আয়াত নির্বাচন করুন।');
     $('load').click();
   }catch(e){
-    setStatus('কুরআনের ডেটা লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে পৃষ্ঠা রিফ্রেশ করুন।');
+    const msg='প্রথমবার কুরআনের লেখা নামাতে ইন্টারনেট লাগবে। ইন্টারনেট চালু করে এই পাতাটি আবার খুলুন। একবার নামলে লেখা এই ফোনে/কম্পিউটারে জমা থাকবে, পরের বার ইন্টারনেট ছাড়াও কুরআনের লেখা চলবে, ইনশাআল্লাহ।';
+    setStatus(msg);
+    try{$('verses').innerHTML='<p class="small">'+msg+'</p>'}catch(_){}
   }
 }
 
@@ -769,7 +813,7 @@ function fillSurahList(q){
   const list=quran.filter(s=>!q||String(s.number)===q||(nq&&normalize(s.name).includes(nq))||(pq&&plain(s.englishName).includes(pq))||(bq&&bnk(BN[s.number-1]).includes(bq)));
   const previous=$('surah').value;
   const nm=$('searchNoMatch');if(nm)nm.style.display=(q&&!list.length)?'block':'none';
-  $('surah').innerHTML=list.length?list.map(s=>`<option value="${s.number}">${s.number}. ${bnName(s.number)} — ${escapeHtml(s.name)} (${s.numberOfAyahs})</option>`).join(''):'<option value="">পাওয়া যায়নি</option>';
+  $('surah').innerHTML=list.length?list.map(s=>`<option value="${s.number}">${bnd(s.number)}. ${bnName(s.number)} — ${escapeHtml(s.name)} (${bnd(s.numberOfAyahs)})</option>`).join(''):'<option value="">পাওয়া যায়নি</option>';
   if(list.some(s=>String(s.number)===previous))$('surah').value=previous;
   // নির্বাচিত সূরা বদলে গেলে আয়াতের সীমাও হালনাগাদ হবে
   if($('surah').value!==previous)$('surah').dispatchEvent(new Event('change'));
@@ -807,7 +851,7 @@ function renderVerses(){
       ?sp.text.split(/\s+/).filter(Boolean).map((w,k)=>`<span class="word ${k<hintCount?'hint':''}">${k<hintCount?escapeHtml(w):'•••'}</span>`).join(' ')
       :escapeHtml(sp.text);
     const bism=sp.bism?`<div class="small"><span class="pill">বিসমিল্লাহ — যাচাইয়ে ধরা হয় না</span></div><div class="arabic" style="font-size:calc(var(--arabic-size)*.8)">${hidden?'•••':escapeHtml(sp.bism)}</div>`:'';
-    return `<div class="verse" id="verse${i}">${bism}<span class="pill">আয়াত ${v.numberInSurah}</span><span class="arabic">${body}</span></div>`;
+    return `<div class="verse" id="verse${i}">${bism}<span class="pill">আয়াত ${bnd(v.numberInSurah)}</span><span class="arabic">${body}</span></div>`;
   }).join('');
 }
 
@@ -818,19 +862,19 @@ $('load').onclick=()=>{
   let a=Math.max(1,numVal('start')||1);
   let b=Math.min(s.numberOfAyahs,numVal('end')||a);
   if(a>b||a>s.numberOfAyahs){setStatus('আয়াতের সীমা সঠিক নয়।');return}
-  $('start').value=a;$('end').value=b;
+  $('start').value=bnd(a);$('end').value=bnd(b);
   selected=s.ayahs.filter(x=>x.numberInSurah>=a&&x.numberInSurah<=b);
   {let w=0,cut=selected.length;for(let i=0;i<selected.length;i++){w+=cleanAyahText(s,selected[i]).split(/\s+/).filter(Boolean).length;if(w>1500&&i>0){cut=i;break}}
-   if(cut<selected.length){selected=selected.slice(0,cut);b=selected[cut-1].numberInSurah;$('end').value=b;window._capMsg=' (একবারে সর্বোচ্চ ১৫০০ শব্দ; তাই শেষ আয়াত '+bnd(b)+' করা হয়েছে)'}else window._capMsg=''}
+   if(cut<selected.length){selected=selected.slice(0,cut);b=selected[cut-1].numberInSurah;$('end').value=bnd(b);window._capMsg=' (একবারে সর্বোচ্চ ১৫০০ শব্দ; তাই শেষ আয়াত '+bnd(b)+' করা হয়েছে)'}else window._capMsg=''}
   currentSurah=s.number;hintCount=0;
   try{store.set('hifzSel',JSON.stringify({s:s.number,a:a,b:b}))}catch(e){}
   renderVerses();
   ['listen','record','hintBtn'].forEach(id=>$(id).disabled=false);
   $('result').style.display='none';
   $('repeatWrong').disabled=true;
-  setStatus(`সূরা ${bnName(s.number)} থেকে ${a}–${b} নম্বর আয়াত প্রস্তুত।`+(window._capMsg||''));
+  setStatus(`সূরা ${bnName(s.number)} থেকে ${bnd(a)}–${bnd(b)} নম্বর আয়াত প্রস্তুত।`+(window._capMsg||''));
 };
-$('surah').addEventListener('change',()=>{const s=getSurah();if(s){$('start').value=1;$('end').value=s.numberOfAyahs}});
+$('surah').addEventListener('change',()=>{const s=getSurah();if(s){$('start').value=bnd(1);$('end').value=bnd(s.numberOfAyahs)}});
 $('search').addEventListener('input',e=>fillSurahList(e.target.value));
 $('hide').onchange=()=>{hintCount=0;if(selected.length)renderVerses()};
 $('hintBtn').onclick=()=>{hintCount++;renderVerses()};
@@ -871,7 +915,7 @@ function onEnd(){
     playIndex=nx;highlightPlaying(nx);
     audio.defaultPlaybackRate=rate;audio.playbackRate=rate;
     const p=audio.play();if(p&&p.catch)p.catch(()=>playAyah(nx));
-    setStatus(`আয়াত ${selected[nx].numberInSurah} বাজছে (${QNAME[curEd]})।`);
+    setStatus(`আয়াত ${bnd(selected[nx].numberInSurah)} বাজছে (${QNAME[curEd]})।`);
     prefetchNext(nx,playTok);
   }else playAyah(nx);
 }
@@ -890,7 +934,7 @@ async function playAyah(i){
     try{const u=await ayahUrl(ed,num);if(!isPlaying||tok!==playTok)return;await tryPlay(u);ok=true;used=ed;break}catch(e1){}
     try{await tryPlay('https://cdn.islamic.network/quran/audio/128/'+ed+'/'+num+'.mp3');ok=true;used=ed;break}catch(e2){}
   }
-  if(ok){curEd=used;setStatus(`আয়াত ${selected[i].numberInSurah} বাজছে (${QNAME[used]})।`);prefetchNext(i,tok)}
+  if(ok){curEd=used;setStatus(`আয়াত ${bnd(selected[i].numberInSurah)} বাজছে (${QNAME[used]})।`);prefetchNext(i,tok)}
   else{isPlaying=false;setStatus('অডিও চালানো যায়নি। ইন্টারনেট, ফোনের ভলিউম ও সাইলেন্ট মোড দেখে আবার চাপুন।')}
 }
 // ===== শুরুতে: আউযুবিল্লাহ, তারপর বিসমিল্লাহ (সুদাইসের), তারপর আয়াত =====
@@ -1190,7 +1234,7 @@ function startBrowserSR(){
   recognition.lang=window._srLangOv||store.get('srLang')||'ar-SA';recognition.continuous=window._srCont!==false;recognition.interimResults=true;recognition.maxAlternatives=5;
   {const C=window._srC=window._srC||{start:0,audio:0,sound:0,speech:0,result:0,words:0,error:'',end:0,stage:0,t0:0};
    const rl=()=>(window._srLangOv||store.get('srLang')||'ar-SA');
-   const up=()=>{const d=$('srDiag');if(d)d.textContent='ইঞ্জিন: '+rl()+(window._srCont===false?' (থেমে-থেমে)':'')+' · শুরু '+C.start+' · আওয়াজ '+C.sound+' · লেখা '+C.result+(C.error?' · ত্রুটি '+C.error:'')};
+   const up=()=>{const d=$('srDiag');if(d)d.textContent='ইঞ্জিন: '+rl()+(window._srCont===false?' (থেমে-থেমে)':'')+' · শুরু '+bnd(C.start)+' · আওয়াজ '+bnd(C.sound)+' · লেখা '+bnd(C.result)+(C.error?' · ত্রুটি '+C.error:'')};
    const RR=recognition;const R={addEventListener:(n,f)=>{try{if(RR.addEventListener)RR.addEventListener(n,f)}catch(_){}}};
    R.addEventListener('start',()=>{C.start++;up()});
    R.addEventListener('audiostart',()=>{C.audio++;up()});
@@ -1328,7 +1372,7 @@ function firstProblemAyah(){
 }
 $('repeatWrong').onclick=()=>{
   const a=firstProblemAyah();if(!a)return;
-  $('start').value=a;$('load').click();beginRecording();
+  $('start').value=bnd(a);$('load').click();beginRecording();
 };
 
 function finishRecording(msg){
@@ -1646,7 +1690,7 @@ function paintVerses(s,verses,byRef){
       return `<span class="word ${c}">${show?escapeHtml(it.w):'•••'}</span>`;
     }).join(' ');
     const bism=sp.bism?`<div class="small"><span class="pill">বিসমিল্লাহ — যাচাইয়ে ধরা হয় না</span></div><div class="arabic" style="font-size:calc(var(--arabic-size)*.8)">${hidden?'•••':escapeHtml(sp.bism)}</div>`:'';
-    return `<div class="verse" id="verse${i}">${bism}<span class="pill">আয়াত ${v.numberInSurah}</span><span class="arabic">${body}</span></div>`;
+    return `<div class="verse" id="verse${i}">${bism}<span class="pill">আয়াত ${bnd(v.numberInSurah)}</span><span class="arabic">${body}</span></div>`;
   }).join('');
 }
 // ===== ফলাফল দেখানো =====
@@ -1677,14 +1721,14 @@ function showResult(options={}){
     }).join(' ');
     const st=bad?'bad':good?'ok':'';
     if(bad)nBadAy++;else if(good)nOkAy++;
-    return `<div class="vrow ${st}"><span class="vpill ${st}">আয়াত ${v.numberInSurah}</span><div class="arabic vtext">${spans}</div></div>`;
+    return `<div class="vrow ${st}"><span class="vpill ${st}">আয়াত ${bnd(v.numberInSurah)}</span><div class="arabic vtext">${spans}</div></div>`;
   }).join('')+(extras.length?`<p style="direction:rtl;color:var(--gold)">অতিরিক্ত শনাক্ত শব্দ: ${extras.map(escapeHtml).join(' ، ')}</p>`:'');
   const c=t=>ops.filter(o=>o.type===t).length;
   const correct=c('correct'),near=c('near'),wrong=c('wrong'),missing=c('missing'),skipped=c('skipped'),pending=c('pending');
   const total=Math.max(1,ref.length-skipped-pending);
   const pct=Math.min(100,Math.round((correct+near*0.7)/(total+extras.length)*100));
-  try{$('resDate').textContent='📅 '+new Date().toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}catch(e){}
-  $('score').textContent=(live?'এখন পর্যন্ত ':'')+'নির্ভুলতা: '+pct+'%';
+  try{$('resDate').textContent='📅 '+bnd(new Date().toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}catch(e){}
+  $('score').textContent=(live?'এখন পর্যন্ত ':'')+'নির্ভুলতা: '+bnd(pct)+'%';
   $('summary').innerHTML=`<p class="aysum">সঠিক আয়াত: <b>${bnd(nOkAy)}টি</b> · ভুল আয়াত: <b>${bnd(nBadAy)}টি</b></p>`+
     (!live&&extras.length?'<p class="small">আপনি অতিরিক্ত শব্দ বলেছেন।</p>':'');
   $('heard').textContent=heardText||'কোনো বক্তব্য শনাক্ত হয়নি।';
@@ -1711,12 +1755,12 @@ function showProgress(){
   if(!h.length){$('progressBody').innerHTML='<p class="small">এখনও কোনো অনুশীলনের ফলাফল সংরক্ষিত নেই।</p>';return}
   const bySurah={};
   h.forEach(x=>{(bySurah[x.name]=bySurah[x.name]||[]).push(x.score)});
-  const rows=Object.entries(bySurah).map(([n,a])=>`<tr><td>${escapeHtml(n)}</td><td>${a.length}</td><td>${Math.round(a.reduce((x,y)=>x+y,0)/a.length)}%</td><td>${Math.max(...a)}%</td></tr>`).join('');
+  const rows=Object.entries(bySurah).map(([n,a])=>`<tr><td>${escapeHtml(n)}</td><td>${bnd(a.length)}</td><td>${bnd(Math.round(a.reduce((x,y)=>x+y,0)/a.length))}%</td><td>${bnd(Math.max(...a))}%</td></tr>`).join('');
   const freq={};
   h.forEach(x=>(x.wrongWords||[]).forEach(w=>freq[w]=(freq[w]||0)+1));
-  const top=Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,15).map(([w,n])=>`<span class="pill red" style="font-size:16px">${escapeHtml(w)} × ${n}</span>`).join('');
-  const totalWrong=h.reduce((a,x)=>a+(x.wrongWords||[]).length,0);const avgAll=Math.round(h.reduce((a,x)=>a+(Number(x.score)||0),0)/h.length);const recent=h.slice(-10).reverse().map(x=>`<tr><td>${new Date(x.date).toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long'})}</td><td>${escapeHtml(x.name)} (${Number(x.from)}–${Number(x.to)})</td><td>${Number(x.score)}%</td><td>${(x.wrongWords||[]).length}টি</td></tr>`).join('');
-  $('progressBody').innerHTML=`<p class="result">🏆 কতটুকু আগিয়েছেন: গড় সঠিকতা ${avgAll}% · মোট অনুশীলন ${h.length}বার · ❌ মোট ভুল ${totalWrong}টি</p><h3 style="font-size:15px">সূরা অনুযায়ী গড় স্কোর</h3><table><tr><th>সূরা</th><th>চেষ্টা</th><th>গড়</th><th>সর্বোচ্চ</th></tr>${rows}</table><h3 style="font-size:15px;margin-top:18px">ঘন ঘন ভুল হওয়া শব্দ</h3><div class="arabic" style="font-size:20px">${top||'<span class="small">কোনো ভুল শব্দ নেই।</span>'}</div><h3 style="font-size:15px;margin-top:18px">সাম্প্রতিক অনুশীলন</h3><table><tr><th>তারিখ</th><th>অংশ</th><th>স্কোর</th><th>ভুল</th></tr>${recent}</table>`;
+  const top=Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,15).map(([w,n])=>`<span class="pill red" style="font-size:16px">${escapeHtml(w)} × ${bnd(n)}</span>`).join('');
+  const totalWrong=h.reduce((a,x)=>a+(x.wrongWords||[]).length,0);const avgAll=Math.round(h.reduce((a,x)=>a+(Number(x.score)||0),0)/h.length);const recent=h.slice(-10).reverse().map(x=>`<tr><td>${bnd(new Date(x.date).toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long'}))}</td><td>${escapeHtml(x.name)} (${bnd(Number(x.from))}–${bnd(Number(x.to))})</td><td>${bnd(Number(x.score))}%</td><td>${bnd((x.wrongWords||[]).length)}টি</td></tr>`).join('');
+  $('progressBody').innerHTML=`<p class="result">🏆 কতটুকু আগিয়েছেন: গড় সঠিকতা ${bnd(avgAll)}% · মোট অনুশীলন ${bnd(h.length)}বার · ❌ মোট ভুল ${bnd(totalWrong)}টি</p><h3 style="font-size:15px">সূরা অনুযায়ী গড় স্কোর</h3><table><tr><th>সূরা</th><th>চেষ্টা</th><th>গড়</th><th>সর্বোচ্চ</th></tr>${rows}</table><h3 style="font-size:15px;margin-top:18px">ঘন ঘন ভুল হওয়া শব্দ</h3><div class="arabic" style="font-size:20px">${top||'<span class="small">কোনো ভুল শব্দ নেই।</span>'}</div><h3 style="font-size:15px;margin-top:18px">সাম্প্রতিক অনুশীলন</h3><table><tr><th>তারিখ</th><th>অংশ</th><th>স্কোর</th><th>ভুল</th></tr>${recent}</table>`;
 }
 $('clearHistory').onclick=()=>{if(confirm('সব ইতিহাস মুছে ফেলবেন?')){store.del('hifzHistory');showProgress()}};
 
@@ -1823,7 +1867,8 @@ init();
 <script>
 (function(){
   const g=()=>Number(store.get('hifzGoal'))||5;
-  $('goalIn').value=g();$('planIn').value=store.get('hifzPlan')||'';$('remTime').value=store.get('hifzRem')||'';
+  const bd=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+  $('goalIn').value=bd(g());$('planIn').value=store.get('hifzPlan')||'';$('remTime').value=store.get('hifzRem')||'';
   $('goalSave').onclick=()=>{
     const n=Math.floor(Number(engNum($('goalIn').value)));if(n>=1&&n<=500)store.set('hifzGoal',String(n));
     store.set('hifzPlan',$('planIn').value.trim());store.set('hifzRem',$('remTime').value);
@@ -1833,7 +1878,6 @@ init();
   const dark=()=>document.body.classList.contains('dark');
   $('modeSel').value=dark()?'dark':'light';
   $('modeSel').onchange=()=>{document.body.classList.toggle('dark',$('modeSel').value==='dark');store.set('dark',$('modeSel').value==='dark'?'1':'0')};
-  const bd=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
   const fs=Number(store.get('hifzFs'))||29;
   $('fontsize').value=fs;document.documentElement.style.setProperty('--arabic-size',fs+'px');$('fsval').textContent=bd(fs);
   $('fontsize').addEventListener('input',e=>{$('fsval').textContent=bd(e.target.value);store.set('hifzFs',e.target.value)});
@@ -1915,7 +1959,7 @@ init();
   function setAP(v){ra.dataset.v=v||'';[...ra.children].forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
   [...ra.children].forEach(b=>b.onclick=()=>{setAP(b.dataset.v);remSync()});
   rh.oninput=remSync;rm.oninput=remSync;rh.onchange=remSync;rm.onchange=remSync;
-  (function(){const t=store.get('hifzRem');if(!t)return;const [H,M]=t.split(':').map(Number);rh.value=String(H%12||12);rm.value=String(M);setAP(H>=12?'PM':'AM');remSync()})();
+  (function(){const t=store.get('hifzRem');if(!t)return;const [H,M]=t.split(':').map(Number);rh.value=bd(H%12||12);rm.value=bd(String(M).padStart(2,'0'));setAP(H>=12?'PM':'AM');remSync()})();
   $('remClr').onclick=()=>{rh.value='';rm.value='';setAP('');$('remTime').value='';store.set('hifzRem','');setStatus('সতর্কবার্তার সময় মুছে গেছে।')};
   function fillPara(el,empty){el.innerHTML=(empty?'<option value="">—</option>':'')+Array.from({length:30},(_,i)=>`<option value="${i+1}">${bd(i+1)}</option>`).join('')}
   function fillPage(pe,pa,empty){
@@ -1938,7 +1982,7 @@ init();
       }
       if(!sn){setStatus('এই পৃষ্ঠা পাওয়া যায়নি।');return}
       $('search').value='';try{fillSurahList('')}catch(_){}
-      $('surah').value=String(sn);$('start').value=a1;$('end').value=a2;
+      $('surah').value=String(sn);$('start').value=bnd(a1);$('end').value=bnd(a2);
       const r=origLoad.call(this,e);
       setTimeout(()=>setStatus('পারা '+bd($('paraSel').value)+', পৃষ্ঠা '+bd($('pageSel').value)+' লোড হয়েছে (সূরা '+bnName(sn)+', আয়াত '+bd(a1)+'–'+bd(a2)+').'),50);
       return r;
@@ -1965,7 +2009,7 @@ init();
     $('rdTitle').textContent='পারা '+bd(j)+' · পৃষ্ঠা '+bd(abs-jS(j)+1);
     $('rdTitle2').textContent='পারা '+bd(j)+'\nপৃষ্ঠা '+bd(abs-jS(j)+1);$('rdTitle2').style.whiteSpace='pre-line';
     $('rdPrev2').disabled=abs<=1;$('rdNext2').disabled=abs>=604;$('rdPrev').disabled=abs<=1;$('rdNext').disabled=abs>=604;
-    $('rdPara').value=String(j);$('rdPage').max=jLen(j);$('rdPage').value=String(abs-jS(j)+1);
+    $('rdPara').value=bd(j);$('rdPage').max=jLen(j);$('rdPage').value=bd(abs-jS(j)+1);
     $('readerCard').style.display='block';document.body.classList.add('reading');
     $('readerCard').scrollIntoView({behavior:'smooth',block:'start'});
   }
@@ -2144,7 +2188,7 @@ init();
   function loadSeg(i,closePanel){
     const g=segList[i];if(!g)return;
     curIdx=i;
-    $('surah').value=String(g.s);$('start').value=g.a;$('end').value=g.b;
+    $('surah').value=String(g.s);$('start').value=bd(g.a);$('end').value=bd(g.b);
     $('load').click();
     const nx=$('trvNext');
     nx.style.display='block';
@@ -2169,7 +2213,7 @@ init();
     try{
       document.querySelectorAll('.dd').forEach(e=>e.style.display='none');
       if(recordingActive)$('stop').click();
-      $('surah').value='1';$('start').value=1;$('end').value=7;$('load').click();
+      $('surah').value='1';$('start').value='১';$('end').value='৭';$('load').click();
       const keepMode=$('fixMode').value;$('fixMode').value='cue';
       recordingActive=true;recordingFinished=false;stopRequested=false;baseText='';sessionText='';heardText='';
       lastSpokenFeedback='';lastProblemKey='';resetCues();
@@ -2583,7 +2627,7 @@ hr,.sh,.botbar{border-top-color:transparent!important}
   while(opts.length<4){var n=1+Math.floor(Math.random()*114);if(opts.indexOf(n)<0)opts.push(n)}
   shuffle(opts);quizAnswer=s.number;
   var nameOf=function(n){try{return bnName(n)}catch(e){return 'সূরা '+bd(n)}};
-  body.innerHTML='<b>প্রশ্ন '+(quizTotal+1)+':</b> এই আয়াতটি কোন সূরার?'
+  body.innerHTML='<b>প্রশ্ন '+bd(quizTotal+1)+':</b> এই আয়াতটি কোন সূরার?'
     +'<div class="q-ar">'+ay.text.replace(/</g,'&lt;')+'</div>'
     +'<div class="q-opts">'+opts.map(function(n){return '<button type="button" class="q-opt" data-n="'+n+'">সূরা '+bd(n)+' — '+nameOf(n)+'</button>'}).join('')+'</div>'
     +'<p class="q-msg" role="status"></p>'
