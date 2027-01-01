@@ -3,6 +3,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>দ্বীন সাথী — দ্বীনের পথে প্রতিদিনের সাথী</title>
 <link rel="icon" href="deen-sathi-logo.png?v=5">
+<link rel="manifest" href="deen-sathi-manifest.webmanifest">
+<link rel="apple-touch-icon" href="deen-sathi-logo.png?v=5">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#035233">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -83,7 +87,39 @@ footer{color:#cdeed8!important}
 .boss-rowbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
 .boss-banner{border:2px solid #e8c33a;border-radius:999px;padding:13px 18px;margin:12px 0;font-weight:900;background:rgba(3,48,27,.9)}
 .grid{display:none!important}.boss-rowbtns button{padding:13px 22px;font-size:16px}
-</style></head><body>
+</style>
+<style id="deen-beauty">
+body{font-family:"Hind Siliguri",system-ui,"Noto Sans Bengali",sans-serif!important}
+.ar,.boss-ayah .ar2,.letters div{font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif!important}
+@keyframes deenFadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes deenPop{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
+@keyframes deenGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,216,61,.0)}50%{box-shadow:0 0 18px 2px rgba(255,216,61,.45)}}
+@keyframes deenFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.panel .box{animation:deenFadeUp .45s ease both}
+.panel .box h2{color:#ffd83d!important;text-align:center;padding-bottom:10px;border-bottom:2px solid rgba(232,195,58,.55);text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.boss-tiles button,.boss-rowbtns button,.card{transition:transform .18s ease,box-shadow .18s ease;animation:deenFadeUp .5s ease both}
+.boss-tiles button:nth-child(2){animation-delay:.05s}.boss-tiles button:nth-child(3){animation-delay:.1s}
+.boss-tiles button:nth-child(4){animation-delay:.15s}.boss-tiles button:nth-child(5){animation-delay:.2s}.boss-tiles button:nth-child(6){animation-delay:.25s}
+.boss-tiles button:hover,.boss-rowbtns button:hover,.card:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 16px 32px rgba(0,0,0,.4),0 0 16px rgba(255,216,61,.35)!important}
+.boss-tiles button:active,.btn:active{transform:scale(.96)}
+.boss-hero .logoimg{animation:deenFloat 4s ease-in-out infinite}
+.row{border-radius:14px;padding:12px 10px;margin:4px 0;background:rgba(255,255,255,.06)}
+.row.next{background:linear-gradient(135deg,rgba(255,216,61,.28),rgba(18,160,94,.35))!important;border:1.5px solid #ffd83d;color:#fff!important;animation:deenGlow 2.2s ease-in-out infinite}
+.dua{background:rgba(255,255,255,.07);border:1.5px solid rgba(232,195,58,.45)!important;border-radius:18px;padding:14px 16px;margin:10px 0;animation:deenFadeUp .4s ease both}
+.dua b{color:#ffd83d}
+.letters div{transition:transform .15s ease,background .15s ease}
+.letters div:hover{transform:translateY(-4px) scale(1.06);background:rgba(255,216,61,.22)!important}
+.count{color:#ffd83d;text-shadow:0 4px 14px rgba(0,0,0,.4)}
+.count.pop{animation:deenPop .25s ease}
+.big{box-shadow:0 14px 30px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,230,140,.6)!important}
+.zbar{height:14px;background:rgba(255,255,255,.18);border:1.5px solid rgba(232,195,58,.6);border-radius:99px;overflow:hidden;margin:10px 0}
+.zbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#37e08a,#ffd83d);border-radius:99px;transition:width .25s ease}
+.ztarget{text-align:center;font-weight:900;color:#ffe98a;font-size:19px}
+.err{background:rgba(220,38,38,.25)!important;border:1.5px solid #fca5a5;color:#fff!important}
+.boss-nav button.active{color:#ffd83d!important}
+@media(max-width:560px){.boss-tiles{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head><body>
 
 <div class="boss-hero"><svg class="sky" viewBox="0 0 800 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#032d19" opacity=".85"><rect x="30" y="45" width="18" height="75"/><path d="M24 45h30l-15-34z"/><rect x="740" y="45" width="18" height="75"/><path d="M734 45h30l-15-34z"/><rect x="150" y="70" width="14" height="50"/><path d="M145 70h24l-12-28z"/><rect x="635" y="70" width="14" height="50"/><path d="M630 70h24l-12-28z"/><path d="M270 120v-38a130 130 0 0 1 260 0v38z"/><rect x="394" y="6" width="10" height="34"/><circle cx="399" cy="48" r="13"/></g><path d="M660 18a20 20 0 1 0 14 34 24 24 0 1 1-14-34z" fill="#ffe98a"/></svg><img class="logoimg" src="deen-sathi-logo.png?v=5" alt="দ্বীন সাথী লোগো"><h2>দ্বীন সাথী</h2><p class="sub">দ্বীনের পথে প্রতিদিনের সাথী</p><div class="boss-amal"><span class="pill2">আজকের আমল</span><b>পাঁচ ওয়াক্ত নামাজ আদায় করুন</b><p>“নামাজই সফলতার চাবিকাঠি”</p></div>
 <div class="boss-tiles">
@@ -111,6 +147,7 @@ sections.forEach(function(s){
  b.innerHTML='<div class="i">'+s.i+'</div><div class="n">'+s.n+'</div><div class="d">'+s.d+'</div>';
  b.onclick=function(){openSec(s.id);};grid.appendChild(b);});
 function show(html){box.innerHTML=html;panel.style.display="block";panel.scrollIntoView({behavior:"smooth"});}
+function goHome(){panel.style.display="none";box.innerHTML="";var h=document.querySelector(".boss-hero");if(h)h.scrollIntoView({behavior:"smooth",block:"start"});else window.scrollTo({top:0,behavior:"smooth"});}
 var places={"কিশোরগঞ্জ":[24.43,90.78],"ঢাকা":[23.81,90.41],"চট্টগ্রাম":[22.36,91.78],"খুলনা":[22.85,89.54],"রাজশাহী":[24.37,88.60],"সিলেট":[24.90,91.87],"বরিশাল":[22.70,90.37],"রংপুর":[25.74,89.25],"ময়মনসিংহ":[24.75,90.41],"কুমিল্লা":[23.46,91.18]};
 function prayerTimes(lat,lng,date){
  var D=Math.PI/180,jd=date.getTime()/86400000+2440587.5,d=jd-2451545;
@@ -125,15 +162,20 @@ function prayerTimes(lat,lng,date){
  var asrAlt=Math.atan(1/(2+Math.tan(Math.abs(lat-decl)*D)))/D;
  function haAlt(alt){var c=(Math.sin(alt*D)-Math.sin(lat*D)*Math.sin(decl*D))/(Math.cos(lat*D)*Math.cos(decl*D));return Math.acos(Math.max(-1,Math.min(1,c)))/D/15;}
  return [["ফজর",noon-ha(18)],["সূর্যোদয়",noon-ha(0.833)],["যোহর",noon+0.05],["আসর",noon+haAlt(asrAlt)],["মাগরিব",noon+ha(0.833)],["ইশা",noon+ha(18)]];}
-function fmt(h){h=((h%24)+24)%24;var H=Math.floor(h),M=Math.round((h-H)*60);if(M===60){H++;M=0;}
- var ap=H<12?"সকাল":(H<16?"দুপুর":(H<19?"বিকাল":"রাত"));var h12=H%12;if(h12===0)h12=12;
+function fmt(h,name){h=((h%24)+24)%24;var H=Math.floor(h),M=Math.round((h-H)*60);if(M===60){H=(H+1)%24;M=0;}
+ var periods={"ফজর":"ভোর","সূর্যোদয়":"সকাল","যোহর":"দুপুর","আসর":"বিকাল","মাগরিব":"সন্ধ্যা","ইশা":"রাত"};
+ var ap=periods[name]||(H<5?"রাত":H<12?"সকাল":H<15?"দুপুর":H<18?"বিকাল":H<20?"সন্ধ্যা":"রাত");
+ var h12=H%12;if(h12===0)h12=12;
  return ap+" "+bn(h12)+":"+bn(String(M).padStart(2,"0"));}
 function namazHTML(place){
  var p=places[place],now=new Date(),ts=prayerTimes(p[0],p[1],now);
- var nowH=now.getHours()+now.getMinutes()/60,next=-1;
- ts.forEach(function(t,i){if(next<0&&t[1]>nowH)next=i;});
+ var dhakaParts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(now);
+ var dh=0,dm=0;dhakaParts.forEach(function(x){if(x.type==="hour")dh=Number(x.value)%24;if(x.type==="minute")dm=Number(x.value);});
+ var nowH=dh+dm/60,next=-1;
+ ts.forEach(function(t,i){if(next<0&&t[0]!=="সূর্যোদয়"&&t[1]>nowH)next=i;});
+ var nextTomorrow=false;if(next<0){next=0;nextTomorrow=true;}
  var opts=Object.keys(places).map(function(k){return '<option'+(k===place?" selected":"")+'>'+k+"</option>";}).join("");
- var rows=ts.map(function(t,i){return '<div class="row'+(i===next?" next":"")+'"><span>'+t[0]+(i===next?" ← পরের নামাজ":"")+"</span><span>"+fmt(t[1])+"</span></div>";}).join("");
+ var rows=ts.map(function(t,i){var tag=i===next?(" ← পরের নামাজ"+(nextTomorrow?" (আগামীকাল)":"")):(t[0]==="সূর্যোদয়"?" (ফজরের সময় শেষ)":"");return '<div class="row'+(i===next?" next":"")+'"><span>'+t[0]+tag+"</span><span>"+fmt(t[1],t[0])+"</span></div>";}).join("");
  return "<h2>🕌 নামাজের সময়</h2><label>আপনার জেলা বেছে নিন</label><select id='place'>"+opts+"</select>"+rows+
  "<p>সময় হিসাব করে বের করা। মসজিদের আজানের সময়ের সঙ্গে এক-দুই মিনিট এদিক-ওদিক হতে পারে।</p>";}
 function openNamaz(place){
@@ -165,18 +207,26 @@ function openSec(id){
  if(id==="zikir"){
   show("<h2>📿 জিকির করুন</h2><label>কোন জিকির করবেন</label><select id='zname'>"+
    "<option>সুবহানাল্লাহ</option><option>আলহামদুলিল্লাহ</option><option>আল্লাহু আকবার</option><option>লা ইলাহা ইল্লাল্লাহ</option><option>আস্তাগফিরুল্লাহ</option></select>"+
-   "<label>কতবার</label><select id='zt'><option>৩৩</option><option>৯৯</option><option>১০০</option></select>"+
+   "<label>কতবার</label><select id='zt'><option value='33'>৩৩</option><option value='99'>৯৯</option><option value='100'>১০০</option></select>"+
+   "<div class='ztarget' id='ztargetLabel'></div><div class='zbar'><i id='zbarFill'></i></div>"+
    "<div class='count' id='zc'>০</div><button class='btn big' id='ztap'>চাপ দিন</button>"+
    "<div style='text-align:center'><button class='btn gold' id='zreset'>আবার শুরু</button></div><p class='result' id='zmsg' style='display:none'></p>");
-  zcount=0;
-  document.getElementById("zt").onchange=function(){ztarget=[33,99,100][this.selectedIndex];};
+  zcount=0;ztarget=33;
+  function zupd(){document.getElementById("zc").textContent=bn(zcount);
+   document.getElementById("ztargetLabel").textContent="লক্ষ্য: "+bn(zcount)+" / "+bn(ztarget)+" বার";
+   document.getElementById("zbarFill").style.width=Math.min(100,ztarget?zcount/ztarget*100:0)+"%";}
+  function zclear(){zcount=0;document.getElementById("zmsg").style.display="none";zupd();}
+  document.getElementById("zt").onchange=function(){ztarget=parseInt(this.value,10)||33;zclear();};
+  document.getElementById("zname").onchange=zclear;
   document.getElementById("ztap").onclick=function(){
-   zcount++;document.getElementById("zc").textContent=bn(zcount);
+   if(zcount>=ztarget)return;
+   zcount++;zupd();
+   var c=document.getElementById("zc");c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop");
    if(navigator.vibrate)navigator.vibrate(20);
    if(zcount>=ztarget){var m=document.getElementById("zmsg");m.style.display="block";
     m.textContent="মাশাআল্লাহ! "+bn(ztarget)+" বার শেষ হয়েছে।";if(navigator.vibrate)navigator.vibrate([80,60,80]);}};
-  document.getElementById("zreset").onclick=function(){zcount=0;document.getElementById("zc").textContent="০";
-   document.getElementById("zmsg").style.display="none";};
+  document.getElementById("zreset").onclick=zclear;
+  zupd();
   return;}
  if(id==="roja"){
   var left=parseInt(localStorage.getItem("ans_roja")||"0",10);
@@ -199,8 +249,11 @@ function openSec(id){
    "<button class='btn' id='zcalc'>হিসাব করুন</button><p class='result' id='zout' style='display:none'></p>"+
    "<p>নিসাব পরিমাণ সম্পদ এক বছর থাকলেই যাকাত ফরজ হয়। সোনা-রুপার হিসাব ও নিসাবের ব্যাপারে আলেমের কাছে জেনে নিন।</p>");
   document.getElementById("zcalc").onclick=function(){
-   var a=parseFloat(document.getElementById("zamt").value||"0"),d=parseFloat(document.getElementById("zdebt").value||"0");
-   var net=Math.max(0,a-d),z=net*0.025,o=document.getElementById("zout");o.style.display="block";
+   var av=document.getElementById("zamt").value,dv=document.getElementById("zdebt").value;
+   var a=parseFloat(av),d=dv===""?0:parseFloat(dv),o=document.getElementById("zout");o.style.display="block";
+   if(av===""||!isFinite(a)||a<0){o.className="result err";o.textContent="⚠️ মোট সম্পদ ঠিকমতো লিখুন — শূন্য বা তার বেশি হতে হবে, ঋণাত্মক (মাইনাস) হবে না।";document.getElementById("zamt").focus();return;}
+   if(!isFinite(d)||d<0){o.className="result err";o.textContent="⚠️ ঋণ শূন্য বা তার বেশি হতে হবে — ঋণাত্মক (মাইনাস) ঋণ দিলে হিসাব বাড়বে না।";document.getElementById("zdebt").focus();return;}
+   var net=Math.max(0,a-d),z=net*0.025;o.className="result";
    o.textContent="আপনার যাকাত: "+bn(Math.round(z).toLocaleString("en-IN"))+" টাকা";};
   return;}
  if(id==="deen"){
@@ -214,7 +267,8 @@ function openSec(id){
    .map(function(x){return "<div class='dua'><b>"+x[0]+"</b><div>"+x[1]+"</div></div>";}).join(""));return;}
  if(id==="amal"||id==="profile"){
   var items=["ফজরের নামাজ","যোহরের নামাজ","আসরের নামাজ","মাগরিবের নামাজ","ইশার নামাজ","কুরআন তিলাওয়াত","সকাল-সন্ধ্যার জিকির","বাবা-মায়ের জন্য দোয়া"];
-  var key="ans_amal_"+new Date().toISOString().slice(0,10);
+  var dhakaDay=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Dhaka",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  var key="ans_amal_"+dhakaDay;
   var done=[];try{done=JSON.parse(localStorage.getItem(key)||"[]");}catch(e){}
   show("<h2>"+(id==="profile"?"👤 আমার আমল":"✅ দৈনিক আমল")+"</h2><p>আজকের আমল শেষ হলে টিক দিন।</p>"+
    items.map(function(t,i){return "<label class='row' style='display:flex;gap:12px;align-items:center;cursor:pointer'><input type='checkbox' data-amal='"+i+"' style='width:24px;height:24px'"+(done.indexOf(i)>=0?" checked":"")+"><span>"+t+"</span></label>";}).join("")+
@@ -229,7 +283,7 @@ function openSec(id){
 }
 </script>
 <a class="boss-home" href="index.html">⬅ হোম</a><svg class="lantern l" viewBox="0 0 60 130" aria-hidden="true"><line x1="30" y1="0" x2="30" y2="26" stroke="#ffd83d" stroke-width="3"/><path d="M18 34h24l6 14v42l-8 14H20l-8-14V48z" fill="#0a6b3a" stroke="#ffd83d" stroke-width="3"/><ellipse cx="30" cy="70" rx="11" ry="20" fill="#ffe98a"/><path d="M22 112h16l-8 14z" fill="#ffd83d"/></svg><svg class="lantern r" viewBox="0 0 60 130" aria-hidden="true"><line x1="30" y1="0" x2="30" y2="26" stroke="#ffd83d" stroke-width="3"/><path d="M18 34h24l6 14v42l-8 14H20l-8-14V48z" fill="#0a6b3a" stroke="#ffd83d" stroke-width="3"/><ellipse cx="30" cy="70" rx="11" ry="20" fill="#ffe98a"/><path d="M22 112h16l-8 14z" fill="#ffd83d"/></svg>
-<nav class="boss-nav"><button onclick="window.scrollTo({top:0,behavior:'smooth'})"><span class="ic">⌂</span>হোম</button><button onclick="openSec('quran')"><span class="ic">📖</span>কুরআন</button><button class="mic" onclick="openSec('dua')" aria-label="দোয়া">🎙</button><button onclick="openSec('amal')"><span class="ic">⭐</span>আমল</button><button onclick="openSec('profile')"><span class="ic">👤</span>প্রোফাইল</button></nav>
+<nav class="boss-nav"><button onclick="goHome()"><span class="ic">⌂</span>হোম</button><button onclick="openSec('quran')"><span class="ic">📖</span>কুরআন</button><button class="mic" onclick="openSec('dua')" aria-label="দোয়ার বই" title="দোয়ার বই">🤲</button><button onclick="openSec('amal')"><span class="ic">⭐</span>আমল</button><button onclick="openSec('profile')"><span class="ic">👤</span>প্রোফাইল</button></nav>
 <style id="boss-fix7">
 #bossGear{display:none!important}
 .boss-topbar{position:fixed;top:12px;right:12px;z-index:10000;display:flex;gap:10px;align-items:center}
@@ -284,6 +338,7 @@ function openSec(id){
   $('bossBell').onclick=function(){var rr=getR();if(rr.time)$('bossRemindTime').value=rr.time;if(rr.text)$('bossRemindText').value=rr.text;$('bossRemindOn').checked=!!rr.on;openOv('bossRemindOv')};
   $('bossMCircle').onclick=function(){openOv('bossPhotoOv')};
   $('bossRemindSave').onclick=function(){
+    if(!$('bossRemindTime').value){toast('⚠️ আগে সময় দিন — সময় ছাড়া মনে করানো সেভ হবে না।');$('bossRemindTime').focus();return;}
     var v={time:$('bossRemindTime').value,text:$('bossRemindText').value.trim()||'মনে করিয়ে দিলাম',on:$('bossRemindOn').checked,last:''};
     localStorage.setItem(RKEY,JSON.stringify(v));closeOv();
     toast(v.on&&v.time?('🔔 ঠিক আছে, '+v.time+'-এ মনে করিয়ে দেব, ইনশাআল্লাহ।'):'🔔 মনে করানো সেভ হয়েছে।');
@@ -323,13 +378,22 @@ function openSec(id){
  function $(i){return document.getElementById(i)}
  var QS=[["ইসলামের প্রথম স্তম্ভ কোনটি?",["নামাজ","কালিমা","রোজা"],1],
          ["কুরআনের প্রথম সূরা কোনটি?",["সূরা ইখলাস","সূরা ফাতিহা","সূরা নাস"],1],
-         ["দিনে কয় ওয়াক্ত নামাজ ফরজ?",["তিন ওয়াক্ত","চার ওয়াক্ত","পাঁচ ওয়াক্ত"],2]];
+         ["দিনে কয় ওয়াক্ত নামাজ ফরজ?",["তিন ওয়াক্ত","চার ওয়াক্ত","পাঁচ ওয়াক্ত"],2],
+         ["কোন মাসে রোজা রাখা ফরজ?",["শাওয়াল","রমজান","মুহাররম"],1],
+         ["যাকাত সম্পদের কত অংশ?",["২.৫%","৫%","১০%"],0],
+         ["কুরআনে মোট কয়টি সূরা আছে?",["১০০টি","১১৪টি","১২০টি"],1],
+         ["সর্বশেষ নবী কে?",["হজরত মুসা (আ.)","হজরত ঈসা (আ.)","হজরত মুহাম্মাদ (সা.)"],2],
+         ["জুমার নামাজ কোন ওয়াক্তে পড়া হয়?",["ফজর","যোহর","আসর"],1],
+         ["কাবা শরিফ কোন শহরে?",["মদিনা","মক্কা","জেরুজালেম"],1],
+         ["ঈদুল ফিতর কোন মাসের ১ তারিখে?",["রমজান","শাওয়াল","জিলহজ"],1],
+         ["হজ কোন মাসে হয়?",["জিলহজ","সফর","রজব"],0],
+         ["সূরা আল-ইখলাসে আল্লাহর কী বর্ণনা আছে?",["তিনি এক ও অদ্বিতীয়","সৃষ্টির গল্প","নামাজের নিয়ম"],0]];
  var qi=0,score=0;
  function quizStep(){
   var body=$('bossQuizBody'),start=$('bossQuizStart');
   if(qi>=QS.length){body.innerHTML='মাশাআল্লাহ! কুইজ শেষ। সঠিক: '+score+' / '+QS.length;start.textContent='🔁 আবার কুইজ';qi=0;score=0;return;}
   var q=QS[qi];
-  body.innerHTML='<b>'+q[0]+'</b><div class="rowbtns">'+q[1].map(function(a,i){return '<button class="alt" data-qa="'+i+'">'+a+'</button>'}).join('')+'</div>';
+  body.innerHTML='<small>প্রশ্ন '+(qi+1)+' / '+QS.length+'</small><br><b>'+q[0]+'</b><div class="rowbtns">'+q[1].map(function(a,i){return '<button class="alt" data-qa="'+i+'">'+a+'</button>'}).join('')+'</div>';
   start.style.display='none';
   body.querySelectorAll('[data-qa]').forEach(function(b){b.onclick=function(){
     if(Number(b.getAttribute('data-qa'))===q[2]){score++;b.textContent='✅ '+b.textContent;}else{b.textContent='❌ '+b.textContent;}
