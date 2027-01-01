@@ -1,0 +1,27 @@
+{
+  "name": "ইলেকট্রনিক্স সাথী",
+  "short_name": "ইলেকট্রনিক্স সাথী",
+  "id": "./electronics-sathi.html",
+  "start_url": "./electronics-sathi.html",
+  "scope": "./electronics-sathi.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#043d27",
+  "theme_color": "#043d27",
+  "lang": "bn",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "./electronics-sathi-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./electronics-sathi-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
