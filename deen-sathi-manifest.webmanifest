@@ -1,1 +1,33 @@
-{"background_color":"#043d22","description":"দ্বীনের পথে প্রতিদিনের সাথী","display":"standalone","icons":[{"purpose":"any","sizes":"512x512","src":"deen-sathi-logo.png","type":"image/png"}],"name":"দ্বীন সাথী","scope":"./","short_name":"দ্বীন সাথী","start_url":"an-nur-sathi.html","theme_color":"#035233"}
+{
+  "name": "দ্বীন সাথী",
+  "short_name": "দ্বীন সাথী",
+  "id": "./an-nur-sathi.html",
+  "start_url": "./an-nur-sathi.html",
+  "scope": "./an-nur-sathi.html",
+  "display": "standalone",
+  "background_color": "#043d22",
+  "theme_color": "#035233",
+  "description": "দ্বীনের পথে প্রতিদিনের সাথী",
+  "lang": "bn",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "./deen-sathi-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./deen-sathi-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./deen-sathi-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
