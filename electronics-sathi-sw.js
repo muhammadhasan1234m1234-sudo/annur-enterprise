@@ -1,7 +1,7 @@
 // ইলেকট্রনিক্স সাথী — offline service worker
 // শুধু নিজের cache (electronics-sathi- দিয়ে শুরু) ছোঁয়; অন্য অ্যাপের cache মোছে না।
 const PREFIX = 'electronics-sathi-';
-const CACHE = 'electronics-sathi-cache-v1';
+const CACHE = 'electronics-sathi-cache-v2';
 const PAGE = 'electronics-sathi.html';
 const ASSETS = [
   'electronics-sathi.html',
