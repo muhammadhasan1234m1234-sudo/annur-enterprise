@@ -47,10 +47,43 @@ td,th{border-color:#d4af37}
 .term{border-color:#ffd54f}
 .warn{background:linear-gradient(180deg,#6d4c00,#4e3600)}
 @media(max-width:600px){header h1{font-size:32px}header img{width:138px!important;height:138px!important}header:before,header:after{font-size:32px}.board{height:400px}}
-</style></head><body>
-<header><a href="./">⬅ হোম</a><img src="electronics-sathi-logo.png" alt="ইলেকট্রনিক্স সাথী লোগো" style="width:130px;height:130px;border-radius:24px"><h1>⚡ ইলেকট্রনিক্স সাথী</h1><div>সহজ বাংলায় কারেন্টের জিনিস শিখুন</div></header><div class="wrap">
-<div class="grid"><button class="b5" onclick="show('game')">🎮 গেমে শিখুন</button><button class="b1" onclick="show('basic')">ভোল্ট, অ্যাম্পিয়ার</button><button class="b2" onclick="show('calc')">LED হিসাব</button><button class="b3" onclick="show('color')">রেজিস্টর রঙ</button><button class="b4" onclick="show('connect')">প্লাস–মাইনাস</button><button class="b5" onclick="show('parts')">জিনিস চিনুন</button><button class="b6" onclick="show('battery')">১২ ভোল্ট ব্যাটারি</button></div>
 
+#es-entry{max-width:560px;margin:18px auto}
+#es-entry .big{font-size:64px;text-align:center}
+.agechip{display:inline-block;background:#075e35;color:#fff;border-radius:20px;padding:6px 14px;font-weight:700}
+.stepgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stepbtn{background:linear-gradient(145deg,#0a8a4a,#1565c0);min-height:96px;line-height:1.4}
+.stepbtn.locked{background:#9e9e9e;opacity:.75}
+.stepbtn.done{background:linear-gradient(145deg,#ef6c00,#c9a227)}
+.optbtn{display:block;width:100%;margin:8px 0;background:#1565c0;text-align:left}
+.optbtn:nth-child(odd){background:#6a1b9a}
+code.escode{display:block;background:#10251a;color:#b9f6ca;border-radius:12px;padding:14px;white-space:pre-wrap;font-size:16px;line-height:1.6;overflow-x:auto}
+.es-pic{font-size:72px;text-align:center;line-height:1.3}
+@media(max-width:560px){.es-pic{font-size:56px}button{font-size:17px}}
+</style></head><body>
+<header><a href="./">⬅ হোম</a><img src="electronics-sathi-logo.png" alt="ইলেকট্রনিক্স সাথী লোগো" style="width:130px;height:130px;border-radius:24px"><h1>⚡ ইলেকট্রনিক্স সাথী</h1><div>সহজ বাংলায় কারেন্টের জিনিস শিখুন</div></header>
+<section id="es-entry" class="card">
+<div class="big">💡🔋</div>
+<h2 style="text-align:center">আসসালামু আলাইকুম!</h2>
+<p style="text-align:center">প্রথমে আপনার <b>নাম</b> আর <b>বয়স</b> দিন। বয়স অনুযায়ী আপনার জন্য সহজ করে খেলা খুলবে, ইনশাআল্লাহ।</p>
+<label>আপনার নাম</label><input id="es-name" placeholder="যেমন: মোহাম্মদ" autocomplete="name">
+<label>আপনার বয়স (বছর)</label><input id="es-age" inputmode="numeric" placeholder="যেমন: ১২">
+<div id="es-entry-msg" class="result" style="display:none"></div>
+<button class="b1" style="width:100%" onclick="esSaveProfile()">✅ সেভ করুন, খেলা শুরু করুন</button>
+<p style="text-align:center">বয়সের ভাগ: ৫–১০, ১০–১৫, ১৫–২০, ২০–২৫, ২৫–৩০, ৩০–৩৫, ৩৫+</p>
+</section>
+<div class="wrap" id="es-wrap" style="display:none">
+<div class="grid"><button class="b1" onclick="show('steps')">⭐ ধাপে ধাপে শিখুন (১০০১–১০২৪)</button><button class="b5" onclick="show('game')">🎮 গেমে শিখুন</button><button class="b1" onclick="show('basic')">ভোল্ট, অ্যাম্পিয়ার</button><button class="b2" onclick="show('calc')">LED হিসাব</button><button class="b3" onclick="show('color')">রেজিস্টর রঙ</button><button class="b4" onclick="show('connect')">প্লাস–মাইনাস</button><button class="b5" onclick="show('parts')">জিনিস চিনুন</button><button class="b6" onclick="show('battery')">১২ ভোল্ট ব্যাটারি</button></div>
+
+
+<section id="steps" class="card" style="display:none">
+<h2>⭐ ধাপে ধাপে শিখুন</h2>
+<div id="es-who"></div>
+<p>একটা ধাপ শেষ করলে পরের ধাপ খুলবে। ভুল হলে ইঙ্গিত পাবেন, আবার চেষ্টা করুন।</p>
+<div id="es-stepgrid" class="stepgrid"></div>
+<div id="es-lesson"></div>
+<button class="b4" style="margin-top:14px" onclick="esChangeProfile()">✏️ নাম / বয়স বদলান</button>
+</section>
 <section id="game" class="card">
 <h2>🎮 হাতে বানান — তার জোড়া লাগান</h2>
 <p><b>কীভাবে খেলবেন:</b> প্রথমে জিনিসটা টিপে জায়গায় বসান। তারপর একটা গোল জোড়ার জায়গা টিপুন, আবার আরেকটা টিপুন — তার জোড়া লেগে যাবে। 🔴 লাল = প্লাস (+), ⚫ কালো = মাইনাস (−)।</p>
@@ -161,4 +194,84 @@ document.getElementById('ct').innerHTML='<tr><th>রঙ</th><th>সংখ্য�
 c1.value=2;c2.value=2;c3.value=1;
 function colorCalc(){let v=(+c1.value*10+ +c2.value)*Math.pow(10,+c3.value);cout.textContent='মান = '+bnNum(v)+'Ω'+(v>=1000?' = '+bnNum(v/1000)+'kΩ':'')}
 colorCalc();
+
+/* ===== বয়স অনুযায়ী ধাপে ধাপে শেখা: ক্লাস ১০০১–১০২৪ ===== */
+var ES_STEPS=[
+[1001,'কোর্সের শুরু','🎒','ইলেকট্রনিক্স মানে কারেন্ট দিয়ে জিনিস চালানো শেখা।','ধাপে ধাপে, হাতে কাজ করে শিখলে নতুন জিনিস বানানো যায়। শুধু মুখস্থ নয়, বুঝে শিখুন।','', 'ইলেকট্রনিক্স শেখার ভালো উপায় কোনটা?',['শুধু মুখস্থ করা','বুঝে হাতে কাজ করা','না দেখে লাগানো'],1,'হাতে বানালে মনে থাকে।'],
+[1002,'যন্ত্রাংশ চেনা (Robo Box)','🧰','বাক্সে LED, রেজিস্টর, মোটর, বাজার, সেন্সর থাকে।','Robo Box-এ প্রায় ১৮ ধরনের জিনিস: LED, রেজিস্টর, ডায়োড, LDR, IR ও গ্যাস সেন্সর, রিলে, পাম্প, মোটর, জাম্পার তার, বাজার, পুশ বাটন, দূরত্ব সেন্সর।','', 'আলো জ্বালায় কোনটা?',['LED','তার','বাক্স'],0,'ছোট বাতিটাই LED।'],
+[1003,'ইলেকট্রন ও সার্কিট','🔋','ব্যাটারি + তার + LED, গোল পথ হলেই বাতি জ্বলে।','LED-র লম্বা পা প্লাসে (+), খাটো পা মাইনাসে (−)। কারেন্ট মানে ইলেকট্রনের প্রবাহ; ইলেকট্রন তারের ভেতরেই থাকে, ব্যাটারি ধাক্কা দেয়। পথ খোলা থাকলে বাতি জ্বলবে না।','ব্যাটারি (+) → LED লম্বা পা\nLED খাটো পা → ব্যাটারি (−)','LED-র লম্বা পা কোথায় যাবে?',['মাইনাসে','প্লাসে','কোথাও না'],1,'লম্বা পা = প্লাস।'],
+[1004,'AC আর DC','⚡','ব্যাটারির কারেন্ট DC, বাসার কারেন্ট AC।','DC একদিকে যায়। AC সামনে-পেছনে কাঁপে আর বিপজ্জনক — সকেটে হাত নয়! চার্জার/অ্যাডাপ্টার AC-কে DC বানায় (৫V/৯V/১২V)।','DC = ব্যাটারি (একদিকে)\nAC = বাসার লাইন (কাঁপে)','ব্যাটারির কারেন্ট কোনটা?',['AC','DC','দুটোই'],1,'ব্যাটারি মানেই DC।'],
+[1005,'ভোল্ট, কারেন্ট, রোধ','🌊','ভোল্ট V, কারেন্ট I, রোধ R।','Voltage (V) = ধাক্কা, Current (I) = প্রবাহ, Resistance (R, ওহম Ω) = বাধা। নদীতে বাঁধ দিলে যেমন পানি আটকায়, রেজিস্টর তেমন কারেন্ট কমায়। তামার তারে রোধ কম, শুকনো কাঠে অনেক বেশি।','V = ভোল্ট, I = কারেন্ট, R = রোধ (Ω)','রোধের একক কোনটা?',['ভোল্ট','ওহম','অ্যাম্পিয়ার'],1,'R-এর একক ওহম।'],
+[1006,'ওহমের সূত্র','🧮','V = I × R','১২V ব্যাটারিতে ৫V LED: বাকি ৭V রেজিস্টর নেবে। কারেন্ট ০.০২A হলে R = ৭ ÷ ০.০২ = ৩৫০Ω। রেজিস্টর ছাড়া LED পুড়ে যেতে পারে।','V = I × R\nI = V ÷ R\nR = V ÷ I','১২V-এ ৫V LED, বাকি কত ভোল্ট?',['৫V','৭V','১২V'],1,'১২ − ৫ = ৭।'],
+[1007,'রেজিস্টরের রঙ','🌈','রঙ দেখে রেজিস্টরের মান বোঝা যায়।','সোনালি/রুপালি দাগ ডানদিকে। প্রথম দুই রঙ = সংখ্যা, তৃতীয় = শূন্যের হিসাব। কালো ০, বাদামি ১, লাল ২, কমলা ৩, হলুদ ৪, সবুজ ৫। বাদামি-কালো-কমলা = ১০ কিলো-ওহম।','বাদামি(১) কালো(০) কমলা(×১০০০)\n= ১০,০০০Ω = ১০kΩ','লাল রঙের সংখ্যা কত?',['১','২','৩'],1,'কালো ০, বাদামি ১, লাল ২।'],
+[1008,'ব্রেডবোর্ড ও তার','🍞','লাল লাইন প্লাস, নীল লাইন মাইনাস।','ব্রেডবোর্ডে সোল্ডারিং ছাড়া বারবার খুলে লাগানো যায়। মাঝের সারি ভেতরে যুক্ত; দুই পা একই সারিতে দিলে শর্ট হবে। জাম্পার তার: male-male, male-female, female-female।','লাল লাইন = (+)\nনীল লাইন = (−)','ব্রেডবোর্ডের লাল লাইন কোনটা?',['মাইনাস','প্লাস','কিছুই না'],1,'লাল = প্লাস।'],
+[1009,'Arduino চেনা (১)','🤖','Arduino হলো ছোট কম্পিউটার বোর্ড।','USB দিয়ে কম্পিউটার থেকে পাওয়ার ও কোড যায়। ডিজিটাল পিন ০–১৩: HIGH = 5V, LOW = 0V।','HIGH = 5V\nLOW = 0V','HIGH মানে কত ভোল্ট?',['0V','5V','12V'],1,'HIGH = ৫ ভোল্ট।'],
+[1010,'Arduino পিন চেনা (২)','📌','কোন পিন কী কাজ করে জানুন।','PWM পিন (৩,৫,৬,৯,১০,১১) দিয়ে আলো কম-বেশি হয়। A0–A5 সেন্সর পড়ে। 5V/3.3V/GND থেকে পাওয়ার দেওয়া যায়; GND = মাইনাস।','PWM পিন: 3, 5, 6, 9, 10, 11\nGND = মাইনাস','GND মানে কোনটা?',['প্লাস','মাইনাস','আলো'],1,'GND হলো মাইনাস।'],
+[1011,'IDE ও ড্রাইভার','💻','কম্পিউটারে Arduino IDE লাগে।','অনেক বোর্ডে CH340 চিপ থাকে; ড্রাইভার না থাকলে কম্পিউটার বোর্ড চিনবে না, পোর্ট দেখা যাবে না।','বোর্ড না চিনলে → CH340 ড্রাইভার দেখুন','বোর্ড না চিনলে প্রথমে কী দেখবেন?',['CH340 ড্রাইভার','রঙ','বাক্স'],0,'ড্রাইভার ছাড়া পোর্ট আসে না।'],
+[1012,'বোর্ড ও পোর্ট বাছাই','🎯','Tools থেকে Board আর Port বাছুন।','Board = Arduino Uno, সঠিক Port বেছে Verify (টিক) দিয়ে ভুল দেখুন, তারপর Upload (তীর) দিয়ে বোর্ডে পাঠান।','Tools → Board: Arduino Uno\nTools → Port: সঠিক পোর্ট','কোড বোর্ডে পাঠায় কোনটা?',['Verify','Upload','বন্ধ করা'],1,'Upload পাঠায়, Verify শুধু যাচাই করে।'],
+[1013,'setup আর loop','🔁','setup একবার, loop বারবার।','প্রতিটি Arduino কোডে setup() একবার চলে (শুরুর সেটিং), loop() বারবার চলতেই থাকে।','void setup() { }\nvoid loop() { }','বারবার চলে কোনটা?',['setup()','loop()','কোনোটাই না'],1,'loop মানেই ঘুরে ঘুরে চলা।'],
+[1014,'পিন চালু করা','💡','pinMode দিয়ে পিন OUTPUT করুন।','INPUT = সেন্সর নেবে, OUTPUT = LED জ্বালাবে, INPUT_PULLUP = বোতামের জন্য। digitalWrite HIGH দিলে LED জ্বলে। LED-র সঙ্গে রেজিস্টর দিন।','pinMode(7, OUTPUT);\ndigitalWrite(7, HIGH);','LED জ্বালাতে পিন কী হবে?',['INPUT','OUTPUT','বন্ধ'],1,'আউটপুট দিলেই বাতি জ্বলে।'],
+[1015,'বাতি জ্বলা-নেভা (Blink)','✨','HIGH, অপেক্ষা, LOW, অপেক্ষা — বাতি জ্বলে-নেভে।','delay মিলিসেকেন্ডে: 1000 = ১ সেকেন্ড। delay(500) মানে আধা সেকেন্ড।','digitalWrite(7, HIGH);\ndelay(500);\ndigitalWrite(7, LOW);\ndelay(500);','delay(1000) মানে কতক্ষণ?',['১ সেকেন্ড','১০ সেকেন্ড','১ মিনিট'],0,'১০০০ মিলিসেকেন্ড = ১ সেকেন্ড।'],
+[1016,'একসঙ্গে তিন বাতি','🚦','তিন LED, তিন পিন — একসঙ্গে জ্বলে।','পিন ৭, ১১, ১২ তিনটাই OUTPUT। loop-এ তিনটাই HIGH, delay(500), তিনটাই LOW। প্রতিটা জিনিসের জন্য আলাদা পিন লাগে।','pinMode(7, OUTPUT);\npinMode(11, OUTPUT);\npinMode(12, OUTPUT);','তিন বাতির জন্য কয়টা পিন?',['একটা','তিনটা','কোনোটাই না'],1,'প্রতিটার আলাদা পিন।'],
+[1017,'একটার পর একটা বাতি','🚥','ট্রাফিক লাইটের মতো একটা জ্বলে, তারপর পরেরটা।','একটা HIGH, delay(250), LOW, তারপর পরেরটা HIGH — এভাবেই ধারাবাহিকভাবে বাতি বদলায়।','digitalWrite(7, HIGH);\ndelay(250);\ndigitalWrite(7, LOW);\ndigitalWrite(11, HIGH);','ট্রাফিক লাইটে বাতি কীভাবে জ্বলে?',['সব একসঙ্গে','একটার পর একটা','কখনো না'],1,'ক্রমে বদলায়।'],
+[1018,'PWM — আলো কম-বেশি','🔆','analogWrite-এ ০–২৫৫ দিয়ে আলো কম-বেশি।','০ = বন্ধ, ১২৮ = অর্ধেক, ২৫৫ = পুরো। ধাপে ধাপে মান বাড়ালে আলো আস্তে বাড়ে (fade)।','analogWrite(3, 0);   // বন্ধ\nanalogWrite(3, 128); // অর্ধেক\nanalogWrite(3, 255); // পুরো','অর্ধেক আলোর মান কত?',['০','১২৮','২৫৫'],1,'২৫৫-এর অর্ধেক প্রায় ১২৮।'],
+[1019,'PWM দিয়ে বাজার','🔔','একই PWM দিয়ে বাজারের শব্দ নিয়ন্ত্রণ।','ব্রেডবোর্ডে বাজার জুড়ে PWM মান বদলালে শব্দ/কম্পন বদলায়।','analogWrite(9, 128);','বাজার নিয়ন্ত্রণে কোনটা বদলায়?',['PWM মান','তার','বাক্স'],0,'মান বদলালেই শব্দ বদলায়।'],
+[1020,'ভুল ধরা ও ঠিক করা','🛠️','ভুল এলে ধাপে ধাপে খুঁজুন।','১) USB তার ও বোর্ডের আলো, ২) Device Manager-এ CH340 আছে কিনা, ৩) Board/Port ঠিক কিনা, ৪) error লেখা কপি করে সাহায্য নিন। PinMode ভুল, সঠিক pinMode — বড়-ছোট অক্ষর ঠিক রাখুন।','pinMode ✓   PinMode ✗','সঠিক লেখা কোনটা?',['PinMode','pinMode','PINMODE'],1,'ছোট হাতের p দিয়ে pinMode।'],
+[1021,'কোড সাজানো ও কমেন্ট','📝','// দিলে লাইন বন্ধ থাকে।','এক লাইন কমেন্ট //, অনেক লাইন /* ... */। কমেন্ট করা লাইন Arduino চালায় না। লাইন সাজিয়ে (indent), শেষে সেমিকোলন ; দিন।','//pinMode(8, OUTPUT);  // বন্ধ\npinMode(12, OUTPUT);   // চলবে','// দেওয়া লাইন চলবে?',['চলবে','চলবে না','দুইবার চলবে'],1,'কমেন্ট মানে বন্ধ।'],
+[1022,'Serial Monitor-এ লেখা','🖥️','কম্পিউটারের পর্দায় লেখা পাঠান।','setup-এ Serial.begin(9600), তারপর Serial.println দিলে লেখা দেখা যায়।','Serial.begin(9600);\nSerial.println("Assalamu Alaikum");','Serial.begin-এ কত লেখা হয়?',['9600','100','7'],0,'সাধারণত ৯৬০০।'],
+[1023,'ডেটার ধরন (Data Types)','📦','মান রাখার বাক্সের ধরন ও মাপ।','bit সবচেয়ে ছোট, byte = 8 bit। int ২ byte, long ৪ byte, float ৪ byte, char ১ byte, boolean ১ byte।','int, long, float, char, boolean','byte মানে কয় bit?',['২','৮','১০০'],1,'১ byte = ৮ bit।'],
+[1024,'Variable — মানের বাক্স','🗃️','নাম দেওয়া বাক্সে মান রাখুন, বদলান।','প্রথমে বাক্স বানান int x; তারপর মান বসান x = 10; পরে বদলান x = 20;','int x;\nx = 10;\nx = 20;','x = 20; দিলে কী হয়?',['মান বদলে ২০ হয়','বাতি জ্বলে','কিছুই না'],0,'বাক্সের মান বদলে যায়।']
+];
+function esAgeGroup(age){age=+age;if(age<10)return '৫–১০ বছর';if(age<15)return '১০–১৫ বছর';if(age<20)return '১৫–২০ বছর';if(age<25)return '২০–২৫ বছর';if(age<30)return '২৫–৩০ বছর';if(age<35)return '৩০–৩৫ বছর';return '৩৫+ বছর'}
+function esProfile(){try{return JSON.parse(localStorage.getItem('es_profile_v2')||'null')}catch(e){return null}}
+function esDone(){try{return JSON.parse(localStorage.getItem('es_steps_done_v2')||'[]')}catch(e){return[]}}
+function esSaveProfile(){
+ var name=document.getElementById('es-name').value.trim();
+ var age=parseBnNum(document.getElementById('es-age').value);
+ var msg=document.getElementById('es-entry-msg');msg.style.display='block';
+ if(!name){msg.textContent='আপনার নাম লিখুন।';return}
+ if(!isFinite(age)||age<3||age>100){msg.textContent='বয়স ঠিক করে লিখুন, যেমন ১২।';return}
+ age=Math.floor(age);
+ try{localStorage.setItem('es_profile_v2',JSON.stringify({name:name,age:age}))}catch(e){}
+ esOpen();
+}
+function esChangeProfile(){var p=esProfile();if(p){document.getElementById('es-name').value=p.name;document.getElementById('es-age').value=bnNum(p.age)}
+ document.getElementById('es-entry').style.display='block';document.getElementById('es-wrap').style.display='none';window.scrollTo(0,0)}
+function esOpen(){
+ var p=esProfile();if(!p)return;
+ document.getElementById('es-entry').style.display='none';
+ document.getElementById('es-wrap').style.display='block';
+ document.getElementById('es-who').innerHTML='<p>আসসালামু আলাইকুম, <b>'+p.name.replace(/</g,'&lt;')+'</b>! আপনার ভাগ: <span class="agechip">'+esAgeGroup(p.age)+'</span> ⭐ শেষ হয়েছে: <b>'+bnNum(esDone().length)+' / '+bnNum(ES_STEPS.length)+' ধাপ</b></p>';
+ esRenderSteps();show('steps');
+}
+function esRenderSteps(){
+ var done=esDone(),g=document.getElementById('es-stepgrid'),html='';
+ ES_STEPS.forEach(function(st,i){
+  var unlocked=(i===0||done.indexOf(ES_STEPS[i-1][0])>=0),isDone=done.indexOf(st[0])>=0;
+  html+='<button class="stepbtn'+(isDone?' done':(unlocked?'':' locked'))+'" onclick="esLesson('+i+')">'+st[2]+'<br>ধাপ '+bnNum(i+1)+'<br>'+st[1]+'<br>'+(isDone?'⭐ শেষ':(unlocked?'▶ শুরু করুন':'🔒 আগেরটা শেষ করুন'))+'</button>';
+ });
+ g.innerHTML=html;
+}
+function esLesson(i){
+ var done=esDone(),p=esProfile(),age=p?p.age:12,st=ES_STEPS[i],box=document.getElementById('es-lesson');
+ if(i>0&&done.indexOf(ES_STEPS[i-1][0])<0){box.innerHTML='<div class="result">🔒 আগে ধাপ '+bnNum(i)+' শেষ করুন, তারপর এই ধাপ খুলবে।</div>';box.scrollIntoView();return}
+ var html='<div class="card"><div class="es-pic">'+st[2]+'</div><h3>ধাপ '+bnNum(i+1)+' — '+st[1]+' <small>(ক্লাস '+bnNum(st[0])+')</small></h3><p><b>'+st[3]+'</b></p>';
+ if(age>=10)html+='<p>'+st[4]+'</p>';
+ if(age>=10&&st[5])html+='<code class="escode">'+st[5].replace(/</g,'&lt;')+'</code>';
+ if(age<10)html+='<p>🌟 ছবিটা দেখুন, কথাটা মনে রাখুন।</p>';
+ html+='<p><b>🎮 এখন খেলুন: '+st[6]+'</b></p>';
+ st[7].forEach(function(op,j){html+='<button class="optbtn" onclick="esAnswer('+i+','+j+')">'+bnNum(j+1)+'. '+op+'</button>'});
+ html+='<div id="es-ans"></div></div>';
+ box.innerHTML=html;box.scrollIntoView();
+}
+function esAnswer(i,j){
+ var st=ES_STEPS[i],a=document.getElementById('es-ans');
+ if(j!==st[8]){a.innerHTML='<div class="result">💡 আরেকবার চেষ্টা করুন। ইঙ্গিত: '+st[9]+'</div>';return}
+ var done=esDone();if(done.indexOf(st[0])<0){done.push(st[0]);try{localStorage.setItem('es_steps_done_v2',JSON.stringify(done))}catch(e){}}
+ a.innerHTML='<div class="result">🎉 মাশাআল্লাহ! ঠিক হয়েছে। ⭐ ধাপ '+bnNum(i+1)+' শেষ।'+(i+1<ES_STEPS.length?' এখন ধাপ '+bnNum(i+2)+' খুলেছে।':' সব ধাপ শেষ, আলহামদুলিল্লাহ!')+'</div>';
+ esOpenKeep();
+}
+function esOpenKeep(){var p=esProfile();if(p)document.getElementById('es-who').innerHTML='<p>আসসালামু আলাইকুম, <b>'+p.name.replace(/</g,'&lt;')+'</b>! আপনার ভাগ: <span class="agechip">'+esAgeGroup(p.age)+'</span> ⭐ শেষ হয়েছে: <b>'+bnNum(esDone().length)+' / '+bnNum(ES_STEPS.length)+' ধাপ</b></p>';esRenderSteps()}
+(function(){var p=esProfile();if(p)esOpen();})();
+
 </script></body></html>
